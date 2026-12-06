@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.9.4",
+  "version": "1.9.4",
+  "date": "2026-12-07",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.9.3",
+  "to": "v1.9.4",
+  "title": {
+   "zh": "新增 307 个帝王与公爵级王朝中英文历史介绍",
+   "en": "Added 307 Empire"
+  },
+  "summary": {
+   "zh": "新增 307 个帝王与公爵级王朝中英文历史介绍（含普瓦捷与吕西尼昂王朝；其余 7 种游戏语言暂以英文显示，后续补充翻译）。感谢 @韶华未歆 反馈。",
+   "en": "Added 307 Empire, Kingdom, and Duchy dynasty descriptions in English and Simplified Chinese (including Poitiers and Lusignan; the other 7 languages fall back to English pending translation). Thanks to @韶华未歆 for the feedback."
+  },
+  "auto": true
+ },
+ {
   "id": "characters-1.2.3",
   "version": "1.2.3",
   "date": "2026-12-06",
