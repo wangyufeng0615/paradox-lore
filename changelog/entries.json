@@ -1,5 +1,59 @@
 [
  {
+  "id": "characters-1.2.3",
+  "version": "1.2.3",
+  "date": "2026-12-06",
+  "mod": "3833397845",
+  "repo": "eu5-character-descriptions",
+  "from": "v1.2.2",
+  "to": "v1.2.3",
+  "title": {
+   "zh": "修复国家超链接误取基础本地化键而非 1337 开…",
+   "en": "Fixed country tooltip links mis-resolving base localization…"
+  },
+  "summary": {
+   "zh": "修复国家超链接误取基础本地化键而非 1337 开局动态国名的问题（如 GLH 误链「术赤」、PAP 误链「罗马」），并清理全 11 语种中人名同形导致的国家误链（窝阔台、合撒儿、扩廓帖木儿）。",
+   "en": "Fixed country tooltip links mis-resolving base localization keys instead of 1337 dynamic names (e.g., Golden Horde/GLH on 'Jochi' and Papal States/PAP on 'Rome'), and removed person-homonym country mis-links (Ogedei, Qasar, Koke Temur) across all 11 official languages."
+  },
+  "auto": true
+ },
+ {
+  "id": "expanded-1.5.3",
+  "version": "1.5.3",
+  "date": "2026-12-06",
+  "mod": "3838927963",
+  "repo": "eu5-descriptions-expanded",
+  "from": "v1.5.2",
+  "to": "v1.5.3",
+  "title": {
+   "zh": "修复全 11 语游戏内超链接中部分国家 1337…",
+   "en": "Fixed in-game tooltip links for countries whose 1337 dynamic…"
+  },
+  "summary": {
+   "zh": "修复全 11 语游戏内超链接中部分国家 1337 开局动态国名与基础键不一致导致的误链（教宗国 PAP 不再误链「罗马」，金帐汗国 GLH 不再误链人物「术赤」），并拦截日本 JAP（足利）误链人物姓氏（如上杉氏词条中的「足利成氏」）。感谢 B 站玩家 穿蕾丝的凯尔 反馈拜占庭词条问题。",
+   "en": "Fixed in-game tooltip links for countries whose 1337 dynamic name differs from their base key (PAP -> Papal States instead of Rome, GLH -> Golden Horde instead of Jochi) across all 11 languages, and blocked JAP (Ashikaga) from mis-linking personal surnames such as Ashikaga Shigeuji. Thanks to 穿蕾丝的凯尔 on Bilibili for reporting the Byzantium issue."
+  },
+  "auto": true
+ },
+ {
+  "id": "tiles-1.5.2",
+  "version": "1.5.2",
+  "date": "2026-12-06",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.1",
+  "to": "v1.5.2",
+  "title": {
+   "zh": "修复全 11 种官方语言中的 1337 开局动态…",
+   "en": "Fixed 1337 dynamic country-name tooltip mis-links across all 11…"
+  },
+  "summary": {
+   "zh": "修复全 11 种官方语言中的 1337 开局动态国名误链：拦截教宗国（PAP 基础键为“罗马”）误链 19 处罗马相关文本、金帐汗国（GLH 基础键为“术赤”）误链 7 处历史人物术赤，共清理 229 处误链。感谢 B 站玩家「穿蕾丝的凯尔」的反馈触发全系列排查！",
+   "en": "Fixed 1337 dynamic country-name tooltip mis-links across all 11 languages: stopped PAP (base key \"Rome\", 1337 Papal States) from replacing \"Rome\" in 19 locations and GLH (base key \"Jochi\", 1337 Golden Horde) from replacing \"Jochi\" in 7 locations (229 links cleaned up). Thanks to 穿蕾丝的凯尔 on Bilibili for prompting the cross-mod check!"
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.9.3",
   "version": "1.9.3",
   "date": "2026-12-05",
