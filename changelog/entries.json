@@ -1,5 +1,59 @@
 [
  {
+  "id": "expanded-1.5.4",
+  "version": "1.5.4",
+  "date": "2026-12-07",
+  "mod": "3838927963",
+  "repo": "eu5-descriptions-expanded",
+  "from": "v1.5.3",
+  "to": "v1.5.4",
+  "title": {
+   "zh": "收紧全 11 语种中帖木儿",
+   "en": "Tightened person-homonym guards for Timurids"
+  },
+  "summary": {
+   "zh": "收紧全 11 语种中帖木儿（TIM）与合撒儿（QAS）的人名同形拦截，修复将历史人物帖木儿与成吉思汗之弟合撒儿误链为国家的问题（仅保留明确指代政权/王朝/时期的链接）。",
+   "en": "Tightened person-homonym guards for Timurids (TIM) and Qasar (QAS) across all 11 official languages so personal mentions of Timur and Genghis Khan's brother Qasar are no longer linked as countries."
+  },
+  "auto": true
+ },
+ {
+  "id": "characters-1.2.4",
+  "version": "1.2.4",
+  "date": "2026-12-07",
+  "mod": "3833397845",
+  "repo": "eu5-character-descriptions",
+  "from": "v1.2.3",
+  "to": "v1.2.4",
+  "title": {
+   "zh": "收紧中文、日语、韩语、土耳其语中帖木儿",
+   "en": "Tightened Timurids"
+  },
+  "summary": {
+   "zh": "收紧中文、日语、韩语、土耳其语中帖木儿（TIM）的人名同形拦截，修复将历史人物帖木儿（如「生下帖木儿」「征服者帖木儿的父系先祖」）误链为国家的问题，仅保留王朝/政权语境链接。",
+   "en": "Tightened Timurids (TIM) person-homonym guards in Chinese, Japanese, Korean, and Turkish so personal mentions of Timur are no longer linked as the Timurid country."
+  },
+  "auto": true
+ },
+ {
+  "id": "tiles-1.5.3",
+  "version": "1.5.3",
+  "date": "2026-12-07",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.2",
+  "to": "v1.5.3",
+  "title": {
+   "zh": "收紧全 11 语种中帖木儿",
+   "en": "Tightened person-homonym guards for Timurids"
+  },
+  "summary": {
+   "zh": "收紧全 11 语种中帖木儿（TIM）与合撒儿（QAS）的人名同形拦截，修复将历史人物帖木儿与成吉思汗之弟合撒儿误链为国家的问题（仅保留明确指代政权/王朝/时期的链接）。",
+   "en": "Tightened person-homonym guards for Timurids (TIM) and Qasar (QAS) across all 11 official languages so personal mentions of Timur and Genghis Khan's brother Qasar are no longer linked as countries."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.9.4",
   "version": "1.9.4",
   "date": "2026-12-07",
