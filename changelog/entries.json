@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.9.5",
+  "version": "1.9.5",
+  "date": "2026-12-07",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.9.4",
+  "to": "v1.9.5",
+  "title": {
+   "zh": "补齐全部 7 种非中英官方语言",
+   "en": "Completed all 14,139 missing translations across the 7…"
+  },
+  "summary": {
+   "zh": "补齐全部 7 种非中英官方语言（法/德/西/俄/波/日/韩）共 14,139 篇缺口译文，全库 19,221 条词条实现 9 种官方语言 100% 满覆，并重建全语种正文超链接（45,125 处）。",
+   "en": "Completed all 14,139 missing translations across the 7 remaining official languages (French, German, Spanish, Russian, Polish, Japanese, and Korean), bringing all 19,221 entries to 100% 9-language coverage and rebuilding all-language in-text links (45,125 links)."
+  },
+  "auto": true
+ },
+ {
   "id": "expanded-1.5.4",
   "version": "1.5.4",
   "date": "2026-12-07",
