@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.9.6",
+  "version": "1.9.6",
+  "date": "2026-12-08",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.9.5",
+  "to": "v1.9.6",
+  "title": {
+   "zh": "新增 390 个三剧本开局伯爵级可考历史王朝",
+   "en": "Added 390 historical starting count-tier dynasties"
+  },
+  "summary": {
+   "zh": "新增 390 个三剧本开局伯爵级可考历史王朝（含霍亨索伦、孔特维尔与纳韦尔等）及历史人物苏萨的阿德莱德，全 9 种官方语言 100% 同步上线并重建全语种超链接（45,780 处）。感谢 @韶华未歆 反馈。",
+   "en": "Added 390 historical starting count-tier dynasties (including Hohenzollern, Conteville, and Nevers) plus Adelaide of Susa across all 9 official game languages, rebuilding all-language in-text links (45,780 links). Thanks to @韶华未歆 for the feedback."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.9.5",
   "version": "1.9.5",
   "date": "2026-12-07",
