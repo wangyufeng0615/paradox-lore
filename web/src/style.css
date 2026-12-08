@@ -274,6 +274,9 @@ html[lang="fr"], html[lang="de"], html[lang="es"], html[lang="pt-BR"], html[lang
 #games a:hover { color: var(--text); background: var(--bg2); text-decoration: none; }
 #games a.on { color: var(--text); background: var(--bg2); border-color: var(--line2); }
 #nav { gap: 14px; font-size: 13.5px; }
+#contact-mail { flex: none; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+#contact-mail:hover { color: var(--link); }
+@media (max-width: 1120px) { .top-in { gap: 12px; } #contact-mail { font-size: 12px; } }
 #lang-sel { height: 34px; padding: 0 8px; border: 1px solid var(--line2); border-radius: 2px; background: var(--bg2); font: inherit; font-size: 13px; color: var(--text); cursor: pointer; }
 #lang-sel:hover { background: var(--bg3); }
 

@@ -280,6 +280,7 @@ function headerHtml(lang, activeGame, activeSection, pathWithoutLang) {
     + `<a id="nav-cl" href="/${lang}/changelog"${activeSection === 'changelog' ? ' class="on"' : ''}>${esc(t.changelog)}</a>`
     + `</nav>`
     + `<div class="search" role="search"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}" /><div id="results" hidden></div></div>`
+    + `<a id="contact-mail" href="mailto:alanwang424@gmail.com">alanwang424@gmail.com</a>`
     + langSwitcherHtml(lang, pathWithoutLang)
     + `</div>`
 }
