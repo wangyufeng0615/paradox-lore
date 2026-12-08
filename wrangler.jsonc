@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "eu5-wiki",
+  "name": "paradox-lore",
   "main": "./worker/index.js",
   "compatibility_date": "2026-07-01",
   "workers_dev": false,
@@ -13,10 +13,20 @@
     "run_worker_first": false
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "eu5-wiki-suggestions", "database_id": "49eaa0d5-b8a9-4b97-a643-0be88145d08a" }
+    {
+      "binding": "DB",
+      "database_name": "paradox-lore-suggestions",
+      "database_id": "87d48c48-ba47-4681-800f-a66e7985a66c"
+    }
   ],
   "routes": [
-    { "pattern": "lore.wangyufeng.org", "custom_domain": true }
+    {
+      "pattern": "lore.wangyufeng.org",
+      "custom_domain": true
+    }
   ],
-  "observability": { "enabled": true, "head_sampling_rate": 0.25 }
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.25
+  }
 }
