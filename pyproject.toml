@@ -1,5 +1,5 @@
 [project]
-name = "eu5-wiki-build"
+name = "paradox-lore-build"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["pyyaml", "numpy", "scipy", "shapely>=2"]
