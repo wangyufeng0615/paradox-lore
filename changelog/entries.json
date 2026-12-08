@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.10.0",
+  "version": "1.10.0",
+  "date": "2026-12-08",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.9.6",
+  "to": "v1.10.0",
+  "title": {
+   "zh": "总词条突破 20,000 大关！新增 140 个…",
+   "en": "20,000+ entries milestone! Added 140 historical landed dynasties"
+  },
+  "summary": {
+   "zh": "总词条突破 20,000 大关！新增 140 个历史有地王朝与 373 位高价值历史人物（含教宗英诺森三世、威廉·马歇尔、黑者奥拉夫、萨克森公爵马格努斯、源融、杜悰等），全 9 种官方语言 100% 满覆并重建全语种超链接（46,696 处）。",
+   "en": "20,000+ entries milestone! Added 140 historical landed dynasties and 373 notable historical characters (including Pope Innocent III, William Marshal, Olaf the Black, Magnus Duke of Saxony, Minamoto no Tōru, and Du Cong) across all 9 official game languages, rebuilding all-language in-text links (46,696 links)."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.9.6",
   "version": "1.9.6",
   "date": "2026-12-08",

@@ -69,7 +69,7 @@ GAMES = {
         "mods": ["3846107142"],
         "kinds": [
             "empire", "titular_empire", "kingdom", "titular_kingdom", "duchy", "titular_duchy",
-            "county", "barony", "character", "house", "culture", "heritage", "language",
+            "county", "barony", "character", "dynasty", "house", "culture", "heritage", "language",
             "holy_site", "project",
         ],
     },

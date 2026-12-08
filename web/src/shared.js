@@ -53,7 +53,7 @@ export const GAMES = {
     mods: ['3846107142'],
     defaultKind: 'county',
     kinds: ['empire', 'titular_empire', 'kingdom', 'titular_kingdom', 'duchy', 'titular_duchy', 'county', 'barony',
-      'character', 'house', 'culture', 'heritage', 'language', 'holy_site', 'project'],
+      'character', 'dynasty', 'house', 'culture', 'heritage', 'language', 'holy_site', 'project'],
   },
   v3: {
     id: 'v3', prefix: 'v3/', short: { zh: '维多利亚 3', en: 'Victoria 3', ja: 'Victoria 3', ko: '빅토리아 3' },

@@ -1,3 +1,4 @@
+import pathlib
 """统一构建四款 P 社游戏（6 款 Mod，词条数随各 Mod 发版变化，见 manifest.json）的 Wiki 数据。
 
 输出到 web/public/data/：
@@ -873,6 +874,20 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
     yml_map = load_latest_dist_yml(mod_sources.dist_dir("ck3-descriptions-expanded"), langs)
 
     TITLE_KINDS = {"empire", "titular_empire", "kingdom", "titular_kingdom", "duchy", "titular_duchy", "county", "barony"}
+    dyn_loc_by_id = {}
+    _dyn_dir = pathlib.Path(CK3_REPO).parent / "_gamefiles" / "ck3" / "game" / "common" / "dynasties"
+    if _dyn_dir.is_dir():
+        for _df in _dyn_dir.rglob("*.txt"):
+            _cur = None
+            for _ln in _df.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
+                _m1 = re.match(r"^([A-Za-z0-9_]+)\s*=\s*\{", _ln)
+                if _m1:
+                    _cur = _m1.group(1)
+                elif _cur:
+                    _m2 = re.search(r"\bname\s*=\s*\"?([A-Za-z0-9_]+)\"?", _ln)
+                    if _m2:
+                        dyn_loc_by_id[_cur] = _m2.group(1)
+                        _cur = None
     title_kind_by_id = {}
     pillar_kind_by_id = {}
     valid_entries = set(entries.keys())
@@ -912,7 +927,7 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
             fb_names[eid] = {"en": ent.get("en") or eid, "zh": ent.get("zh") or ent.get("en") or eid}
     converter = LinkConverter(
         "ck3", loc_map, valid_entries, entry_names,
-        extra_maps={"title_kind": title_kind_by_id, "pillar_kind": pillar_kind_by_id, "fallback_names": fb_names},
+        extra_maps={"title_kind": title_kind_by_id, "pillar_kind": pillar_kind_by_id, "fallback_names": fb_names, "dynasty_loc": dyn_loc_by_id},
     )
 
     def ck3_yml_key(kind, eid):
@@ -920,6 +935,8 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
             return f"ck3de_title_{eid}"
         if kind == "character":
             return f"ck3de_p1171_{eid}"
+        if kind == "dynasty":
+            return f"ck3de_dynasty_{eid}"
         if kind == "house":
             return f"ck3de_house_{eid}"
         if kind == "culture":
@@ -1045,11 +1062,24 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
                 if r:
                     inf.append(["location", *r])
                     parent_en, parent_zh = r[1], r[2]
+        elif kind == "dynasty":
+            cu = facts.get("culture")
+            if isinstance(cu, dict) and cu.get("id"):
+                r = ck3_ref("culture", cu["id"], cu.get("en"), cu.get("zh"))
+                if r:
+                    inf.append(["culture", *r])
+                    parent_en, parent_zh = r[1], r[2]
+            ms = [ck3_ref("character", str(h.get("id")), h.get("en"), h.get("zh")) for h in (facts.get("recorded_holders") or [])[:12] if isinstance(h, dict) and h.get("id")]
+            ms = [x for x in ms if x]
+            if ms:
+                rel.append(["members", ms])
         elif kind == "house":
             dy = facts.get("dynasty")
             if isinstance(dy, dict) and (dy.get("en") or dy.get("zh")):
-                inf.append(["dynasty", None, dy.get("en") or dy.get("zh"), dy.get("zh") or dy.get("en")])
-                parent_en, parent_zh = dy.get("en") or "", dy.get("zh") or ""
+                r = ck3_ref("dynasty", str(dy["id"]), dy.get("en"), dy.get("zh")) if dy.get("id") else [None, dy.get("en") or dy.get("zh"), dy.get("zh") or dy.get("en")]
+                if r:
+                    inf.append(["dynasty", *r])
+                    parent_en, parent_zh = r[1], r[2]
 
         meta = {
             "mod": "3846107142", "k": kind, "n": {"en": nm["en"], "zh": nm["zh"]},

@@ -108,6 +108,8 @@ class LinkConverter:
                 return "culture", tid
             if func == "GetCulturePillar":
                 return self.extra.get("pillar_kind", {}).get(tid), tid
+            if func == "GetDynastyByID":
+                return "dynasty", tid
             if func == "GetDynastyHouseByID":
                 mapped = self.extra.get("house_id_by_key", {}).get(tid, tid)
                 return "house", mapped

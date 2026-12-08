@@ -251,7 +251,7 @@ def main():
 - Wiki Hub (all 4 games): {SITE}/{{lang}}/
 - EU5: {SITE}/{{lang}}/eu5/{{kind}}/{{id}}  (interactive map at {SITE}/{{lang}}/eu5/)
 - EU4: {SITE}/{{lang}}/eu4/{{kind}}/{{id}}  (kinds: province, wonder)
-- CK3: {SITE}/{{lang}}/ck3/{{kind}}/{{id}}  (15 kinds: empire, kingdom, duchy, county, barony, character, house, culture, heritage, language, holy_site, project, titular titles)
+- CK3: {SITE}/{{lang}}/ck3/{{kind}}/{{id}}  (16 kinds: empire, kingdom, duchy, county, barony, character, dynasty, house, culture, heritage, language, holy_site, project, titular titles)
 - Victoria 3: {SITE}/{{lang}}/v3/{{kind}}/{{id}}  (13 kinds: region, state, hub, starting_country, formable_country, other_country, character, trait, company, good, monument, culture, religion)
 - Category indexes (every entry linked, server-rendered): {SITE}/{{lang}}/{{game}}/list/{{kind}}
 - **AI Agent & Markdown access (recommended)**: Append `.md` to any article URL, OR send `Accept: text/markdown` to any article, game portal, or hub URL to receive clean, token-efficient Markdown directly (with `x-markdown-tokens` header). AI crawlers and agents are explicitly welcomed.
