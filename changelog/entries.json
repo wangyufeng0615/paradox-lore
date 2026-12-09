@@ -1,5 +1,23 @@
 [
  {
+  "id": "v3-1.5.0",
+  "version": "1.5.0",
+  "date": "2026-12-09",
+  "mod": "3845677160",
+  "repo": "v3-descriptions-expanded",
+  "from": "v1.4.3",
+  "to": "v1.5.0",
+  "title": {
+   "zh": "原生支持热门 Mod《More Unique C…",
+   "en": "Added native support for More Unique Companies"
+  },
+  "summary": {
+   "zh": "原生支持热门 Mod《More Unique Companies》，新增 620 家历史公司介绍（全 11 语零冲突，无需额外补丁；感谢 @Serenisima 的建议）。",
+   "en": "Added native support for More Unique Companies (+620 historical companies across all 11 official languages, zero conflicts, no separate patch needed; thanks to @Serenisima)."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.10.0",
   "version": "1.10.0",
   "date": "2026-12-08",
