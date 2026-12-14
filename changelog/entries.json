@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.11.0",
+  "version": "1.11.0",
+  "date": "2026-12-14",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.10.0",
+  "to": "v1.11.0",
+  "title": {
+   "zh": "为 317 条核心头衔、文化、传承、语言与圣地词…",
+   "en": "Enriched 317 core titles"
+  },
+  "summary": {
+   "zh": "为 317 条核心头衔、文化、传承、语言与圣地词条精炼融入一句话词源与名号由来（如的黎波里、腓力波波利斯、波斯/埃兰沙赫尔、埃及/凯麦特、阿拉伯、耶路撒冷等），并在必要处克制标注核心原文，同步完成全 9 种官方语言重译与全语种超链接重建（46,655 处）。感谢 @hydrargyrum 的好点子！",
+   "en": "Enriched 317 core titles, cultures, heritages, languages, and holy sites with concise one-sentence etymologies and naming origins (such as Tripoli, Philippopolis, Persia/Eranshahr, Egypt/Kemet, Arabia, and Jerusalem) plus restrained original-term glosses, updated across all 9 official languages with rebuilt in-text links (46,655 links). Thanks to @hydrargyrum for the suggestion!"
+  },
+  "auto": true
+ },
+ {
   "id": "v3-1.5.0",
   "version": "1.5.0",
   "date": "2026-12-09",
