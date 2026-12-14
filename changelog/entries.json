@@ -1,5 +1,23 @@
 [
  {
+  "id": "tiles-1.5.4",
+  "version": "1.5.4",
+  "date": "2026-12-15",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.3",
+  "to": "v1.5.4",
+  "title": {
+   "zh": "按玩家反馈修订美国东部沿海 30 个地块",
+   "en": "Applied US East Coast player feedback across 30 locations in…"
+  },
+  "summary": {
+   "zh": "按玩家反馈修订美国东部沿海 30 个地块（全部 11 种官方语言同步）：纠偏匹兹堡、亚特兰大、蒙哥马利与南卡哥伦比亚归属，规范“塔拉哈西”译名并微调切萨皮克措辞，新增布法罗、罗切斯特、锡拉丘兹、伊萨卡、葛底斯堡、纽瓦克、大西洋城、夏洛茨维尔、亨茨维尔、伯明翰等 21 座知名城市与地标；同时为“后世城市行”加上防误链保护，根治全库 19 处误链旧大陆同名地点的问题。",
+   "en": "Applied US East Coast player feedback across 30 locations in all 11 official languages (corrected Pittsburgh, Atlanta, Montgomery, Columbia SC, Tallahassee Chinese name, and Chesapeake wording; added 21 major East Coast cities and landmarks), and guarded later-city lines against false Old World tooltip links (19 cross-region mislinks cleaned up)."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.11.0",
   "version": "1.11.0",
   "date": "2026-12-14",
