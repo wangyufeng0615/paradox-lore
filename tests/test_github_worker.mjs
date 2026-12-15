@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { buildContributionPayload, buildPrTitle, buildPrBody, createContributionPr } from '../worker/github.js'
+import { buildContributionPayload, buildPrTitle, buildPrBody, createContributionPr, safeFence, neutralizeMarkdown } from '../worker/github.js'
+import { normalizeClientIp } from '../worker/suggestions.js'
 
 // 1. Public credit payload & PR body
 const p1 = buildContributionPayload({
@@ -83,12 +84,44 @@ try {
   const res = await createContributionPr({ GITHUB_PR_TOKEN: 'ghp_test_mock' }, p1)
   assert.equal(res.pr_number, 42)
   assert.equal(res.pr_url, 'https://github.com/wangyufeng0615/paradox-lore/pull/42')
-  assert.equal(calls.length, 5)
+  assert.equal(calls.length, 4)
+  assert.deepEqual(res.labels, ['lore-edit', 'eu5', 'correction'])
   // Verify UTF-8 round-trip of Base64 commit content
   const decoded = Buffer.from(calls[2].body.content, 'base64').toString('utf8')
   const parsed = JSON.parse(decoded)
   assert.equal(parsed.credit.display_name, '深蓝玩家')
   assert.equal(parsed.entry.entry_name, '巴黎')
+} finally {
+  globalThis.fetch = origFetch
+}
+
+
+// 4. Fence escape & @mention / HTML neutralization
+assert.equal(safeFence('plain'), '```')
+assert.equal(safeFence('has ``` triple'), '````')
+const neut = neutralizeMarkdown('cc @octocat <img src=x> ![pic](https://evil)')
+assert.ok(!neut.includes('@octocat') && neut.includes('@\u200boctocat'))
+assert.ok(!neut.includes('<img') && neut.includes('&lt;img'))
+assert.ok(neut.includes('\\!['))
+
+// 5. IPv6 /64 normalization
+assert.equal(normalizeClientIp('2001:db8:85a3::8a2e:370:7334'), '2001:0db8:85a3:0000::/64')
+assert.equal(normalizeClientIp('2001:db8:85a3:0:ffff:ffff:ffff:ffff'), '2001:0db8:85a3:0000::/64')
+assert.equal(normalizeClientIp('1.2.3.4'), '1.2.3.4')
+
+// 6. Orphan branch cleanup when commit step fails
+const cleanCalls = []
+globalThis.fetch = async (url, init = {}) => {
+  cleanCalls.push({ method: init.method || 'GET', url })
+  if (url.endsWith('/git/ref/heads/main')) return new Response(JSON.stringify({ object: { sha: 'abc' } }), { status: 200 })
+  if (url.endsWith('/git/refs')) return new Response(JSON.stringify({ ref: 'refs/heads/x' }), { status: 201 })
+  if (url.includes('/contents/')) return new Response('boom', { status: 500 })
+  if (init.method === 'DELETE') return new Response('', { status: 204 })
+  throw new Error('unexpected ' + url)
+}
+try {
+  await assert.rejects(() => createContributionPr({ GITHUB_PR_TOKEN: 'ghp_test' }, p1))
+  assert.ok(cleanCalls.some((c) => c.method === 'DELETE' && c.url.includes('/git/refs/heads/contrib/')))
 } finally {
   globalThis.fetch = origFetch
 }

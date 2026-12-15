@@ -820,6 +820,12 @@ async function openEditFromPage() {
   if (!rawEl) return
   let entry
   try { entry = JSON.parse(rawEl.textContent) } catch { return }
+  if (!entry.text) {
+    entry.text = [...document.querySelectorAll('.article .text p')]
+      .map((el) => el.textContent.trim())
+      .filter(Boolean)
+      .join('\n\n')
+  }
   const { openEntryEditor } = await import('./editor.js')
   await openEntryEditor(entry)
 }

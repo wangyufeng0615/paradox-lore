@@ -139,6 +139,7 @@ export const UI = {
     editErrShort: '词条正文至少需要 5 个字符',
     editErrName: '勾选公开致谢时请填写署名，或取消勾选匿名提交',
     editErrTurnstile: '请先完成人机验证',
+    editErrTurnstileBlocked: '人机验证脚本未能加载（可能被广告拦截插件或网络屏蔽）。请暂时放行 challenges.cloudflare.com 后重试，或直接通过创意工坊 / GitHub 反馈。',
     homeDesc: (loc, eu5, all) => `《欧陆风云 5》交互地图：点开 ${loc.toLocaleString()} 个地块中的任意一个即可阅读历史介绍；另收录人物、国家、文化、王朝等，EU5 共 ${eu5.toLocaleString()} 篇（11 种语言），连同欧陆风云 4、十字军之王 3、维多利亚 3 合计 ${all.toLocaleString()} 篇词条。`,
   },
   en: {
@@ -201,6 +202,7 @@ export const UI = {
     editErrShort: 'Entry text must be at least 5 characters',
     editErrName: 'Please enter a display name for credit, or uncheck to submit anonymously',
     editErrTurnstile: 'Please complete human verification first',
+    editErrTurnstileBlocked: 'Human verification failed to load (possibly blocked by an ad blocker or network filter). Please allow challenges.cloudflare.com and retry, or submit via Steam Workshop / GitHub.',
     homeDesc: (loc, eu5, all) => `Interactive Europa Universalis V map: click any of ${loc.toLocaleString()} locations to read its history. ${eu5.toLocaleString()} EU5 entries in 11 languages (characters, countries, cultures, dynasties and more), plus EU4, CK3 and Victoria 3, ${all.toLocaleString()} entries in total.`,
   },
   fr: {

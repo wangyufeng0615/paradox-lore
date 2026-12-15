@@ -53,7 +53,7 @@ MOD_KEY_BY_ID = {
 }
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,120}$")
 FORBIDDEN_TEXT_RE = re.compile(r"<\s*script\b|javascript:", re.I)
-FORBIDDEN_NAME_RE = re.compile(r"[\r\n\x00-\x1f\[\]]")
+FORBIDDEN_NAME_RE = re.compile(r"[\r\n\x00-\x1f\[\]`]")
 
 
 def is_valid_http_url(url: str) -> bool:
@@ -226,6 +226,12 @@ def make_credit_snippets(data: dict) -> dict[str, str]:
     }
 
 
+def safe_fence(text: str) -> str:
+    runs = re.findall(r"`+", text or "")
+    max_run = max((len(r) for r in runs), default=2)
+    return "`" * max(3, max_run + 1)
+
+
 def render_diff(orig: str, sugg: str) -> str:
     a = norm_text(orig).splitlines()
     b = norm_text(sugg).splitlines()
@@ -257,6 +263,8 @@ def render_report(results: list[tuple[pathlib.Path, list[str], dict | None]]) ->
         e = data["entry"]
         c = data["change"]
         snippets = make_credit_snippets(data)
+        diff_body = render_diff(c.get("original_text", ""), c.get("suggested_text", ""))
+        diff_fence = safe_fence(diff_body)
         lines.extend([
             f"- **Entry**: `{e['game']}` / `{e['kind']}/{e['entry_id']}` ({e.get('entry_name', '')}, lang `{e['lang']}`)",
             f"- **Target Mod Repo**: `{e.get('mod_repo') or 'n/a'}` (Steam `{e.get('mod_id') or 'n/a'}` · base `v{e.get('mod_version') or '?'}`)",
@@ -265,9 +273,9 @@ def render_report(results: list[tuple[pathlib.Path, list[str], dict | None]]) ->
             "",
             "<details><summary>Unified Diff Preview</summary>",
             "",
-            "```diff",
-            render_diff(c.get("original_text", ""), c.get("suggested_text", "")),
-            "```",
+            f"{diff_fence}diff",
+            diff_body,
+            diff_fence,
             "</details>",
             "",
             "#### Ready-to-Use Credits (致谢成品预览)",
@@ -295,10 +303,18 @@ def render_report(results: list[tuple[pathlib.Path, list[str], dict | None]]) ->
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate lore edit contribution PR files.")
     parser.add_argument("files", nargs="*", help="Contribution JSON files to validate.")
+    parser.add_argument("--from-stdin-nul", action="store_true", help="Read NUL-delimited file paths from stdin (injection-safe for git diff -z).")
     parser.add_argument("--report-out", help="Write Markdown PR comment report to this path.")
     args = parser.parse_args(argv)
 
-    paths = [pathlib.Path(f) for f in args.files if f.endswith(".json")]
+    raw_files = list(args.files)
+    if args.from_stdin_nul:
+        raw_bytes = sys.stdin.buffer.read()
+        for item in raw_bytes.split(b"\x00"):
+            if item:
+                raw_files.append(item.decode("utf-8", errors="surrogateescape"))
+
+    paths = [pathlib.Path(f) for f in raw_files if f.endswith(".json") and pathlib.Path(f).is_file()]
     results = [(p, *validate_one(p)) for p in paths]
     report = render_report(results)
 

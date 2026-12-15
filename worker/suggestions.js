@@ -1,12 +1,18 @@
 import { GAMES, GAME_LIST, LANG_SET, SITE, entryPath, stripLinks } from '../web/src/shared.js'
-import { DEFAULT_GITHUB_REPO, buildContributionPayload, createContributionPr } from './github.js'
+import { DEFAULT_GITHUB_REPO, applyPrLabels, buildContributionPayload, createContributionPr } from './github.js'
 
 const ID_RE = /^[A-Za-z0-9_.-]{1,120}$/
+const FORBIDDEN_NAME_RE = /[\r\n\x00-\x1f[\]`]/
+const FORBIDDEN_TEXT_RE = /<\s*script\b|javascript:/i
 const CATEGORIES = new Set(['correction', 'improvement', 'translation', 'bug', 'other'])
 const PLATFORMS = new Set(['workshop', 'bilibili', 'reddit', 'github', 'wiki', 'other'])
 const STATUSES = new Set(['pending', 'approved', 'rejected', 'applied'])
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
+const GLOBAL_PR_HOUR_CAP = 20
+const GLOBAL_PR_DAY_CAP = 60
+const ALLOWED_HOSTNAMES = new Set(['lore.wangyufeng.org', 'localhost', '127.0.0.1'])
+const EXPECTED_TURNSTILE_ACTION = 'turnstile-spin-v1'
 
 const BASE_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -69,6 +75,34 @@ function normalizeCompareText(s) {
   return String(s || '').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').trim()
 }
 
+// Collapse IPv6 addresses to /64 prefix so a single host cannot rotate interface IDs to bypass rate limits.
+export function normalizeClientIp(ip) {
+  const raw = String(ip || 'unknown').trim().toLowerCase()
+  if (!raw.includes(':')) return raw
+  const noZone = raw.split('%')[0]
+  const [left, right] = noZone.split('::')
+  const leftParts = left ? left.split(':').filter(Boolean) : []
+  const rightParts = right ? right.split(':').filter(Boolean) : []
+  const missing = 8 - (leftParts.length + rightParts.length)
+  if (missing < 0) return raw
+  const full = [...leftParts, ...Array(missing).fill('0'), ...rightParts].map((g) => g.padStart(4, '0'))
+  return full.slice(0, 4).join(':') + '::/64'
+}
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true
+  try {
+    const u = new URL(origin)
+    if (u.origin === SITE) return true
+    if ((u.hostname === 'localhost' || u.hostname === '127.0.0.1') && (u.protocol === 'http:' || u.protocol === 'https:')) {
+      return true
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
 async function sha256Hex(input) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input))
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
@@ -104,10 +138,17 @@ async function verifyTurnstile(env, token, ip) {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: form.toString(),
+      signal: AbortSignal.timeout(8000),
     })
     const data = await res.json()
     if (!data?.success) {
       return { ok: false, error: 'Human verification failed, please retry' }
+    }
+    if (data.hostname && !ALLOWED_HOSTNAMES.has(String(data.hostname).toLowerCase())) {
+      return { ok: false, error: 'Human verification hostname mismatch' }
+    }
+    if (data.action && data.action !== EXPECTED_TURNSTILE_ACTION) {
+      return { ok: false, error: 'Human verification action mismatch' }
     }
     return { ok: true, skipped: false }
   } catch {
@@ -129,6 +170,7 @@ async function notifyBark(env, item) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify({ title, body, url: targetUrl, group: 'lore-wiki' }),
+      signal: AbortSignal.timeout(5000),
     })
   } catch {
     // Best-effort push; never fail submission on notification error.
@@ -204,6 +246,11 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
       return json({ ok: false, error: 'Method not allowed' }, 405, { Allow: 'POST, OPTIONS' })
     }
 
+    const origin = req.headers.get('Origin') || ''
+    if (origin && !isAllowedOrigin(origin)) {
+      return json({ ok: false, error: 'Cross-origin submission not allowed' }, 403)
+    }
+
     let body
     try {
       const raw = await req.text()
@@ -228,7 +275,6 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
     const reason = cleanStr(body?.reason, 1200)
     const contact = cleanSingleLine(body?.contact, 120)
 
-    // Credit fields (backward compatible with legacy author_name)
     const hasExplicitConsent = typeof body?.credit_consent === 'boolean'
     const rawCreditName = cleanSingleLine(body?.credit_name ?? body?.author_name ?? '', 80)
     const creditConsent = hasExplicitConsent ? body.credit_consent : Boolean(rawCreditName)
@@ -241,6 +287,7 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
     if (!LANG_SET.has(lang)) return json({ ok: false, error: 'Invalid lang' }, 400)
     if (!CATEGORIES.has(category)) return json({ ok: false, error: 'Invalid category' }, 400)
     if (suggestedText.length < 5) return json({ ok: false, error: 'Suggested text must be at least 5 characters' }, 400)
+    if (FORBIDDEN_TEXT_RE.test(suggestedText)) return json({ ok: false, error: 'Suggested text contains forbidden markup' }, 400)
 
     const sources = parseSources(body?.sources)
     if (sources === null) {
@@ -253,6 +300,9 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
     if (creditConsent) {
       if (!rawCreditName) {
         return json({ ok: false, error: 'Display name is required when public credit is enabled' }, 400)
+      }
+      if (FORBIDDEN_NAME_RE.test(rawCreditName)) {
+        return json({ ok: false, error: 'Display name cannot contain brackets or backticks' }, 400)
       }
       if (!PLATFORMS.has(creditPlatform)) {
         return json({ ok: false, error: 'Invalid credit platform' }, 400)
@@ -290,9 +340,11 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
       return json({ ok: false, error: 'No changes detected compared to current entry text' }, 400)
     }
 
-    // Sliding-window IP rate limit
-    const ipHash = (await sha256Hex(`${ip}:${env.SUGGESTIONS_ADMIN_TOKEN || 'lore-salt'}`)).slice(0, 32)
-    const sinceIso = new Date(Date.now() - RATE_LIMIT_WINDOW_MS).toISOString()
+    // Sliding-window per-IP (/64 for IPv6) rate limit
+    const normIp = normalizeClientIp(ip)
+    const ipHash = (await sha256Hex(`${normIp}:${env.SUGGESTIONS_ADMIN_TOKEN || 'lore-salt'}`)).slice(0, 32)
+    const nowMs = Date.now()
+    const sinceIso = new Date(nowMs - RATE_LIMIT_WINDOW_MS).toISOString()
     const rateRow = await env.DB.prepare(
       'SELECT COUNT(*) AS cnt FROM suggestions WHERE ip_hash = ? AND created_at >= ?'
     ).bind(ipHash, sinceIso).first()
@@ -300,7 +352,7 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
       return json({ ok: false, error: 'Rate limit exceeded, please try again later' }, 429)
     }
 
-    const now = new Date().toISOString()
+    const now = new Date(nowMs).toISOString()
     const id = crypto.randomUUID()
     const ua = cleanStr(req.headers.get('User-Agent') || '', 200)
 
@@ -324,14 +376,27 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
       creditUrl,
     })
 
-    // Attempt to open GitHub PR when GITHUB_PR_TOKEN is configured; gracefully fall back to D1 queue on outage.
+    // Global PR flood circuit-breaker: fall back to D1 queue if hourly/daily PR cap reached.
     let prInfo = null
     let adminNote = ''
     if ((env.GITHUB_PR_TOKEN || '').trim()) {
-      try {
-        prInfo = await createContributionPr(env, payload)
-      } catch (err) {
-        adminNote = `github_pr_error: ${String(err?.message || err).slice(0, 240)}`
+      const hourAgo = new Date(nowMs - 60 * 60 * 1000).toISOString()
+      const dayAgo = new Date(nowMs - 24 * 60 * 60 * 1000).toISOString()
+      const [hRow, dRow] = await Promise.all([
+        env.DB.prepare('SELECT COUNT(*) AS cnt FROM suggestions WHERE pr_number IS NOT NULL AND created_at >= ?').bind(hourAgo).first(),
+        env.DB.prepare('SELECT COUNT(*) AS cnt FROM suggestions WHERE pr_number IS NOT NULL AND created_at >= ?').bind(dayAgo).first(),
+      ])
+      if ((hRow?.cnt || 0) >= GLOBAL_PR_HOUR_CAP || (dRow?.cnt || 0) >= GLOBAL_PR_DAY_CAP) {
+        adminNote = 'global_pr_cap_reached: queued in D1'
+      } else {
+        try {
+          prInfo = await createContributionPr(env, payload)
+          if (prInfo?.pr_number && prInfo.labels?.length) {
+            ctx.waitUntil(applyPrLabels(env, prInfo.pr_number, prInfo.labels))
+          }
+        } catch (err) {
+          adminNote = `github_pr_error: ${String(err?.message || err).slice(0, 240)}`
+        }
       }
     }
 

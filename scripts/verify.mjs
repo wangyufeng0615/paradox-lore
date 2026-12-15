@@ -291,6 +291,8 @@ const checks = [
     assert.equal(zhArt.status, 200)
     assert.ok(zhArt.text.includes('data-open-edit'), 'ZH article has self-service edit button')
     assert.ok(zhArt.text.includes('id="entry-edit-data"'), 'ZH article embeds entry-edit-data JSON')
+    const editJsonMatch = zhArt.text.match(/<script type="application\/json" id="entry-edit-data">(.*?)<\/script>/s)
+    assert.ok(editJsonMatch && editJsonMatch[1].length < 350 && !editJsonMatch[1].includes('"text":'), 'entry-edit-data omits duplicate text to save bandwidth')
     assert.ok(zhArt.text.includes('GitHub PR') && zhArt.text.includes('致谢'), 'ZH edit notice mentions GitHub PR and credits')
 
     const enArt = await get('/en/eu5/location/paris')

@@ -19,13 +19,24 @@ function loadTurnstileScript() {
   if (window.turnstile) return Promise.resolve(window.turnstile)
   if (!turnstileScriptPromise) {
     turnstileScriptPromise = new Promise((resolve, reject) => {
+      let settled = false
+      const done = (fn, arg) => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        fn(arg)
+      }
+      const timer = setTimeout(() => done(reject, new Error('Turnstile timeout')), 8000)
       const s = document.createElement('script')
       s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
       s.async = true
       s.defer = true
-      s.onload = () => resolve(window.turnstile)
-      s.onerror = () => reject(new Error('Failed to load Turnstile'))
+      s.onload = () => (window.turnstile ? done(resolve, window.turnstile) : done(reject, new Error('Turnstile unavailable')))
+      s.onerror = () => done(reject, new Error('Turnstile blocked'))
       document.head.appendChild(s)
+    }).catch((err) => {
+      turnstileScriptPromise = null
+      throw err
     })
   }
   return turnstileScriptPromise
@@ -236,9 +247,12 @@ export async function openEntryEditor(entry) {
           theme: 'light',
           callback: (tok) => { turnstileToken = tok; showErr('') },
           'expired-callback': () => { turnstileToken = '' },
+          'error-callback': () => { turnstileToken = ''; showErr(t.editErrTurnstileBlocked) },
         })
       }
-    } catch { /* fallback to server response */ }
+    } catch {
+      if (activeOverlay === overlay) showErr(t.editErrTurnstileBlocked)
+    }
   }
 
   ta.focus()

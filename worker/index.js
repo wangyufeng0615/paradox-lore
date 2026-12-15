@@ -472,8 +472,7 @@ function articleHtml(entry, game, kind, id, lang) {
   const editMetaJson = JSON.stringify({
     game, kind, id, lang, effLang: entry.effLang || lang,
     name, mod: String(modId || ''), repo: MODS[modId]?.repo || '', ver: MODS[modId]?.ver || '',
-    text: stripLinks(text || '').trim(),
-  }).replace(/</g, '\\u003c')
+  }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
   const notice = `<aside class="edit-notice" role="note">`
     + `<div class="en-body">${editIcon}<p>${esc(t.editNotice)}</p></div>`
     + `<div class="en-actions">`

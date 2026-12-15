@@ -123,5 +123,17 @@ class ValidateContributionTests(unittest.TestCase):
         self.assertTrue(eu5.name == "andujar.yaml")
 
 
+    def test_safe_fence_prevents_backtick_escape(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = self._write(
+                td,
+                "contributions/entries/ck3/county/c_roma--zh--fence.json",
+                sample_payload(change={"suggested_text": "包含三反引号\n```\n![](https://evil.test)\n```\n的正文"}),
+            )
+            errs, data = v.validate_one(p)
+            self.assertEqual(errs, [])
+            report = v.render_report([(p, errs, data)])
+            self.assertIn("````diff", report)
+
 if __name__ == "__main__":
     unittest.main()

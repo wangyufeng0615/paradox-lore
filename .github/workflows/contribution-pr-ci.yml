@@ -20,32 +20,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Find changed contribution files
-        id: changed
-        run: |
-          BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-          FILES=$(git diff --name-only --diff-filter=AM "$BASE_SHA" "$HEAD_SHA" -- 'contributions/entries/**/*.json' || true)
-          echo "files<<EOF" >> "$GITHUB_OUTPUT"
-          echo "$FILES" >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
-
-      - name: Validate contribution payload and generate credits report
+      - name: Validate contribution payloads and generate credits report
         id: validate
         continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          mapfile -t FILE_LIST <<< "${{ steps.changed.outputs.files }}"
-          VALID_FILES=()
-          for f in "${FILE_LIST[@]}"; do
-            if [ -n "$f" ] && [ -f "$f" ]; then
-              VALID_FILES+=("$f")
-            fi
-          done
-          if [ "${#VALID_FILES[@]}" -eq 0 ]; then
-            echo "No added/modified contribution JSON files." > pr-report.md
-            exit 0
-          fi
-          python3 scripts/validate_contribution_pr.py "${VALID_FILES[@]}" --report-out pr-report.md
+          # Stream NUL-delimited changed paths directly into Python — zero shell expansion / expression injection surface.
+          git diff -z --name-only --diff-filter=AM "$BASE_SHA" "$HEAD_SHA" -- 'contributions/entries/**/*.json' \
+            | python3 scripts/validate_contribution_pr.py --from-stdin-nul --report-out pr-report.md
 
       - name: Publish Step Summary
         run: |
