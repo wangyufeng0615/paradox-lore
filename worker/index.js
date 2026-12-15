@@ -39,13 +39,14 @@ const GAME_SCHEMA = {
 
 const csp = (nonce) => [
   "default-src 'self'",
-  `script-src 'self' 'nonce-${nonce}' 'sha256-${BUILD.map.integrity}' https://static.cloudflareinsights.com`,
+  `script-src 'self' 'nonce-${nonce}' 'sha256-${BUILD.map.integrity}' https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self' https://cloudflareinsights.com",
+  "connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
-  'child-src blob:',
+  'child-src blob: https://challenges.cloudflare.com',
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
