@@ -1,7 +1,9 @@
-import { GAMES, GAME_LIST, LANG_SET, SITE, entryPath } from '../web/src/shared.js'
+import { GAMES, GAME_LIST, LANG_SET, SITE, entryPath, stripLinks } from '../web/src/shared.js'
+import { DEFAULT_GITHUB_REPO, buildContributionPayload, createContributionPr } from './github.js'
 
 const ID_RE = /^[A-Za-z0-9_.-]{1,120}$/
 const CATEGORIES = new Set(['correction', 'improvement', 'translation', 'bug', 'other'])
+const PLATFORMS = new Set(['workshop', 'bilibili', 'reddit', 'github', 'wiki', 'other'])
 const STATUSES = new Set(['pending', 'approved', 'rejected', 'applied'])
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
@@ -20,7 +22,51 @@ function json(data, status = 200, extra = {}) {
 
 function cleanStr(v, maxLen) {
   if (typeof v !== 'string') return ''
-  return v.trim().slice(0, maxLen)
+  return v.replace(/\r\n/g, '\n').trim().slice(0, maxLen)
+}
+
+function cleanSingleLine(v, maxLen) {
+  return cleanStr(v, maxLen).replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim()
+}
+
+function normalizeHttpUrl(raw, maxLen = 300) {
+  const s = cleanSingleLine(raw, maxLen)
+  if (!s) return ''
+  try {
+    const u = new URL(s)
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null
+    if (!u.hostname || u.hostname.includes(' ')) return null
+    return u.toString()
+  } catch {
+    return null
+  }
+}
+
+function parseSources(raw) {
+  if (!raw) return []
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === 'string'
+      ? raw.split(/\r?\n/)
+      : []
+  const out = []
+  const seen = new Set()
+  for (const item of list) {
+    const s = cleanSingleLine(item, 400)
+    if (!s) continue
+    const norm = normalizeHttpUrl(s, 400)
+    if (!norm) return null
+    if (!seen.has(norm)) {
+      seen.add(norm)
+      out.push(norm)
+      if (out.length >= 5) break
+    }
+  }
+  return out
+}
+
+function normalizeCompareText(s) {
+  return String(s || '').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').trim()
 }
 
 async function sha256Hex(input) {
@@ -43,31 +89,103 @@ function isAuthorized(req, env) {
   return timingSafeEqual(auth.slice(7).trim(), secret)
 }
 
+async function verifyTurnstile(env, token, ip) {
+  const secret = (env.TURNSTILE_SECRET_KEY || '').trim()
+  if (!secret) return { ok: true, skipped: true }
+  if (!token || typeof token !== 'string' || token.length > 2048) {
+    return { ok: false, error: 'Missing human verification token' }
+  }
+  try {
+    const form = new URLSearchParams()
+    form.set('secret', secret)
+    form.set('response', token.trim())
+    if (ip && ip !== 'unknown') form.set('remoteip', ip)
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+    })
+    const data = await res.json()
+    if (!data?.success) {
+      return { ok: false, error: 'Human verification failed, please retry' }
+    }
+    return { ok: true, skipped: false }
+  } catch {
+    return { ok: false, error: 'Verification service unavailable, please retry' }
+  }
+}
+
 async function notifyBark(env, item) {
   const barkUrl = env.BARK_URL
   if (!barkUrl) return
   try {
     const base = barkUrl.replace(/\/+$/, '')
-    const articleUrl = `${SITE}${entryPath(item.lang, item.game, item.kind, item.entry_id)}`
-    const title = `Wiki 建议 · ${item.game.toUpperCase()} ${item.entry_name || item.entry_id}`
-    const body = `[${item.category}/${item.lang}] ${item.suggested_text.slice(0, 140)}`
+    const targetUrl = item.pr_url || `${SITE}${entryPath(item.lang, item.game, item.kind, item.entry_id)}`
+    const creditNote = item.credit_consent && item.credit_name ? ` · 署名 ${item.credit_name}` : ' · 匿名'
+    const prTag = item.pr_number ? ` PR #${item.pr_number}` : ''
+    const title = `Wiki 编辑${prTag} · ${item.game.toUpperCase()} ${item.entry_name || item.entry_id}`
+    const body = `[${item.category}/${item.lang}${creditNote}] ${item.reason || item.suggested_text.slice(0, 120)}`
     await fetch(base, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ title, body, url: articleUrl, group: 'lore-wiki' }),
+      body: JSON.stringify({ title, body, url: targetUrl, group: 'lore-wiki' }),
     })
   } catch {
     // Best-effort push; never fail submission on notification error.
   }
 }
 
-export async function handleSuggestionsApi(req, env, ctx) {
+let schemaReady = false
+const EXTRA_COLUMNS = [
+  ['original_text', "TEXT NOT NULL DEFAULT ''"],
+  ['sources_json', "TEXT NOT NULL DEFAULT '[]'"],
+  ['credit_consent', 'INTEGER NOT NULL DEFAULT 1'],
+  ['credit_platform', "TEXT NOT NULL DEFAULT 'workshop'"],
+  ['credit_url', "TEXT NOT NULL DEFAULT ''"],
+  ['mod_id', "TEXT NOT NULL DEFAULT ''"],
+  ['pr_number', 'INTEGER'],
+  ['pr_url', "TEXT NOT NULL DEFAULT ''"],
+  ['pr_branch', "TEXT NOT NULL DEFAULT ''"],
+]
+
+async function ensureSchema(db) {
+  if (schemaReady) return
+  try {
+    const info = await db.prepare('PRAGMA table_info(suggestions)').all()
+    const existing = new Set((info.results || []).map((r) => r.name))
+    for (const [col, def] of EXTRA_COLUMNS) {
+      if (!existing.has(col)) {
+        await db.prepare(`ALTER TABLE suggestions ADD COLUMN ${col} ${def}`).run()
+      }
+    }
+    schemaReady = true
+  } catch {
+    // Allow retry on next request if D1 had a transient error.
+  }
+}
+
+export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
   const url = new URL(req.url)
   const path = url.pathname
+
+  // Public editor runtime config: GET /_api/edit-config
+  if (path === '/_api/edit-config') {
+    if (req.method !== 'GET') return json({ ok: false, error: 'Method not allowed' }, 405, { Allow: 'GET' })
+    const siteKey = (env.TURNSTILE_SITE_KEY || '').trim()
+    const turnstileEnabled = Boolean(siteKey && (env.TURNSTILE_SECRET_KEY || '').trim())
+    return json({
+      ok: true,
+      pr_enabled: Boolean((env.GITHUB_PR_TOKEN || '').trim()),
+      turnstile_enabled: turnstileEnabled,
+      turnstile_site_key: turnstileEnabled ? siteKey : '',
+      github_repo: (env.GITHUB_REPO || DEFAULT_GITHUB_REPO).trim(),
+    }, 200, { 'Cache-Control': 'public, max-age=60' })
+  }
 
   if (!env.DB) {
     return json({ ok: false, error: 'Database binding not configured' }, 503)
   }
+  await ensureSchema(env.DB)
 
   // Public submission endpoint: POST /_api/suggestions
   if (path === '/_api/suggestions') {
@@ -89,7 +207,7 @@ export async function handleSuggestionsApi(req, env, ctx) {
     let body
     try {
       const raw = await req.text()
-      if (raw.length > 16384) return json({ ok: false, error: 'Payload too large' }, 413)
+      if (raw.length > 32768) return json({ ok: false, error: 'Payload too large' }, 413)
       body = JSON.parse(raw)
     } catch {
       return json({ ok: false, error: 'Invalid JSON body' }, 400)
@@ -97,28 +215,82 @@ export async function handleSuggestionsApi(req, env, ctx) {
 
     // Honeypot trap for bots
     if (typeof body?.website === 'string' && body.website.trim().length > 0) {
-      return json({ ok: true, id: crypto.randomUUID(), status: 'pending', created_at: new Date().toISOString() }, 201)
+      return json({ ok: true, id: crypto.randomUUID(), mode: 'queued', status: 'pending', created_at: new Date().toISOString() }, 201)
     }
 
     const game = cleanStr(body?.game, 16).toLowerCase()
     const kind = cleanStr(body?.kind, 40)
     const entryId = cleanStr(body?.entry_id, 120)
     const lang = cleanStr(body?.lang, 16).toLowerCase()
-    const entryName = cleanStr(body?.entry_name, 160)
+    let entryName = cleanSingleLine(body?.entry_name, 160)
     const category = cleanStr(body?.category || 'correction', 24).toLowerCase()
-    const suggestedText = cleanStr(body?.suggested_text, 4000)
-    const reason = cleanStr(body?.reason, 1000)
-    const authorName = cleanStr(body?.author_name, 80)
-    const contact = cleanStr(body?.contact, 120)
+    const suggestedText = cleanStr(body?.suggested_text, 6000)
+    const reason = cleanStr(body?.reason, 1200)
+    const contact = cleanSingleLine(body?.contact, 120)
+
+    // Credit fields (backward compatible with legacy author_name)
+    const hasExplicitConsent = typeof body?.credit_consent === 'boolean'
+    const rawCreditName = cleanSingleLine(body?.credit_name ?? body?.author_name ?? '', 80)
+    const creditConsent = hasExplicitConsent ? body.credit_consent : Boolean(rawCreditName)
+    const creditPlatform = cleanStr(body?.credit_platform || 'workshop', 24).toLowerCase()
+    const rawCreditUrl = cleanSingleLine(body?.credit_url || '', 300)
 
     if (!GAME_LIST.includes(game)) return json({ ok: false, error: 'Invalid game' }, 400)
     if (!GAMES[game].kinds.includes(kind)) return json({ ok: false, error: 'Invalid kind for game' }, 400)
     if (!ID_RE.test(entryId)) return json({ ok: false, error: 'Invalid entry_id' }, 400)
     if (!LANG_SET.has(lang)) return json({ ok: false, error: 'Invalid lang' }, 400)
     if (!CATEGORIES.has(category)) return json({ ok: false, error: 'Invalid category' }, 400)
-    if (suggestedText.length < 5) return json({ ok: false, error: 'suggested_text must be at least 5 characters' }, 400)
+    if (suggestedText.length < 5) return json({ ok: false, error: 'Suggested text must be at least 5 characters' }, 400)
+
+    const sources = parseSources(body?.sources)
+    if (sources === null) {
+      return json({ ok: false, error: 'Reference sources must be valid http(s) URLs' }, 400)
+    }
+
+    let creditName = ''
+    let creditUrl = ''
+    let finalPlatform = 'anonymous'
+    if (creditConsent) {
+      if (!rawCreditName) {
+        return json({ ok: false, error: 'Display name is required when public credit is enabled' }, 400)
+      }
+      if (!PLATFORMS.has(creditPlatform)) {
+        return json({ ok: false, error: 'Invalid credit platform' }, 400)
+      }
+      const normUrl = normalizeHttpUrl(rawCreditUrl, 300)
+      if (normUrl === null) {
+        return json({ ok: false, error: 'Credit profile URL must start with http:// or https://' }, 400)
+      }
+      creditName = rawCreditName
+      creditUrl = normUrl
+      finalPlatform = creditPlatform
+    }
 
     const ip = req.headers.get('CF-Connecting-IP') || 'unknown'
+    // Verify Turnstile when configured
+    const tsCheck = await verifyTurnstile(env, body?.cf_turnstile_response, ip)
+    if (!tsCheck.ok) {
+      return json({ ok: false, error: tsCheck.error }, 403)
+    }
+
+    // Resolve authoritative entry from static site assets when available
+    let originalText = cleanStr(body?.original_text, 6000)
+    let modId = cleanSingleLine(body?.mod_id, 32)
+    if (typeof resolveEntry === 'function') {
+      const liveEntry = await resolveEntry(game, kind, entryId, lang).catch(() => null)
+      if (!liveEntry) {
+        return json({ ok: false, error: 'Entry not found' }, 404)
+      }
+      entryName = liveEntry.name || entryName || entryId
+      modId = String(liveEntry.meta?.mod || modId || '')
+      originalText = stripLinks(liveEntry.text || '').trim()
+    }
+
+    if (originalText && normalizeCompareText(originalText) === normalizeCompareText(suggestedText)) {
+      return json({ ok: false, error: 'No changes detected compared to current entry text' }, 400)
+    }
+
+    // Sliding-window IP rate limit
     const ipHash = (await sha256Hex(`${ip}:${env.SUGGESTIONS_ADMIN_TOKEN || 'lore-salt'}`)).slice(0, 32)
     const sinceIso = new Date(Date.now() - RATE_LIMIT_WINDOW_MS).toISOString()
     const rateRow = await env.DB.prepare(
@@ -132,23 +304,72 @@ export async function handleSuggestionsApi(req, env, ctx) {
     const id = crypto.randomUUID()
     const ua = cleanStr(req.headers.get('User-Agent') || '', 200)
 
+    const payload = buildContributionPayload({
+      id,
+      createdAt: now,
+      game,
+      kind,
+      entryId,
+      lang,
+      entryName,
+      modId,
+      category,
+      originalText,
+      suggestedText,
+      reason,
+      sources,
+      creditConsent,
+      creditName,
+      creditPlatform: finalPlatform,
+      creditUrl,
+    })
+
+    // Attempt to open GitHub PR when GITHUB_PR_TOKEN is configured; gracefully fall back to D1 queue on outage.
+    let prInfo = null
+    let adminNote = ''
+    if ((env.GITHUB_PR_TOKEN || '').trim()) {
+      try {
+        prInfo = await createContributionPr(env, payload)
+      } catch (err) {
+        adminNote = `github_pr_error: ${String(err?.message || err).slice(0, 240)}`
+      }
+    }
+
     await env.DB.prepare(
       `INSERT INTO suggestions (
         id, game, kind, entry_id, lang, entry_name, category,
         suggested_text, reason, author_name, contact,
-        status, admin_note, ip_hash, user_agent, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', '', ?, ?, ?, ?)`
+        status, admin_note, ip_hash, user_agent, created_at, updated_at,
+        original_text, sources_json, credit_consent, credit_platform, credit_url,
+        mod_id, pr_number, pr_url, pr_branch
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
       id, game, kind, entryId, lang, entryName, category,
-      suggestedText, reason, authorName, contact,
-      ipHash, ua, now, now
+      suggestedText, reason, creditName, contact,
+      adminNote, ipHash, ua, now, now,
+      originalText, JSON.stringify(sources), creditConsent ? 1 : 0, finalPlatform, creditUrl,
+      modId, prInfo?.pr_number ?? null, prInfo?.pr_url || '', prInfo?.pr_branch || ''
     ).run()
 
     ctx.waitUntil(notifyBark(env, {
-      id, game, kind, entry_id: entryId, lang, entry_name: entryName, category, suggested_text: suggestedText,
+      id, game, kind, entry_id: entryId, lang, entry_name: entryName,
+      category, suggested_text: suggestedText, reason,
+      credit_consent: creditConsent, credit_name: creditName,
+      pr_number: prInfo?.pr_number || null, pr_url: prInfo?.pr_url || '',
     }))
 
-    return json({ ok: true, id, status: 'pending', created_at: now }, 201)
+    return json({
+      ok: true,
+      id,
+      mode: prInfo ? 'pr' : 'queued',
+      pr_number: prInfo?.pr_number || null,
+      pr_url: prInfo?.pr_url || '',
+      pr_branch: prInfo?.pr_branch || '',
+      file_path: prInfo?.file_path || '',
+      credit: payload.credit,
+      status: 'pending',
+      created_at: now,
+    }, 201)
   }
 
   // Admin endpoints: /_api/admin/suggestions[/:id]
@@ -175,69 +396,61 @@ export async function handleSuggestionsApi(req, env, ctx) {
       const [listRes, countRes] = await Promise.all([
         env.DB.prepare(
           `SELECT id, game, kind, entry_id, lang, entry_name, category, suggested_text, reason,
-                  author_name, contact, status, admin_note, created_at, updated_at
+                  author_name, contact, status, admin_note, created_at, updated_at,
+                  credit_consent, credit_platform, credit_url, sources_json, mod_id,
+                  pr_number, pr_url, pr_branch
            FROM suggestions ${clause}
            ORDER BY created_at DESC LIMIT ? OFFSET ?`
         ).bind(...binds, limit, offset).all(),
-        env.DB.prepare('SELECT status, COUNT(*) AS cnt FROM suggestions GROUP BY status').all(),
+        env.DB.prepare(`SELECT COUNT(*) AS total FROM suggestions ${clause}`).bind(...binds).first(),
       ])
 
-      const counts = { pending: 0, approved: 0, rejected: 0, applied: 0, total: 0 }
-      for (const row of countRes.results || []) {
-        if (row.status in counts) counts[row.status] = Number(row.cnt)
-        counts.total += Number(row.cnt)
-      }
-      return json({ ok: true, counts, items: listRes.results || [] })
+      return json({
+        ok: true,
+        total: countRes?.total || 0,
+        limit,
+        offset,
+        items: listRes.results || [],
+      })
     }
 
-    const id = decodeURIComponent(path.slice('/_api/admin/suggestions/'.length))
+    const id = path.slice('/_api/admin/suggestions/'.length)
     if (!id || id.includes('/')) return json({ ok: false, error: 'Invalid suggestion id' }, 400)
 
     if (req.method === 'GET') {
-      const item = await env.DB.prepare(
-        `SELECT id, game, kind, entry_id, lang, entry_name, category, suggested_text, reason,
-                author_name, contact, status, admin_note, created_at, updated_at
+      const row = await env.DB.prepare(
+        `SELECT id, game, kind, entry_id, lang, entry_name, category, original_text, suggested_text, reason,
+                sources_json, author_name, contact, credit_consent, credit_platform, credit_url,
+                mod_id, pr_number, pr_url, pr_branch, status, admin_note, created_at, updated_at
          FROM suggestions WHERE id = ?`
       ).bind(id).first()
-      if (!item) return json({ ok: false, error: 'Not found' }, 404)
-      return json({ ok: true, item })
+      if (!row) return json({ ok: false, error: 'Not found' }, 404)
+      return json({ ok: true, item: row })
     }
 
     if (req.method === 'PATCH') {
       let body
       try { body = await req.json() } catch { return json({ ok: false, error: 'Invalid JSON body' }, 400) }
-      const sets = []
+      const updates = []
       const binds = []
       if (body?.status !== undefined) {
-        const st = cleanStr(body.status, 24).toLowerCase()
-        if (!STATUSES.has(st)) return json({ ok: false, error: 'Invalid status' }, 400)
-        sets.push('status = ?'); binds.push(st)
+        const s = cleanStr(body.status, 24).toLowerCase()
+        if (!STATUSES.has(s)) return json({ ok: false, error: 'Invalid status' }, 400)
+        updates.push('status = ?'); binds.push(s)
       }
       if (body?.admin_note !== undefined) {
-        sets.push('admin_note = ?'); binds.push(cleanStr(body.admin_note, 1000))
+        updates.push('admin_note = ?'); binds.push(cleanStr(body.admin_note, 2000))
       }
-      if (!sets.length) return json({ ok: false, error: 'No updatable fields provided' }, 400)
+      if (!updates.length) return json({ ok: false, error: 'Nothing to update' }, 400)
       const now = new Date().toISOString()
-      sets.push('updated_at = ?'); binds.push(now, id)
-
-      const res = await env.DB.prepare(`UPDATE suggestions SET ${sets.join(', ')} WHERE id = ?`).bind(...binds).run()
+      updates.push('updated_at = ?'); binds.push(now, id)
+      const res = await env.DB.prepare(`UPDATE suggestions SET ${updates.join(', ')} WHERE id = ?`).bind(...binds).run()
       if (!res.meta?.changes) return json({ ok: false, error: 'Not found' }, 404)
-      const item = await env.DB.prepare(
-        `SELECT id, game, kind, entry_id, lang, entry_name, category, suggested_text, reason,
-                author_name, contact, status, admin_note, created_at, updated_at
-         FROM suggestions WHERE id = ?`
-      ).bind(id).first()
-      return json({ ok: true, item })
+      return json({ ok: true, id, updated_at: now })
     }
 
-    if (req.method === 'DELETE') {
-      const res = await env.DB.prepare('DELETE FROM suggestions WHERE id = ?').bind(id).run()
-      if (!res.meta?.changes) return json({ ok: false, error: 'Not found' }, 404)
-      return json({ ok: true, deleted: id })
-    }
-
-    return json({ ok: false, error: 'Method not allowed' }, 405)
+    return json({ ok: false, error: 'Method not allowed' }, 405, { Allow: 'GET, PATCH' })
   }
 
-  return json({ ok: false, error: 'Not found' }, 404)
+  return json({ ok: false, error: 'API route not found' }, 404)
 }

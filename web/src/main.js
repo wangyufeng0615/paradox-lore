@@ -815,9 +815,26 @@ if (initPageEl && location.pathname.startsWith(`/${LANG}/`)) {
   })
 }
 
+async function openEditFromPage() {
+  const rawEl = $('#entry-edit-data')
+  if (!rawEl) return
+  let entry
+  try { entry = JSON.parse(rawEl.textContent) } catch { return }
+  const { openEntryEditor } = await import('./editor.js')
+  await openEntryEditor(entry)
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest?.('[data-open-edit]')
+  if (!btn) return
+  e.preventDefault()
+  void openEditFromPage()
+})
+
 function initCurrentPage() {
   if ($('#slot-map')) void initEu5Map()
   if ($('article.hub[data-list-game]')) void initTable()
+  if (location.hash === '#edit' && $('#entry-edit-data')) void openEditFromPage()
 }
 
 initCurrentPage()

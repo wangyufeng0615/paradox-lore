@@ -469,10 +469,19 @@ function articleHtml(entry, game, kind, id, lang) {
     ? ` · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${GAMES.eu5.collection}" target="_blank" rel="noopener">${esc(t.collection)}</a>`
     : ''
   const editIcon = '<svg class="en-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4 9-9Z"/></svg>'
+  const editMetaJson = JSON.stringify({
+    game, kind, id, lang, effLang: entry.effLang || lang,
+    name, mod: String(modId || ''), repo: MODS[modId]?.repo || '', ver: MODS[modId]?.ver || '',
+    text: stripLinks(text || '').trim(),
+  }).replace(/</g, '\\u003c')
   const notice = `<aside class="edit-notice" role="note">`
     + `<div class="en-body">${editIcon}<p>${esc(t.editNotice)}</p></div>`
+    + `<div class="en-actions">`
+    + `<button type="button" class="en-btn primary" data-open-edit>${esc(t.editEntryBtn)}</button>`
     + `<a class="en-btn" href="${wsUrl}" target="_blank" rel="noopener">${esc(t.editNoticeBtn)} ↗</a>`
+    + `</div>`
     + `</aside>`
+    + `<script type="application/json" id="entry-edit-data">${editMetaJson}</script>`
   const foot = `<footer class="art-foot">${esc(t.from)}${colon(lang)}<strong>${esc(mTitle)}</strong> · <a href="${wsUrl}" target="_blank" rel="noopener">${esc(t.workshop)}</a>${collLink}</footer>`
 
   return `<article class="article">`
@@ -941,7 +950,10 @@ async function handleMapPick(env, origin, url, lang) {
   const editIcon = '<svg class="en-ico" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4 9-9Z"/></svg>'
   const pickNotice = `<aside class="edit-notice compact" role="note">`
     + `<div class="en-body">${editIcon}<p>${esc(t.editNotice)}</p></div>`
+    + `<div class="en-actions">`
+    + `<a class="en-btn primary" href="${entryPath(lang, 'eu5', 'location', id)}#edit">${esc(t.editEntryBtn)}</a>`
     + `<a class="en-btn" href="${wsUrl}" target="_blank" rel="noopener">${esc(t.editNoticeBtn)} ↗</a>`
+    + `</div>`
     + `</aside>`
   const fullHtml = panelCardHtml('location', id, locE, lang)
     + panelCardHtml('country', owTag, owE, lang)
@@ -969,7 +981,7 @@ async function handle(req, env, ctx) {
       headers: headers({ Location: `${SITE}${dest}${url.search}`, 'Cache-Control': 'public, max-age=86400' }),
     })
   }
-  if (path.startsWith('/_api/')) return handleSuggestionsApi(req, env, ctx)
+  if (path.startsWith('/_api/')) return handleSuggestionsApi(req, env, ctx, (g, k, i, l) => entryData(env, origin, g, k, i, l))
   const isFrag = url.searchParams.get('frag') === '1'
 
   // 1. 预压缩静态数据文件与双层矢量瓦片

@@ -285,6 +285,41 @@ const checks = [
     assert.ok(homeSm.text.includes('/en/changelog</loc>') && !homeSm.text.includes('/changelog/expanded-') && !homeSm.text.includes('/ko/changelog'), 'home.xml excludes diff details and non-EN/ZH changelogs')
     assert.ok(robots.text.includes('Disallow: /_api/') && robots.text.includes('Disallow: /*/_map/'), 'robots.txt disallows internal APIs')
   },
+  // 11. 玩家自助编辑 UI、致谢提示与 /_api/edit-config + 表单校验回归
+  async () => {
+    const zhArt = await get('/zh/ck3/county/c_roma')
+    assert.equal(zhArt.status, 200)
+    assert.ok(zhArt.text.includes('data-open-edit'), 'ZH article has self-service edit button')
+    assert.ok(zhArt.text.includes('id="entry-edit-data"'), 'ZH article embeds entry-edit-data JSON')
+    assert.ok(zhArt.text.includes('GitHub PR') && zhArt.text.includes('致谢'), 'ZH edit notice mentions GitHub PR and credits')
+
+    const enArt = await get('/en/eu5/location/paris')
+    assert.equal(enArt.status, 200)
+    assert.ok(enArt.text.includes('data-open-edit') && enArt.text.includes('credited'), 'EN edit notice mentions credits')
+
+    const pick = await fetch(`${BASE}/zh/_map/pick?id=paris`)
+    assert.equal(pick.status, 200)
+    const pj = await pick.json()
+    assert.ok(pj.html.includes('/zh/eu5/location/paris#edit'), 'Map pick card links directly to #edit')
+
+    const cfg = await get('/_api/edit-config')
+    assert.equal(cfg.status, 200)
+    const cj = JSON.parse(cfg.text)
+    assert.equal(cj.ok, true)
+    assert.equal(cj.github_repo, 'wangyufeng0615/paradox-lore')
+
+    // Public credit enabled without display name must return 400 (no side effects in D1/GitHub)
+    const badCredit = await fetch(`${BASE}/_api/suggestions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        game: 'ck3', kind: 'county', entry_id: 'c_roma', lang: 'zh',
+        category: 'correction', suggested_text: '测试校验文本，不会真正写入',
+        credit_consent: true, credit_name: '', credit_platform: 'workshop',
+      }),
+    })
+    assert.equal(badCredit.status, 400, 'Missing credit display name rejected with 400')
+  },
 ]
 
 let ok = 0
