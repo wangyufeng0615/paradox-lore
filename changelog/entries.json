@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.12.0",
+  "version": "1.12.0",
+  "date": "2026-12-16",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.11.0",
+  "to": "v1.12.0",
+  "title": {
+   "zh": "新增 260 条全 9 语词条",
+   "en": "Added 260 new entries across all 9 languages"
+  },
+  "summary": {
+   "zh": "新增 260 条全 9 语词条（总词条突破 20,380+）与全新「霸权」类目（含中华等全部 8 个世界霸权头衔）；实现历代中华皇帝 100% 满覆（82/82），补齐 41 位中原与周边政权君主、52 位无封地历史名人（杜甫、韩愈、诸葛亮、王羲之、苏辙、沈括等）、82 位名臣文豪与新补丁头衔持有人，以及中华圣地、家族与王朝，同步重建全语种超链接（47,077 处）。感谢 @抽象一点 反馈唐僖宗李儇缺失，促成本次中华史诗大补全！",
+   "en": "Added 260 new entries across all 9 languages (20,380+ total) and a new Hegemonies category (all 8 world hegemonies including China); completed 100% coverage (82/82) of historical Chinese emperors alongside 41 regional & borderland sovereigns, 52 iconic unlanded figures (Du Fu, Han Yu, Zhuge Liang, Wang Xizhi, Su Zhe, Shen Kuo, etc.), 82 statesmen, scholars & new-patch holders, plus China holy site, houses, and dynasties, with rebuilt in-text links (47,077 links). Thanks to @抽象一点 for spotting the missing Emperor Xizong of Tang (Li Xuan) entry that sparked this expansion!"
+  },
+  "auto": true
+ },
+ {
   "id": "tiles-1.5.4",
   "version": "1.5.4",
   "date": "2026-12-15",
