@@ -37,9 +37,9 @@ const GAME_SCHEMA = {
   v3:  { '@type': 'VideoGame', name: 'Victoria 3', alternateName: ['V3', '维多利亚3'], publisher: { '@type': 'Organization', name: 'Paradox Interactive' } },
 }
 
-const csp = (nonce) => [
+const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'nonce-${nonce}' 'sha256-${BUILD.map.integrity}' https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
+  `script-src 'self' 'sha256-${BUILD.map.integrity}' https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
@@ -55,10 +55,9 @@ const csp = (nonce) => [
 ].join('; ')
 
 const safeDecode = (s) => { try { return decodeURIComponent(s) } catch { return '' } }
-const newNonce = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))))
 
 const SECURITY = {
-  'Content-Security-Policy': csp('none'),
+  'Content-Security-Policy': CSP,
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -876,7 +875,23 @@ async function packedAsset(req, env, origin, assetPath, contentType, { brOnly = 
   })
 }
 
-async function respond(req, env, ctx, make, { variant = '', varyAccept = false } = {}) {
+export function buildCacheKeyUrl(reqUrl, { buildId = BUILD.id, variant = '', allowFrag = true, keepQuery = [] } = {}) {
+  const u = new URL(reqUrl)
+  const sp = new URLSearchParams()
+  if (keepQuery.length) {
+    for (const k of [...keepQuery].sort()) {
+      const v = u.searchParams.get(k)
+      if (v !== null) sp.set(k, v)
+    }
+  } else if (allowFrag && u.searchParams.get('frag') === '1') {
+    sp.set('frag', '1')
+  }
+  sp.set('__v', buildId)
+  if (variant) sp.set('__m', variant)
+  return `${u.origin}${u.pathname}?${sp.toString()}`
+}
+
+async function respond(req, env, ctx, make, { variant = '', varyAccept = false, allowFrag = true, keepQuery = [] } = {}) {
   const inm = req.headers.get('If-None-Match')
   if ((req.method === 'GET' || req.method === 'HEAD') && inm && inm.includes(BUILD.id)) {
     const h = { ETag: PAGE_ETAG, 'Cache-Control': PAGE_CC, 'X-Cache': '304' }
@@ -884,8 +899,7 @@ async function respond(req, env, ctx, make, { variant = '', varyAccept = false }
     return new Response(null, { status: 304, headers: headers(h) })
   }
   const cache = caches.default
-  const sep = req.url.includes('?') ? '&' : '?'
-  const key = new Request(`${req.url}${sep}__v=${BUILD.id}${variant ? `&__m=${variant}` : ''}`)
+  const key = new Request(buildCacheKeyUrl(req.url, { variant, allowFrag, keepQuery }))
   if (req.method === 'GET') {
     const hit = await cache.match(key)
     if (hit) {
@@ -969,18 +983,6 @@ async function handleMapPick(env, origin, url, lang) {
 async function handle(req, env, ctx) {
   const url = new URL(req.url)
   const { origin, pathname: path } = url
-  if (url.hostname === 'eu5.wangyufeng.org') {
-    const segs = path.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean)
-    let dest = path
-    if (segs.length === 1 && LANG_SET.has(segs[0])) dest = `/${segs[0]}/eu5/`
-    else if (segs.length >= 2 && LANG_SET.has(segs[0]) && !['eu5', 'eu4', 'ck3', 'v3', 'changelog', '_map'].includes(segs[1])) {
-      dest = `/${segs[0]}/eu5/${segs.slice(1).join('/')}`
-    }
-    return new Response(null, {
-      status: 301,
-      headers: headers({ Location: `${SITE}${dest}${url.search}`, 'Cache-Control': 'public, max-age=86400' }),
-    })
-  }
   if (path.startsWith('/_api/')) return handleSuggestionsApi(req, env, ctx, (g, k, i, l) => entryData(env, origin, g, k, i, l))
   const isFrag = url.searchParams.get('frag') === '1'
 
@@ -1064,7 +1066,7 @@ async function handle(req, env, ctx) {
   const parts = segs.slice(1)
   const t = ui(lang)
 
-  if (parts[0] === '_map' && parts[1] === 'pick') return respond(req, env, ctx, () => handleMapPick(env, origin, url, lang))
+  if (parts[0] === '_map' && parts[1] === 'pick') return respond(req, env, ctx, () => handleMapPick(env, origin, url, lang), { allowFrag: false, keepQuery: ['id', 'x', 'y'] })
 
   // 3. 四作总首页（/{lang}/，支持 Accept: text/markdown）
   if (parts.length === 0) {
@@ -1233,7 +1235,7 @@ async function handle(req, env, ctx) {
       const entry = await entryData(env, origin, game, kind, id, lang)
       if (!entry) return new Response('Not Found', { status: 404, headers: headers({ 'Content-Type': 'text/plain; charset=utf-8' }) })
       return markdownResponse(articleMarkdown(entry, game, kind, id, lang), lang, entryPath(lang, game, kind, id))
-    })
+    }, { allowFrag: false })
   }
 
   // 6e. 条目正文页（支持 Accept: text/markdown 内容协商）
@@ -1267,15 +1269,8 @@ async function handle(req, env, ctx) {
   return notFound(env, origin, lang, isFrag)
 }
 
-function withNonce(res) {
-  if (!(res.headers.get('Content-Type') || '').startsWith('text/html')) return res
-  const out = new Response(res.body, res)
-  out.headers.set('Content-Security-Policy', csp(newNonce()))
-  return out
-}
-
 export default {
   async fetch(req, env, ctx) {
-    return withNonce(await handle(req, env, ctx))
+    return handle(req, env, ctx)
   },
 }

@@ -232,7 +232,7 @@ def main():
         os.path.join(PUB, "robots.txt"),
         "# Search engines, AI crawlers, and AI agents are welcome!\n"
         "# Clean Markdown copies are available at <article-url>.md or via Accept: text/markdown.\n"
-        "User-agent: SemrushBot\nUser-agent: AhrefsBot\nUser-agent: MJ12bot\nUser-agent: DotBot\nDisallow: /\n\n"
+        "User-agent: Reflectionbot\nUser-agent: DataForSeoBot\nUser-agent: SemrushBot\nUser-agent: Bytespider\nUser-agent: AhrefsBot\nUser-agent: MJ12bot\nUser-agent: DotBot\nUser-agent: BLEXBot\nUser-agent: PetalBot\nDisallow: /\n\n"
         f"User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /_api/\nDisallow: /*/_map/\nDisallow: /*?*frag=1\n{disallow_maps}\n\n"
         f"Sitemap: {SITE}/sitemap.xml\n",
     )

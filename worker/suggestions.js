@@ -11,8 +11,8 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
 const GLOBAL_PR_HOUR_CAP = 20
 const GLOBAL_PR_DAY_CAP = 60
-const ALLOWED_HOSTNAMES = new Set(['lore.wangyufeng.org', 'localhost', '127.0.0.1'])
-const EXPECTED_TURNSTILE_ACTION = 'turnstile-spin-v1'
+export const ALLOWED_HOSTNAMES = new Set(['lore.wangyufeng.org'])
+export const EXPECTED_TURNSTILE_ACTION = 'turnstile-spin-v1'
 
 const BASE_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -89,12 +89,13 @@ export function normalizeClientIp(ip) {
   return full.slice(0, 4).join(':') + '::/64'
 }
 
-function isAllowedOrigin(origin) {
+function isAllowedOrigin(origin, reqHostname = '') {
   if (!origin) return true
   try {
     const u = new URL(origin)
     if (u.origin === SITE) return true
-    if ((u.hostname === 'localhost' || u.hostname === '127.0.0.1') && (u.protocol === 'http:' || u.protocol === 'https:')) {
+    const isLocalReq = reqHostname === 'localhost' || reqHostname === '127.0.0.1'
+    if (isLocalReq && (u.hostname === 'localhost' || u.hostname === '127.0.0.1') && (u.protocol === 'http:' || u.protocol === 'https:')) {
       return true
     }
     return false
@@ -108,14 +109,24 @@ async function sha256Hex(input) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-function timingSafeEqual(a, b) {
-  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false
+export async function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false
+  const enc = new TextEncoder()
+  const [da, db] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(a)),
+    crypto.subtle.digest('SHA-256', enc.encode(b)),
+  ])
+  if (typeof crypto.subtle.timingSafeEqual === 'function') {
+    return crypto.subtle.timingSafeEqual(da, db)
+  }
+  const ua = new Uint8Array(da)
+  const ub = new Uint8Array(db)
   let diff = 0
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  for (let i = 0; i < ua.length; i++) diff |= ua[i] ^ ub[i]
   return diff === 0
 }
 
-function isAuthorized(req, env) {
+async function isAuthorized(req, env) {
   const secret = env.SUGGESTIONS_ADMIN_TOKEN
   if (!secret) return false
   const auth = req.headers.get('Authorization') || ''
@@ -123,7 +134,7 @@ function isAuthorized(req, env) {
   return timingSafeEqual(auth.slice(7).trim(), secret)
 }
 
-async function verifyTurnstile(env, token, ip) {
+export async function verifyTurnstile(env, token, ip) {
   const secret = (env.TURNSTILE_SECRET_KEY || '').trim()
   if (!secret) return { ok: true, skipped: true }
   if (!token || typeof token !== 'string' || token.length > 2048) {
@@ -140,14 +151,19 @@ async function verifyTurnstile(env, token, ip) {
       body: form.toString(),
       signal: AbortSignal.timeout(8000),
     })
+    if (!res.ok) {
+      return { ok: false, error: 'Verification service unavailable, please retry' }
+    }
     const data = await res.json()
     if (!data?.success) {
       return { ok: false, error: 'Human verification failed, please retry' }
     }
-    if (data.hostname && !ALLOWED_HOSTNAMES.has(String(data.hostname).toLowerCase())) {
+    const hostname = typeof data.hostname === 'string' ? data.hostname.trim().toLowerCase() : ''
+    if (!hostname || !ALLOWED_HOSTNAMES.has(hostname)) {
       return { ok: false, error: 'Human verification hostname mismatch' }
     }
-    if (data.action && data.action !== EXPECTED_TURNSTILE_ACTION) {
+    const action = typeof data.action === 'string' ? data.action.trim() : ''
+    if (!action || action !== EXPECTED_TURNSTILE_ACTION) {
       return { ok: false, error: 'Human verification action mismatch' }
     }
     return { ok: true, skipped: false }
@@ -247,7 +263,7 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
     }
 
     const origin = req.headers.get('Origin') || ''
-    if (origin && !isAllowedOrigin(origin)) {
+    if (origin && !isAllowedOrigin(origin, url.hostname)) {
       return json({ ok: false, error: 'Cross-origin submission not allowed' }, 403)
     }
 
@@ -439,7 +455,7 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
 
   // Admin endpoints: /_api/admin/suggestions[/:id]
   if (path === '/_api/admin/suggestions' || path.startsWith('/_api/admin/suggestions/')) {
-    if (!isAuthorized(req, env)) {
+    if (!(await isAuthorized(req, env))) {
       return json({ ok: false, error: 'Unauthorized' }, 401, { 'WWW-Authenticate': 'Bearer' })
     }
 

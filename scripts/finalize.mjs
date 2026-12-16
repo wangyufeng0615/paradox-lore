@@ -102,6 +102,10 @@ writeFileSync(join(DIST, '_headers'), `/*
   Cache-Control: public, max-age=2592000
 /sitemaps/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.ico
+  Cache-Control: public, max-age=2592000, s-maxage=31536000
+/favicon.svg
+  Cache-Control: public, max-age=2592000, s-maxage=31536000
 /robots.txt
   Cache-Control: public, max-age=3600, s-maxage=86400
 /llms.txt
