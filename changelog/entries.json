@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.14.0",
+  "version": "1.14.0",
+  "date": "2026-12-17",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.13.0",
+  "to": "v1.14.0",
+  "title": {
+   "zh": "宋金历史人物大补全！新增与补全 43 位全 9 …",
+   "en": "Song & Jin Historical Character Catch-up Wave! Added"
+  },
+  "summary": {
+   "zh": "宋金历史人物大补全！新增与补全 43 位全 9 语高价值宋金人物词条（总词条突破 20,860+），涵盖吴氏三将（吴玠、吴璘、吴挺）、金朝完颜宗室与帝相（完颜希尹、完颜宗翰、完颜宗弼/兀术、完颜宗望、完颜宗干、金章宗、卫绍王、金宣宗、完颜石鲁、纥石烈良弼、徒单镒等）以及南宋名相名将与理学名儒（史弥远、韩侂胄、贾涉、赵鼎、张俊、张浚、周必大、陈康伯、洪皓、洪迈、叶梦得、真德秀、魏了翁、留正等），同步重建全语种超链接（47,978 处）。感谢 @XINGZHI 的热情反馈与人物建议，促成本次宋金人物专题扩充！",
+   "en": "Song & Jin Historical Character Catch-up Wave! Added and rescued 43 high-value Song & Jin figures across all 9 languages (20,860+ total), covering the Wu-family generals (Wu Jie, Wu Lin, Wu Ting), Jurchen Jin princes, emperors & chancellors (Wanyan Xiyin, Zonghan, Wuzhu, Zongwang, Zonggan, Emperors Zhangzong, Yongji & Xuanzong, Shilu, Heshilie Liangbi, Tudan Yi, etc.), and Southern Song chancellors, generals & scholars (Shi Miyuan, Han Tuozhou, Jia She, Zhao Ding, Zhang Jun, Zhou Bida, Chen Kangbo, Hong Hao & Hong Mai, Ye Mengde, Zhen Dexiu, Wei Liaoweng, Liu Zheng, etc.), with rebuilt in-text links (47,978 links). Special thanks to @XINGZHI for suggesting the Song & Jin figures that inspired this wave!"
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.13.0",
   "version": "1.13.0",
   "date": "2026-12-17",
