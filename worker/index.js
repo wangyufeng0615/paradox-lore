@@ -13,7 +13,7 @@ import { LOC_POS_SHARDS } from '../web/src/map-data.js'
 import { handleSuggestionsApi } from './suggestions.js'
 import {
   SITE, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
-  ui, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName,
+  ui, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName, gameKinds, modKinds,
   esc, fnv, bucketOf, entryKey, entryPath, gameHomePath, listPath, effectiveLang,
   renderRichText, stripLinks, markdownLinks, paras,
 } from '../web/src/shared.js'
@@ -26,7 +26,7 @@ const GLYPH_RE = /^\/glyphs\/[A-Za-z0-9% _-]+\/\d+-\d+\.pbf$/
 const SEARCH_RE = /^search\/(?:(eu5|eu4|ck3|v3)\/)?([a-z]{2})\.json$/
 const NAMES_RE = /^names\/(eu5|ck3|v3)\/([a-z]{2})\.json$/
 const TBL_RE = /^tbl\/(eu5|eu4|ck3|v3)\/([a-z_]+)\.json$/
-const EU5_KINDS = new Set(GAMES.eu5.kinds)
+const EU5_KINDS = new Set(gameKinds('eu5', BUILD.games))
 
 const AUTHOR = { '@type': 'Person', name: 'H2O (Wang Yufeng)', url: 'https://wangyufeng.org/' }
 const PUBLISHER = { '@type': 'Organization', name: "H2O's Paradox Mod Wiki", url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/og.jpg` } }
@@ -644,7 +644,7 @@ function portalMarkdown(game, portalData, lang) {
     '## Categories',
     '',
   ]
-  for (const k of g.kinds) {
+  for (const k of gameKinds(game, BUILD.games)) {
     const cnt = info.counts[k]
     if (!cnt) continue
     lines.push(`- [${kindLabel(k, lang)}](${SITE}${listPath(lang, game, k)}) (${cnt.toLocaleString('en-US')})`)
@@ -671,13 +671,13 @@ function hubHomeHtml(lang) {
     const listUrl = listPath(lang, gid, g.defaultKind)
     const primaryLabel = gid === 'eu5' ? (t.openMap || t.map) : (t.openPortal || t.browseAll)
     const modRows = g.mods.map((mid) => {
-      const m = MODS[mid]
-      const cnt = m.kinds.reduce((a, k) => a + (info.counts[k] || 0), 0)
-      return `<li><a href="${listPath(lang, gid, m.kinds[0])}">${esc(modName(mid, lang))}</a>`
+      const mk = modKinds(mid, BUILD.games)
+      const cnt = mk.reduce((a, k) => a + (info.counts[k] || 0), 0)
+      return `<li><a href="${listPath(lang, gid, mk[0])}">${esc(modName(mid, lang))}</a>`
         + `<span class="gc-r"><span class="gc-n">${cnt.toLocaleString()}</span> · `
         + `<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${mid}" target="_blank" rel="noopener">${esc(t.workshop)}</a></span></li>`
     }).join('')
-    const topKinds = g.kinds
+    const topKinds = gameKinds(gid, BUILD.games)
       .filter((k) => info.counts[k])
       .slice(0, 6)
       .map((k) => `<a href="${listPath(lang, gid, k)}">${esc(kindLabel(k, lang))}</a>`)
@@ -705,10 +705,10 @@ function eu5HomeHtml(lang) {
   const t = ui(lang)
   const g = BUILD.games.eu5
   const modCards = GAMES.eu5.mods.map((mid) => {
-    const m = MODS[mid]
-    const cnt = m.kinds.reduce((a, k) => a + (g.counts[k] || 0), 0)
+    const mk = modKinds(mid, BUILD.games)
+    const cnt = mk.reduce((a, k) => a + (g.counts[k] || 0), 0)
     return `<div class="modcard"><div class="mc-h"><strong>${esc(modName(mid, lang))}</strong><span class="mc-n">${cnt.toLocaleString()}</span></div>`
-      + `<div class="mc-links"><a href="${listPath(lang, 'eu5', m.kinds[0])}">${esc(t.list)}</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${mid}" target="_blank" rel="noopener">${esc(t.workshop)}</a></div></div>`
+      + `<div class="mc-links"><a href="${listPath(lang, 'eu5', mk[0])}">${esc(t.list)}</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${mid}" target="_blank" rel="noopener">${esc(t.workshop)}</a></div></div>`
   }).join('')
   const otherGames = GAME_LIST.filter((x) => x !== 'eu5').map((gid) => {
     const cnt = BUILD.games[gid].total
@@ -745,7 +745,7 @@ function portalHtml(game, portalData, lang) {
   const m = MODS[mid]
   const isFallback = effectiveLang(game, lang) !== lang
   const langBadges = GAME_LANGS[game].map((l) => `<span class="ltag${l === lang ? ' on' : ''}">${esc(LANG_MAP[l].native)}</span>`).join('')
-  const cards = GAMES[game].kinds.filter((k) => portalData.counts?.[k]).map((k) => {
+  const cards = gameKinds(game, BUILD.games).filter((k) => portalData.counts?.[k]).map((k) => {
     const cnt = portalData.counts[k]
     const feats = (portalData.featured?.[k] || []).map(([eid, enN, zhN]) =>
       `<li><a href="${entryPath(lang, game, k, eid)}">${esc(pickPair(enN, zhN, lang))}</a></li>`
@@ -983,7 +983,7 @@ async function handleMapPick(env, origin, url, lang) {
 async function handle(req, env, ctx) {
   const url = new URL(req.url)
   const { origin, pathname: path } = url
-  if (path.startsWith('/_api/')) return handleSuggestionsApi(req, env, ctx, (g, k, i, l) => entryData(env, origin, g, k, i, l))
+  if (path.startsWith('/_api/')) return handleSuggestionsApi(req, env, ctx, (g, k, i, l) => entryData(env, origin, g, k, i, l), BUILD.games)
   const isFrag = url.searchParams.get('frag') === '1'
 
   // 1. 预压缩静态数据文件与双层矢量瓦片
@@ -1185,18 +1185,20 @@ async function handle(req, env, ctx) {
     }, { variant: asMd ? 'md' : '', varyAccept: !isFrag })
   }
 
+  const activeGameKinds = gameKinds(game, BUILD.games)
+
   // 6c. 索引列表页
   if (sub[0] === 'list') {
     if (sub.length === 1) return redirect301(`${origin}${listPath(lang, game, GAMES[game].defaultKind)}`)
     const kind = sub[1]
-    if (sub.length === 2 && GAMES[game].kinds.includes(kind) && BUILD.games[game].counts[kind]) {
+    if (sub.length === 2 && activeGameKinds.includes(kind) && BUILD.games[game].counts[kind]) {
       return respond(req, env, ctx, async () => {
         const eff = effectiveLang(game, lang)
         const kName = kindLabel(kind, lang)
         const gName = gameName(game, lang)
         const cnt = BUILD.games[game].counts[kind].toLocaleString('en-US')
         const title = `${kName} - ${gName} - ${t.site}`
-        const kindTabs = GAMES[game].kinds
+        const kindTabs = activeGameKinds
           .filter((k) => BUILD.games[game].counts[k])
           .map((k) => k === kind ? `<strong>${esc(kindLabel(k, lang))}</strong>` : `<a href="${listPath(lang, game, k)}">${esc(kindLabel(k, lang))}</a>`)
           .join('')
@@ -1227,7 +1229,7 @@ async function handle(req, env, ctx) {
   }
 
   // 6d. 条目 Markdown 版
-  if (sub.length === 2 && GAMES[game].kinds.includes(sub[0]) && sub[1].endsWith('.md')) {
+  if (sub.length === 2 && activeGameKinds.includes(sub[0]) && sub[1].endsWith('.md')) {
     const kind = sub[0]
     const id = safeDecode(sub[1].slice(0, -3))
     if (!ID_RE.test(id)) return notFound(env, origin, lang, isFrag)
@@ -1239,7 +1241,7 @@ async function handle(req, env, ctx) {
   }
 
   // 6e. 条目正文页（支持 Accept: text/markdown 内容协商）
-  if (sub.length === 2 && GAMES[game].kinds.includes(sub[0])) {
+  if (sub.length === 2 && activeGameKinds.includes(sub[0])) {
     const kind = sub[0]
     const id = safeDecode(sub[1])
     if (!ID_RE.test(id)) return notFound(env, origin, lang, isFrag)

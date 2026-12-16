@@ -87,16 +87,31 @@ const checks = [
     assert.equal(fb.status, 200)
     assert.ok(fb.text.includes('class="lang-note"') && fb.text.includes('noindex'))
   },
-  // 6. CK3 门户 + 多语种 + pt 回退提示
+  // 6. CK3 门户 + 霸权（hegemony）+ 多语种 + pt 回退提示
   async () => {
     const p = await get('/en/ck3/')
     assert.equal(p.status, 200)
     assert.ok(p.text.includes('3846107142'))
+    assert.ok(p.text.includes('/en/ck3/list/hegemony') && p.text.includes('Hegemonies'), 'CK3 EN portal includes hegemony')
+    const pZh = await get('/zh/ck3/')
+    assert.equal(pZh.status, 200)
+    assert.ok(pZh.text.includes('/zh/ck3/list/hegemony') && pZh.text.includes('霸权'), 'CK3 ZH portal includes hegemony')
     for (const lang of ['zh', 'en', 'fr', 'ru', 'ko']) {
       const r = await get(`/${lang}/ck3/county/c_roma`)
       assert.equal(r.status, 200, `ck3 c_roma ${lang}`)
       assert.ok(!r.text.includes('[GetTitleByKey') && r.text.includes('class="edit-notice"'))
     }
+    for (const lang of ['zh', 'en', 'ja']) {
+      const hl = await get(`/${lang}/ck3/list/hegemony`)
+      assert.equal(hl.status, 200, `ck3 hegemony list ${lang}`)
+      assert.ok(hl.text.includes(`/${lang}/ck3/hegemony/h_china`), `ck3 hegemony list links h_china in ${lang}`)
+      const hc = await get(`/${lang}/ck3/hegemony/h_china`)
+      assert.equal(hc.status, 200, `ck3 h_china ${lang}`)
+      assert.ok(!hc.text.includes('[GetTitleByKey') && hc.text.includes('class="edit-notice"'))
+    }
+    const tx = await get('/zh/ck3/character/han_4057')
+    assert.equal(tx.status, 200, 'ck3 han_4057 zh')
+    assert.ok(tx.text.includes('/zh/ck3/hegemony/h_china'), 'han_4057 links to h_china hegemony')
     const fb = await get('/pt/ck3/county/c_roma')
     assert.equal(fb.status, 200)
     assert.ok(fb.text.includes('class="lang-note"'))

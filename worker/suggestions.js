@@ -1,4 +1,4 @@
-import { GAMES, GAME_LIST, LANG_SET, SITE, entryPath, stripLinks } from '../web/src/shared.js'
+import { GAME_LIST, LANG_SET, SITE, entryPath, gameKinds, stripLinks } from '../web/src/shared.js'
 import { DEFAULT_GITHUB_REPO, applyPrLabels, buildContributionPayload, createContributionPr } from './github.js'
 
 const ID_RE = /^[A-Za-z0-9_.-]{1,120}$/
@@ -222,7 +222,7 @@ async function ensureSchema(db) {
   }
 }
 
-export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
+export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null, buildGames = null) {
   const url = new URL(req.url)
   const path = url.pathname
 
@@ -298,7 +298,7 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null) {
     const rawCreditUrl = cleanSingleLine(body?.credit_url || '', 300)
 
     if (!GAME_LIST.includes(game)) return json({ ok: false, error: 'Invalid game' }, 400)
-    if (!GAMES[game].kinds.includes(kind)) return json({ ok: false, error: 'Invalid kind for game' }, 400)
+    if (!gameKinds(game, buildGames).includes(kind)) return json({ ok: false, error: 'Invalid kind for game' }, 400)
     if (!ID_RE.test(entryId)) return json({ ok: false, error: 'Invalid entry_id' }, 400)
     if (!LANG_SET.has(lang)) return json({ ok: false, error: 'Invalid lang' }, 400)
     if (!CATEGORIES.has(category)) return json({ ok: false, error: 'Invalid category' }, 400)

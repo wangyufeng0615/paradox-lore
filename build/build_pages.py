@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from html import escape as esc
 
-from i18n import GAME_LANGS, GAMES, LANG_CODES, MODS
+from i18n import GAME_LANGS, GAMES, LANG_CODES, MODS, resolve_game_kinds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "web", "public")
@@ -65,6 +65,13 @@ def main():
     shutil.rmtree(list_root, ignore_errors=True)
     os.makedirs(list_root, exist_ok=True)
 
+    def active_kinds(game, extra_keys=()):
+        seen = set(manifest["games"][game].get("kinds") or ())
+        seen.update(manifest["games"][game].get("counts", {}).keys())
+        seen.update(extra_keys)
+        ordered, _ = resolve_game_kinds(game, seen)
+        return ordered
+
     # 收集每个 (game, kind) 的所有 ID（供站点地图使用）
     all_ids = defaultdict(list)
     list_files = 0
@@ -106,7 +113,7 @@ def main():
     for kind, rows in eu5_idx["entries"].items():
         all_ids[("eu5", kind)] = [r[0] for r in rows]
 
-    for kind in GAMES["eu5"]["kinds"]:
+    for kind in active_kinds("eu5", eu5_idx["entries"].keys()):
         if kind == "location":
             continue
         raw_rows = eu5_idx["chars"] if kind == "character" else eu5_idx["entries"].get(kind, [])
@@ -142,11 +149,22 @@ def main():
         )
         write_text(os.path.join(list_root, "eu4", f"wonder.{lang}.html"), render_list_links(w_items, "eu4/", lang))
         list_files += 1
+        for kind in active_kinds("eu4", eu4_idx.keys()):
+            if kind in ("province", "wonder"):
+                continue
+            rows = eu4_idx.get(kind, [])
+            all_ids[("eu4", kind)] = [r[0] for r in rows]
+            items = sorted(
+                [(f"{kind}/{r[0]}", *pick_name("eu4", kind, r[0], r[1], r[2], lang)) for r in rows],
+                key=lambda x: x[1].casefold(),
+            )
+            write_text(os.path.join(list_root, "eu4", f"{kind}.{lang}.html"), render_list_links(items, "eu4/", lang))
+            list_files += 1
 
     # ---------- 3. CK3 & V3 list HTMLs ----------
     for game, idx_obj in (("ck3", ck3_idx), ("v3", v3_idx)):
         prefix = f"{game}/"
-        for kind in GAMES[game]["kinds"]:
+        for kind in active_kinds(game, idx_obj.keys()):
             rows = idx_obj.get(kind, [])
             all_ids[(game, kind)] = [r[0] for r in rows]
             for lang in GAME_LANGS[game]:
@@ -187,7 +205,7 @@ def main():
             pref = GAMES[g]["prefix"]
             if pref:
                 hub_urls.append(f"{SITE}/{lang}/{pref}")
-            for k in GAMES[g]["kinds"]:
+            for k in active_kinds(g):
                 if manifest["games"][g]["counts"].get(k):
                     hub_urls.append(f"{SITE}/{lang}/{pref}list/{k}")
     write_urlset("home.xml", hub_urls)
@@ -196,7 +214,7 @@ def main():
     for g in ("eu5", "eu4", "ck3", "v3"):
         pref = GAMES[g]["prefix"]
         g_pairs = []
-        for k in GAMES[g]["kinds"]:
+        for k in active_kinds(g):
             for eid in sorted(all_ids[(g, k)]):
                 g_pairs.append(f"{pref}{k}/{eid}")
         for lang in GAME_LANGS[g]:
@@ -239,6 +257,9 @@ def main():
 
     # ---------- 6. llms.txt ----------
     g = manifest["games"]
+    eu4_k = active_kinds("eu4")
+    ck3_k = active_kinds("ck3")
+    v3_k = active_kinds("v3")
     write_text(
         os.path.join(PUB, "llms.txt"),
         f"""# H2O's Paradox Mod Wiki / H2O 的 P 社 Mod 百科
@@ -250,9 +271,9 @@ def main():
 - Supported languages: {", ".join(LANG_CODES)}
 - Wiki Hub (all 4 games): {SITE}/{{lang}}/
 - EU5: {SITE}/{{lang}}/eu5/{{kind}}/{{id}}  (interactive map at {SITE}/{{lang}}/eu5/)
-- EU4: {SITE}/{{lang}}/eu4/{{kind}}/{{id}}  (kinds: province, wonder)
-- CK3: {SITE}/{{lang}}/ck3/{{kind}}/{{id}}  (16 kinds: empire, kingdom, duchy, county, barony, character, dynasty, house, culture, heritage, language, holy_site, project, titular titles)
-- Victoria 3: {SITE}/{{lang}}/v3/{{kind}}/{{id}}  (13 kinds: region, state, hub, starting_country, formable_country, other_country, character, trait, company, good, monument, culture, religion)
+- EU4: {SITE}/{{lang}}/eu4/{{kind}}/{{id}}  ({len(eu4_k)} kinds: {", ".join(eu4_k)})
+- CK3: {SITE}/{{lang}}/ck3/{{kind}}/{{id}}  ({len(ck3_k)} kinds: {", ".join(ck3_k)})
+- Victoria 3: {SITE}/{{lang}}/v3/{{kind}}/{{id}}  ({len(v3_k)} kinds: {", ".join(v3_k)})
 - Category indexes (every entry linked, server-rendered): {SITE}/{{lang}}/{{game}}/list/{{kind}}
 - **AI Agent & Markdown access (recommended)**: Append `.md` to any article URL, OR send `Accept: text/markdown` to any article, game portal, or hub URL to receive clean, token-efficient Markdown directly (with `x-markdown-tokens` header). AI crawlers and agents are explicitly welcomed.
 - Changelogs across all 6 mods: {SITE}/{{lang}}/changelog

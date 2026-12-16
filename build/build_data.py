@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import sys
 from collections import defaultdict
 
 import yaml
@@ -23,8 +24,9 @@ import yaml
 import game_loc
 import mod_sources
 from i18n import (
-    CODE_TO_PDX, GAME_LANGS, GAMES, LANG_CODES, META_SHARDS, MODS,
-    bucket_of, entry_key, fnv, tx_shards,
+    CK3_TITLE_KINDS, CK3_TITLE_RANKS, CODE_TO_PDX, GAME_LANGS, GAMES,
+    LANG_CODES, META_SHARDS, MODS, bucket_of, entry_key, fnv,
+    resolve_game_kinds, tx_shards,
 )
 from links import LinkConverter, load_yml_dir, strip_official_prefix
 
@@ -51,6 +53,17 @@ EU5_CATEGORY = {
 def load_yaml(path):
     with open(path, encoding="utf-8") as fh:
         return yaml.load(fh, Loader=yaml.CSafeLoader)
+
+
+def resolve_and_warn_kinds(game, counts):
+    ordered, unregistered = resolve_game_kinds(game, counts.keys())
+    if unregistered:
+        print(
+            f"[WARN] [{game.upper()}] Unregistered upstream kind(s): {", ".join(unregistered)} "
+            "— auto-included in build; add localized labels to build/i18n.py and web/src/shared.js",
+            file=sys.stderr,
+        )
+    return ordered
 
 
 def zh_val(d):
@@ -851,7 +864,7 @@ def build_eu4(meta_shards, tx_data, search_rows):
 
 
 # =====================================================================
-# 3. CK3 (1 Mod, 15 kinds, 9 languages)
+# 3. CK3 (1 Mod, 9 languages)
 # =====================================================================
 def build_ck3(meta_shards, tx_data, search_rows, names_out):
     print("[CK3] Loading official 9-lang localization...")
@@ -873,7 +886,10 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
     tr_map = load_translations_jsonl(CK3_REPO, langs)
     yml_map = load_latest_dist_yml(mod_sources.dist_dir("ck3-descriptions-expanded"), langs)
 
-    TITLE_KINDS = {"empire", "titular_empire", "kingdom", "titular_kingdom", "duchy", "titular_duchy", "county", "barony"}
+    TITLE_KINDS = set(CK3_TITLE_KINDS)
+    for (kind, _eid), ent in entities.items():
+        if (ent.get("facts") or {}).get("rank") in CK3_TITLE_RANKS:
+            TITLE_KINDS.add(kind)
     dyn_loc_by_id = {}
     _dyn_dir = pathlib.Path(CK3_REPO).parent / "_gamefiles" / "ck3" / "game" / "common" / "dynasties"
     if _dyn_dir.is_dir():
@@ -1098,9 +1114,10 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
 
     write_json(os.path.join(OUT, "idx-ck3.json"), idx_by_kind)
     counts = {k: len(v) for k, v in idx_by_kind.items()}
+    ordered_kinds = resolve_and_warn_kinds("ck3", counts)
     write_json(os.path.join(OUT, "portal", "ck3.json"), {
         "counts": counts,
-        "featured": {k: featured[k][:6] for k in GAMES["ck3"]["kinds"] if k in counts},
+        "featured": {k: featured[k][:6] for k in ordered_kinds if k in counts},
     })
     print(f"[CK3] Done: {sum(counts.values()):,} entries, links={converter.stats}")
     return counts, entry_names
@@ -1315,9 +1332,10 @@ def build_v3(meta_shards, tx_data, search_rows, names_out):
 
     write_json(os.path.join(OUT, "idx-v3.json"), idx_by_kind)
     counts = {k: len(v) for k, v in idx_by_kind.items()}
+    ordered_kinds = resolve_and_warn_kinds("v3", counts)
     write_json(os.path.join(OUT, "portal", "v3.json"), {
         "counts": counts,
-        "featured": {k: featured[k][:6] for k in GAMES["v3"]["kinds"] if k in counts},
+        "featured": {k: featured[k][:6] for k in ordered_kinds if k in counts},
     })
     print(f"[V3] Done: {sum(counts.values()):,} entries, links={converter.stats}")
     return counts, entry_names
@@ -1382,13 +1400,18 @@ def main():
             "games": game_list, "kinds": all_kinds, "rows": rows,
         })
 
+    eu5_kinds = resolve_and_warn_kinds("eu5", eu5_counts)
+    eu4_kinds = resolve_and_warn_kinds("eu4", eu4_counts)
+    ck3_kinds, _ = resolve_game_kinds("ck3", ck3_counts.keys())
+    v3_kinds, _ = resolve_game_kinds("v3", v3_counts.keys())
+
     # 写入总 manifest（供 build_pages.py、finalize.mjs 与 worker 使用）
     manifest = {
         "games": {
-            "eu5": {"counts": eu5_counts, "total": sum(eu5_counts.values()), "langs": GAME_LANGS["eu5"]},
-            "eu4": {"counts": eu4_counts, "total": sum(eu4_counts.values()), "langs": GAME_LANGS["eu4"]},
-            "ck3": {"counts": ck3_counts, "total": sum(ck3_counts.values()), "langs": GAME_LANGS["ck3"]},
-            "v3":  {"counts": v3_counts,  "total": sum(v3_counts.values()),  "langs": GAME_LANGS["v3"]},
+            "eu5": {"counts": eu5_counts, "kinds": eu5_kinds, "total": sum(eu5_counts.values()), "langs": GAME_LANGS["eu5"]},
+            "eu4": {"counts": eu4_counts, "kinds": eu4_kinds, "total": sum(eu4_counts.values()), "langs": GAME_LANGS["eu4"]},
+            "ck3": {"counts": ck3_counts, "kinds": ck3_kinds, "total": sum(ck3_counts.values()), "langs": GAME_LANGS["ck3"]},
+            "v3":  {"counts": v3_counts,  "kinds": v3_kinds,  "total": sum(v3_counts.values()),  "langs": GAME_LANGS["v3"]},
         },
         "total": sum(eu5_counts.values()) + sum(eu4_counts.values()) + sum(ck3_counts.values()) + sum(v3_counts.values()),
         "metaShards": {f"{g}:{b}": n for (g, b), n in META_SHARDS.items()},

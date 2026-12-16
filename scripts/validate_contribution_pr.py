@@ -16,7 +16,12 @@ import urllib.parse
 
 MARKER = "<!-- paradox-lore-pr-ci -->"
 
-VALID_LANGS = {"zh", "en", "fr", "de", "es", "pt", "pl", "ru", "tr", "ja", "ko"}
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+if str(ROOT / "build") not in sys.path:
+    sys.path.insert(0, str(ROOT / "build"))
+from i18n import GAMES as _I18N_GAMES, LANG_CODES as _I18N_LANGS  # noqa: E402
+
+VALID_LANGS = set(_I18N_LANGS)
 VALID_CATEGORIES = {"correction", "improvement", "translation", "bug", "other"}
 VALID_PLATFORMS = {
     "workshop": {"zh": "创意工坊", "en": "Steam Workshop", "const": "WORKSHOP"},
@@ -26,23 +31,7 @@ VALID_PLATFORMS = {
     "wiki": {"zh": "Lore 百科", "en": "Lore Wiki", "const": '{"zh": "Lore 百科", "en": "Lore Wiki"}'},
     "other": {"zh": "社区玩家", "en": "Community", "const": '{"zh": "社区玩家", "en": "Community"}'},
 }
-VALID_KINDS = {
-    "eu5": {
-        "location", "character", "country", "dynasty", "culture", "culture_group",
-        "language", "language_family", "religion", "religion_group",
-        "religious_school", "religious_aspect", "god", "holy_site", "chivalric_order",
-    },
-    "eu4": {"province", "wonder"},
-    "ck3": {
-        "empire", "titular_empire", "kingdom", "titular_kingdom", "duchy", "titular_duchy",
-        "county", "barony", "character", "dynasty", "house", "culture", "heritage",
-        "language", "faith", "religion", "holy_site",
-    },
-    "v3": {
-        "region", "state", "hub", "starting_country", "formable_country", "other_country",
-        "character", "trait", "company", "good", "monument", "culture", "religion",
-    },
-}
+VALID_KINDS = {game: set(cfg["kinds"]) for game, cfg in _I18N_GAMES.items()}
 MOD_KEY_BY_ID = {
     "3830305546": ("eu5", "location", "eu5-location-descriptions"),
     "3833397845": ("eu5", "character", "eu5-character-descriptions"),

@@ -52,7 +52,7 @@ export const GAMES = {
     name: { zh: '十字军之王 3', en: 'Crusader Kings III', ja: 'Crusader Kings III', ko: '크루세이더 킹즈 III' },
     mods: ['3846107142'],
     defaultKind: 'county',
-    kinds: ['empire', 'titular_empire', 'kingdom', 'titular_kingdom', 'duchy', 'titular_duchy', 'county', 'barony',
+    kinds: ['hegemony', 'empire', 'titular_empire', 'kingdom', 'titular_kingdom', 'duchy', 'titular_duchy', 'county', 'barony',
       'character', 'dynasty', 'house', 'culture', 'heritage', 'language', 'holy_site', 'project'],
   },
   v3: {
@@ -458,17 +458,18 @@ export const KINDS = {
   province: { zh: '省份', en: 'Provinces', fr: 'Provinces', de: 'Provinzen', es: 'Provincias', pt: 'Províncias', pl: 'Prowincje', ru: 'Провинции', tr: 'Eyaletler', ja: 'プロヴィンス', ko: '프로빈스' },
   wonder: { zh: '伟大工程与奇观', en: 'Great Projects', fr: 'Grands projets', de: 'Großprojekte', es: 'Grandes proyectos', pt: 'Grandes projetos', pl: 'Wielkie projekty', ru: 'Великие проекты', tr: 'Büyük Projeler', ja: '大事業', ko: '위대한 기념물' },
   // CK3
+  hegemony: { zh: '霸权', en: 'Hegemonies', fr: 'Hégémonies', de: 'Hegemonien', es: 'Hegemonías', pt: 'Hegemonias', pl: 'Hegemonie', ru: 'Гегемонии', tr: 'Hegemonyalar', ja: '覇権国', ko: '패권국' },
   empire: { zh: '帝国', en: 'Empires', fr: 'Empires', de: 'Kaiserreiche', es: 'Imperios', pt: 'Impérios', pl: 'Cesarstwa', ru: 'Империи', tr: 'İmparatorluklar', ja: '帝国', ko: '제국' },
-  titular_empire: { zh: '名义帝国', en: 'Titular empires', fr: 'Empires titulaires', de: 'Titularkaiserreiche', es: 'Imperios titulares', pl: 'Cesarstwa tytularne', ru: 'Титулярные империи', ja: '名目帝国', ko: '명목 제국' },
+  titular_empire: { zh: '名义帝国', en: 'Titular empires', fr: 'Empires titulaires', de: 'Titularkaiserreiche', es: 'Imperios titulares', pt: 'Impérios titulares', pl: 'Cesarstwa tytularne', ru: 'Титулярные империи', tr: 'Unvansal imparatorluklar', ja: '名目帝国', ko: '명목 제국' },
   kingdom: { zh: '王国', en: 'Kingdoms', fr: 'Royaumes', de: 'Königreiche', es: 'Reinos', pt: 'Reinos', pl: 'Królestwa', ru: 'Королевства', tr: 'Krallıklar', ja: '王国', ko: '왕국' },
-  titular_kingdom: { zh: '名义王国', en: 'Titular kingdoms', fr: 'Royaumes titulaires', de: 'Titularkönigreiche', es: 'Reinos titulares', pl: 'Królestwa tytularne', ru: 'Титулярные королевства', ja: '名目王国', ko: '명목 왕국' },
+  titular_kingdom: { zh: '名义王国', en: 'Titular kingdoms', fr: 'Royaumes titulaires', de: 'Titularkönigreiche', es: 'Reinos titulares', pt: 'Reinos titulares', pl: 'Królestwa tytularne', ru: 'Титулярные королевства', tr: 'Unvansal krallıklar', ja: '名目王国', ko: '명목 왕국' },
   duchy: { zh: '公国', en: 'Duchies', fr: 'Duchés', de: 'Herzogtümer', es: 'Ducados', pt: 'Ducados', pl: 'Księstwa', ru: 'Герцогства', tr: 'Dükalıklar', ja: '公爵領', ko: '공작령' },
-  titular_duchy: { zh: '名义公国', en: 'Titular duchies', fr: 'Duchés titulaires', de: 'Titularherzogtümer', es: 'Ducados titulares', pl: 'Księstwa tytularne', ru: 'Титулярные герцогства', ja: '名目公爵領', ko: '명목 공작령' },
+  titular_duchy: { zh: '名义公国', en: 'Titular duchies', fr: 'Duchés titulaires', de: 'Titularherzogtümer', es: 'Ducados titulares', pt: 'Ducados titulares', pl: 'Księstwa tytularne', ru: 'Титулярные герцогства', tr: 'Unvansal dükalıklar', ja: '名目公爵領', ko: '명목 공작령' },
   county: { zh: '伯爵领', en: 'Counties', fr: 'Comtés', de: 'Grafschaften', es: 'Condados', pt: 'Condados', pl: 'Hrabstwa', ru: 'Графства', tr: 'Kontluklar', ja: '伯爵領', ko: '백작령' },
   barony: { zh: '男爵领', en: 'Baronies', fr: 'Baronnies', de: 'Baronien', es: 'Baronías', pt: 'Baronias', pl: 'Baronie', ru: 'Баронства', tr: 'Baronluklar', ja: '男爵領', ko: '남작령' },
   house: { zh: '家族', en: 'Houses', fr: 'Maisons', de: 'Häuser', es: 'Casas', pt: 'Casas', pl: 'Rody', ru: 'Дома', tr: 'Haneler', ja: '家門', ko: '가문' },
-  heritage: { zh: '文化传承', en: 'Heritages', fr: 'Héritages', de: 'Abstammungen', es: 'Herencias', pl: 'Dziedzictwa', ru: 'Наследия', ja: '系統', ko: '유산' },
-  project: { zh: '伟大工程', en: 'Great Projects', fr: 'Grands projets', de: 'Großprojekte', es: 'Grandes proyectos', pl: 'Wielkie projekty', ru: 'Великие проекты', ja: '大事業', ko: '대규모 사업' },
+  heritage: { zh: '文化传承', en: 'Heritages', fr: 'Héritages', de: 'Abstammungen', es: 'Herencias', pt: 'Heranças', pl: 'Dziedzictwa', ru: 'Наследия', tr: 'Miraslar', ja: '系統', ko: '유산' },
+  project: { zh: '伟大工程', en: 'Great Projects', fr: 'Grands projets', de: 'Großprojekte', es: 'Grandes proyectos', pt: 'Grandes projetos', pl: 'Wielkie projekty', ru: 'Великие проекты', tr: 'Büyük Projeler', ja: '大事業', ko: '대규모 사업' },
   // Victoria 3
   region: { zh: '战略地区', en: 'Strategic regions', fr: 'Régions stratégiques', de: 'Strategische Regionen', es: 'Regiones estratégicas', pt: 'Regiões estratégicas', pl: 'Regiony strategiczne', ru: 'Стратегические регионы', tr: 'Stratejik bölgeler', ja: '戦略地域', ko: '전략 지역' },
   state: { zh: '州', en: 'States', fr: 'États', de: 'Staaten', es: 'Estados', pt: 'Estados', pl: 'Stany', ru: 'Области', tr: 'Eyaletler', ja: '州', ko: '주' },
@@ -533,7 +534,35 @@ export const RELS = {
   traits: { zh: '州特质', en: 'State traits' },
 }
 
-export const kindLabel = (k, lang) => KINDS[k]?.[lang] || KINDS[k]?.en || k
+export const humanizeKind = (k) => String(k || '').split('_').filter(Boolean).map((p) => p[0].toUpperCase() + p.slice(1)).join(' ')
+export const kindLabel = (k, lang) => KINDS[k]?.[lang] || KINDS[k]?.en || humanizeKind(k)
+
+export function gameKinds(game, buildGames = null) {
+  const base = GAMES[game]?.kinds || []
+  const dyn = buildGames?.[game]?.kinds || Object.keys(buildGames?.[game]?.counts || {})
+  if (!dyn.length) return base
+  const seen = new Set(base)
+  const out = [...base]
+  for (const k of dyn) {
+    if (!seen.has(k)) {
+      seen.add(k)
+      out.push(k)
+    }
+  }
+  return out
+}
+
+export function modKinds(mid, buildGames = null) {
+  const m = MODS[mid]
+  if (!m) return []
+  const g = GAMES[m.game]
+  if (!g) return m.kinds || []
+  if (g.mods.length === 1) return gameKinds(m.game, buildGames)
+  if (String(mid) === '3838927963') {
+    return gameKinds('eu5', buildGames).filter((k) => k !== 'location' && k !== 'character')
+  }
+  return m.kinds || []
+}
 export const fieldLabel = (k, lang) => FIELDS[k]?.[lang] || FIELDS[k]?.en || k
 export const relLabel = (k, lang) => RELS[k]?.[lang] || RELS[k]?.en || k
 export const gameName = (g, lang) => GAMES[g]?.name?.[lang] || GAMES[g]?.name?.en || g
