@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.13.0",
+  "version": "1.13.0",
+  "date": "2026-12-17",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.12.0",
+  "to": "v1.13.0",
+  "title": {
+   "zh": "全球历史词条大补全！新增 436 条全 9 语高…",
+   "en": "Global Historical Catch-up Wave! Added 436 high-value entries…"
+  },
+  "summary": {
+   "zh": "全球历史词条大补全！新增 436 条全 9 语高价值词条（总词条突破 20,820+），并新增贵族家族与商人家族宅邸头衔零开销悬停回退（无独立头衔词条时自动显示所属家族或王朝史，首批点亮 546+ 处宅邸）；补齐 60 位教宗与 19 位东正教牧首、18 位百济国王、84 位全球无封地历史名人与圣徒（但丁、托马斯·阿奎那、伊本·鲁世德、安娜·科穆宁娜、紫式部、空海、术赤等）、14 个罗马皇帝王朝、白帐与蓝帐汗国、老子故里鹿邑与阿杜尔·法恩巴格拜火教圣庙卡里扬等，同步重建全语种超链接（47,966 处）。",
+   "en": "Global Historical Catch-up Wave! Added 436 high-value entries across all 9 languages (20,820+ total) and zero-cost Noble & Merchant Family domicile tooltip fallback (lighting up 546+ estates via house/dynasty descriptions); covered 60 Popes & 19 Orthodox Patriarchs, 18 Baekje kings, 84 global unlanded icons & saints (Dante, Thomas Aquinas, Averroes, Anna Komnene, Murasaki Shikibu, Kūkai, Jochi, etc.), 14 Roman emperor dynasties, White & Blue Hordes, Luyi (Laozi's birthplace) & Kariyan (Adur Farnbag fire temple), with rebuilt in-text links (47,966 links)."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.12.0",
   "version": "1.12.0",
   "date": "2026-12-16",
