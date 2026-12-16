@@ -1,5 +1,23 @@
 [
  {
+  "id": "v3-1.6.0",
+  "version": "1.6.0",
+  "date": "2026-12-17",
+  "mod": "3845677160",
+  "repo": "v3-descriptions-expanded",
+  "from": "v1.5.0",
+  "to": "v1.6.0",
+  "title": {
+   "zh": "全球历史人物补完",
+   "en": "Global historical character catch-up wave"
+  },
+  "summary": {
+   "zh": "全球历史人物补完，新增 155 位历史君主、继承人、清廷将领官员与名将（全 11 语支持；修复符腾堡 1836 君主威廉一世，补全奕经、萨镇冰、杨芳、布彦泰、孔繁灏、孔祥珂、易卜拉欣帕夏、爱德华七世及欧洲王室继承人等）。",
+   "en": "Global historical character catch-up wave (+155 rescued historical rulers, heirs, statesmen, and commanders across all 11 official languages; fixes Württemberg 1836 ruler William I, adds Qing generals & officials, Ibrahim Pasha, Edward VII, and European royal heirs)."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.14.0",
   "version": "1.14.0",
   "date": "2026-12-17",
