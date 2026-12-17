@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.14.1",
+  "version": "1.14.1",
+  "date": "2026-12-17",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.14.0",
+  "to": "v1.14.1",
+  "title": {
+   "zh": "适配《十字军之王3》1.21.2 官方更新",
+   "en": "Compatibility update for CK3 1.21.2"
+  },
+  "summary": {
+   "zh": "适配《十字军之王3》1.21.2 官方更新，同步合并新版原版悬停提示框中关于区域类型、商路违约期与贸易垄断休眠状态的界面更新（兼容 1.21.* 存档与成就）。",
+   "en": "Compatibility update for CK3 1.21.2: merged vanilla tooltip updates for district type labels, trade route commission penalty periods, and dormant trade monopolies."
+  },
+  "auto": true
+ },
+ {
   "id": "v3-1.6.0",
   "version": "1.6.0",
   "date": "2026-12-17",
