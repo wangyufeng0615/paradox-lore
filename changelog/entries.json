@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.16.0",
+  "version": "1.16.0",
+  "date": "2026-12-18",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.15.0",
+  "to": "v1.16.0",
+  "title": {
+   "zh": "新增大批历史女性人物词条",
+   "en": "Added historical women character entries in all 9 official…"
+  },
+  "summary": {
+   "zh": "新增大批历史女性人物词条，支持全部 9 种官方语言。",
+   "en": "Added historical women character entries in all 9 official languages."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.15.0",
   "version": "1.15.0",
   "date": "2026-12-18",
