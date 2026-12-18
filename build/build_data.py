@@ -21,6 +21,7 @@ from collections import defaultdict
 
 import yaml
 
+import ck3_names
 import game_loc
 import mod_sources
 from i18n import (
@@ -890,20 +891,9 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
     for (kind, _eid), ent in entities.items():
         if (ent.get("facts") or {}).get("rank") in CK3_TITLE_RANKS:
             TITLE_KINDS.add(kind)
-    dyn_loc_by_id = {}
-    _dyn_dir = pathlib.Path(CK3_REPO).parent / "_gamefiles" / "ck3" / "game" / "common" / "dynasties"
-    if _dyn_dir.is_dir():
-        for _df in _dyn_dir.rglob("*.txt"):
-            _cur = None
-            for _ln in _df.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
-                _m1 = re.match(r"^([A-Za-z0-9_]+)\s*=\s*\{", _ln)
-                if _m1:
-                    _cur = _m1.group(1)
-                elif _cur:
-                    _m2 = re.search(r"\bname\s*=\s*\"?([A-Za-z0-9_]+)\"?", _ln)
-                    if _m2:
-                        dyn_loc_by_id[_cur] = _m2.group(1)
-                        _cur = None
+    _ck3_game_dir = pathlib.Path(MOD_ROOT) / "_gamefiles" / "ck3" / "game"
+    ck3_name_meta = ck3_names.load_ck3_name_metadata(_ck3_game_dir)
+    dyn_loc_by_id = {k: v["name"] for k, v in ck3_name_meta["dynasty"].items() if "name" in v}
     title_kind_by_id = {}
     pillar_kind_by_id = {}
     valid_entries = set(entries.keys())
@@ -928,11 +918,11 @@ def build_ck3(meta_shards, tx_data, search_rows, names_out):
             cand = [f"holy_site_{eid}_name", eid]
         elif kind == "project":
             cand = [eid, f"{eid}_name"]
-        nm = {}
-        for code in langs:
-            if kind == "character":
-                nm[code] = game_loc.expand(loc_map, zh_fb, "zh") if code == "zh" else game_loc.expand(loc_map, en_fb, "en")
-            else:
+        if kind == "character":
+            nm = ck3_names.format_ck3_character_names(eid, ent, en_fb, zh_fb, loc_map, langs, ck3_name_meta)
+        else:
+            nm = {}
+            for code in langs:
                 fb = zh_fb if code == "zh" else en_fb
                 nm[code] = game_loc.resolve_name(loc_map, cand, code, fb)
         entry_names[(kind, eid)] = nm
