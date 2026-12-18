@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.15.0",
+  "version": "1.15.0",
+  "date": "2026-12-18",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.14.1",
+  "to": "v1.15.0",
+  "title": {
+   "zh": "全球与东亚历史人物及王朝大补全",
+   "en": "Global & East Asia Character"
+  },
+  "summary": {
+   "zh": "全球与东亚历史人物及王朝大补全（致谢 @XINGZHI、@菅牧典）！修复三大底层管线盲区（王朝分支持有人、王帝头衔阶层排序与东亚氏姓多语维基取证），新增 809 条并修订 1 条全 9 语历史词条（总计 21,673 条挂载、48,882 处超链接）：补齐宋辽夏蒙与华夏历代人物（蔡挺、姚兕、西夏罗皇后、苏颂、大哈桑、秃儿罕合敦、完者都等 200+ 人）、日本人物与 53 个日本王朝及奥州/京都安倍氏双支修订（安倍晴明、阿倍内麻吕、中臣镰足、苏我/物部/大伴及 350+ 位日本历史人物），以及神罗奥托一世、腓特烈二世、洛泰尔三世、拜占庭米海尔八世、约翰六世、尼西亚诸帝与德里苏丹等 160+ 位全球君主！",
+   "en": "Global & East Asia Character and Dynasty Expansion (thanks @XINGZHI & @菅牧典)! Fixed three core pipeline gaps (dynasty branch fallback, tier-first ruler title sorting, and East Asian multi-wiki lookup), adding 809 new entries and revising 1 across all 9 official languages (21,673 mounted, 48,882 links): Song/Liao/Xia/Mongol & Chinese historical figures (Cai Ting, Yao Si, Empress Dowager Luo, Su Song, Hasan Buzurg, Kutlugh Turkan, Oljaitu, and 200+ more), Japan expansion (Abe no Seimei, Abe no Uchimaro, Nakatomi no Kamatari, Soga/Mononobe/Otomo, 53 Japanese dynasties + dual-branch Oshu/Kyoto Abe revision, and 350+ rescued Japanese figures), and 160+ global monarchs (Otto I, Frederick II, Lothair III, Michael VIII, John VI, Nicaean emperors, Mansa Sulayman, and Delhi sultans)!"
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.14.1",
   "version": "1.14.1",
   "date": "2026-12-17",
