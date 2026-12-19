@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.17.0",
+  "version": "1.17.0",
+  "date": "2026-12-19",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.16.0",
+  "to": "v1.17.0",
+  "title": {
+   "zh": "补全大批历史人物、王朝、奇观地标与行会词条",
+   "en": "Added a broad wave of missing historical characters"
+  },
+  "summary": {
+   "zh": "补全大批历史人物、王朝、奇观地标与行会词条，支持全部 9 种官方语言。",
+   "en": "Added a broad wave of missing historical characters, dynasties, landmarks, and guilds in all 9 official languages."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.16.0",
   "version": "1.16.0",
   "date": "2026-12-18",
