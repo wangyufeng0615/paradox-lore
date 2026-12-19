@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.18.0",
+  "version": "1.18.0",
+  "date": "2026-12-19",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.17.0",
+  "to": "v1.18.0",
+  "title": {
+   "zh": "大幅补全日本区域历史人物、氏族、家族与名城遗址",
+   "en": "Broadly expanded historical characters"
+  },
+  "summary": {
+   "zh": "大幅补全日本区域历史人物、氏族、家族与名城遗址，并修正多处源氏与氏族史实错漏；文化描述同步改为按模板键匹配，免疫旧档文化编号错位。",
+   "en": "Broadly expanded historical characters, clans, houses, and landmarks across Japan while fixing existing Minamoto and clan inaccuracies; also switched culture descriptions to template-based matching to prevent save index shifts."
+  },
+  "auto": true
+ },
+ {
   "id": "v3-1.7.0",
   "version": "1.7.0",
   "date": "2026-12-19",
