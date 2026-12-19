@@ -844,18 +844,11 @@ async function notFound(env, origin, lang = 'zh', isFrag = false) {
 async function packedAsset(req, env, origin, assetPath, contentType, { brOnly = false, emptyIfMissing = false } = {}) {
   const acceptBr = /\bbr\b/.test(req.headers.get('Accept-Encoding') || '')
   const useBr = brOnly || acceptBr
-  let asset = await env.ASSETS.fetch(new Request(`${origin}${assetPath}.${useBr ? 'br' : 'gz'}`))
+  let enc = useBr ? 'br' : 'gz'
+  let asset = await env.ASSETS.fetch(new Request(`${origin}${assetPath}.${enc}`))
   if (!asset.ok && !useBr) {
     asset = await env.ASSETS.fetch(new Request(`${origin}${assetPath}.br`))
-    if (asset.ok) {
-      return new Response(req.method === 'HEAD' ? null : asset.body, {
-        encodeBody: 'manual',
-        headers: headers({
-          'Content-Type': contentType, 'Content-Encoding': 'br',
-          'Cache-Control': 'public, max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*', Vary: 'Accept-Encoding',
-        }),
-      })
-    }
+    if (asset.ok) enc = 'br'
   }
   if (!asset.ok) {
     if (emptyIfMissing) {
@@ -869,7 +862,7 @@ async function packedAsset(req, env, origin, assetPath, contentType, { brOnly = 
   return new Response(req.method === 'HEAD' ? null : asset.body, {
     encodeBody: 'manual',
     headers: headers({
-      'Content-Type': contentType, 'Content-Encoding': useBr ? 'br' : 'gzip',
+      'Content-Type': contentType, 'Content-Encoding': enc === 'br' ? 'br' : 'gzip',
       'Cache-Control': 'public, max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*', Vary: 'Accept-Encoding',
     }),
   })
@@ -1050,14 +1043,14 @@ async function handle(req, env, ctx) {
   if (LANG_SET.has(lang) && !path.includes('//')) {
     const isHome = segs.length === 1 || (segs.length === 2 && GAME_LIST.includes(segs[1]))
     const want = isHome ? `/${segs.join('/')}/` : path.replace(/\/+$/, '')
-    if (want !== path) return redirect301(`${origin}${want}${url.search}`)
+    if (want !== path) return redirect301(`${want}${url.search}`)
   }
   if (!LANG_SET.has(lang)) {
     const fix = canonicalPath(segs, req)
     if (fix) {
       const p = fix.path
       const home = p.length === 1 || (p.length === 2 && GAME_LIST.includes(p[1]))
-      const loc = `${origin}/${p.join('/')}${home ? '/' : ''}${url.search}`
+      const loc = `/${p.join('/')}${home ? '/' : ''}${url.search}`
       if (!fix.negotiated) return redirect301(loc)
       return new Response(null, { status: 302, headers: headers({ Location: loc, Vary: 'Accept-Language, Cookie', 'Cache-Control': 'private, max-age=0' }) })
     }
@@ -1130,7 +1123,7 @@ async function handle(req, env, ctx) {
   // 5. 旧 EU5 无前缀链接 301 永久重定向至 /{lang}/eu5/...（零断链）
   if (parts[0] === 'map' || parts[0] === 'list' || EU5_KINDS.has(parts[0])) {
     const dest = `/${lang}/eu5/${parts.join('/')}`
-    return redirect301(`${origin}${dest}${url.search}`)
+    return redirect301(`${dest}${url.search}`)
   }
 
   if (!GAME_LIST.includes(parts[0])) return notFound(env, origin, lang, isFrag)
@@ -1189,7 +1182,7 @@ async function handle(req, env, ctx) {
 
   // 6c. 索引列表页
   if (sub[0] === 'list') {
-    if (sub.length === 1) return redirect301(`${origin}${listPath(lang, game, GAMES[game].defaultKind)}`)
+    if (sub.length === 1) return redirect301(`${listPath(lang, game, GAMES[game].defaultKind)}`)
     const kind = sub[1]
     if (sub.length === 2 && activeGameKinds.includes(kind) && BUILD.games[game].counts[kind]) {
       return respond(req, env, ctx, async () => {

@@ -16,8 +16,27 @@ const LANG = document.documentElement.dataset.lang || 'zh'
 const T = ui(LANG)
 const $ = (s, r = document) => r.querySelector(s)
 
+const fetchWithRetry = async (url, { priority = 'auto', timeoutMs = 12000, retries = 2 } = {}) => {
+  let lastErr = null
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+    try {
+      const res = await fetch(url, { priority, signal: ctrl.signal })
+      if (res.ok || (res.status >= 400 && res.status < 500)) return res
+      lastErr = new Error(`HTTP ${res.status}`)
+    } catch (e) {
+      lastErr = e
+    } finally {
+      clearTimeout(timer)
+    }
+    if (attempt < retries) await new Promise((r) => setTimeout(r, 400 * (attempt + 1) ** 2))
+  }
+  throw lastErr || new Error('Fetch failed')
+}
+
 const fetchJson = async (rel, priority = 'auto') => {
-  const res = await fetch(`${DATA}/${rel}`, { priority })
+  const res = await fetchWithRetry(`${DATA}/${rel}`, { priority, timeoutMs: 12000, retries: 2 })
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${rel}`)
   return res.json()
 }
@@ -78,11 +97,13 @@ const qInput = $('#q')
 const qBox = $('#results')
 const searchReqs = new Map()
 const searchData = new Map()
+const searchErrors = new Set()
 let searchGameFilter = 'all'
 
 function loadSearchGame(g, priority = 'high') {
   if (searchData.has(g)) return Promise.resolve(searchData.get(g))
   if (searchReqs.has(g)) return searchReqs.get(g)
+  searchErrors.delete(g)
   const req = fetchJson(`search/${g}/${LANG}.json`, priority).then((d) => {
     const n = d.rows.length
     const lcPri = new Array(n)
@@ -96,8 +117,13 @@ function loadSearchGame(g, priority = 'high') {
     }
     const shard = { game: g, kinds: d.kinds, rows: d.rows, lcPri, lcAlt, lcId }
     searchData.set(g, shard)
+    searchErrors.delete(g)
     return shard
-  }).catch((e) => { searchReqs.delete(g); throw e })
+  }).catch((e) => {
+    searchReqs.delete(g)
+    searchErrors.add(g)
+    throw e
+  })
   searchReqs.set(g, req)
   return req
 }
@@ -111,9 +137,9 @@ function warmSearch() {
     refresh()
     let chain = Promise.resolve()
     for (const g of rest) {
-      chain = chain.then(() => loadSearchGame(g, 'low').then(refresh).catch(() => {}))
+      chain = chain.then(() => loadSearchGame(g, 'low').then(refresh).catch(refresh))
     }
-  }).catch(() => {})
+  }).catch(refresh)
 }
 
 function renderSearch() {
@@ -124,8 +150,13 @@ function renderSearch() {
   warmSearch()
   const targets = searchGameFilter === 'all' ? GAME_LIST : [searchGameFilter]
   const loaded = targets.map((g) => searchData.get(g)).filter(Boolean)
+  const failed = targets.filter((g) => searchErrors.has(g) && !searchData.has(g))
+  const inflight = targets.some((g) => searchReqs.has(g) && !searchData.has(g))
+  const retryLbl = LANG === 'zh' ? '网络较慢，加载超时 — 点击重试' : 'Loading timed out — Retry'
   if (!loaded.length) {
-    qBox.innerHTML = `<div class="empty"><span class="spin-inline"></span>${esc(T.loading)}…</div>`
+    qBox.innerHTML = failed.length && !inflight
+      ? `<div class="empty"><button type="button" data-search-retry="1">${esc(retryLbl)}</button></div>`
+      : `<div class="empty"><span class="spin-inline"></span>${esc(T.loading)}…</div>`
     return
   }
   const exact = [], prefix = [], sub = []
@@ -144,7 +175,10 @@ function renderSearch() {
     const lbl = g === 'all' ? T.allGames : gameShort(g, LANG)
     return `<button type="button" data-sg="${g}" class="${searchGameFilter === g ? 'on' : ''}">${esc(lbl)}</button>`
   }).join('')
-  const pending = loaded.length < targets.length
+  const pending = loaded.length < targets.length && inflight
+  const statusTail = pending
+    ? `<div class="empty"><span class="spin-inline"></span>${esc(T.loading)}…</div>`
+    : (failed.length ? `<div class="empty"><button type="button" data-search-retry="1">${esc(retryLbl)}</button></div>` : '')
   const listHtml = hits.length
     ? hits.map(([g, k, id, pri, alt]) => `<a href="${entryPath(LANG, g, k, id)}">`
         + `<span class="sg sg-${g}">${esc(gameShort(g, LANG))}</span>`
@@ -152,8 +186,8 @@ function renderSearch() {
         + (alt ? `<span class="alt">${esc(alt)}</span>` : '')
         + `<span class="k">${esc(kindLabel(k, LANG))}</span>`
         + `</a>`).join('')
-      + (pending ? `<div class="empty"><span class="spin-inline"></span>${esc(T.loading)}…</div>` : '')
-    : (pending ? `<div class="empty"><span class="spin-inline"></span>${esc(T.loading)}…</div>` : `<div class="empty">${esc(T.noresult)}</div>`)
+      + statusTail
+    : (statusTail || `<div class="empty">${esc(T.noresult)}</div>`)
   qBox.innerHTML = `<div class="sbar">${tabs}</div>${listHtml}`
 }
 
@@ -162,6 +196,8 @@ if (qInput && qBox) {
   qInput.addEventListener('focus', () => { warmSearch(); if (qInput.value.trim()) renderSearch() })
   qInput.addEventListener('input', () => { clearTimeout(st); st = setTimeout(renderSearch, 50) })
   qBox.addEventListener('click', (e) => {
+    const r = e.target.closest('button[data-search-retry]')
+    if (r) { e.preventDefault(); searchErrors.clear(); renderSearch(); qInput.focus(); return }
     const b = e.target.closest('button[data-sg]')
     if (b) { e.preventDefault(); searchGameFilter = b.dataset.sg; renderSearch(); qInput.focus(); return }
     const a = e.target.closest('a[href]')
@@ -200,7 +236,9 @@ async function loadLangNames(game) {
 const tblCache = new Map()
 const loadTableShard = (game, kind) => {
   const k = `${game}:${kind}`
-  if (!tblCache.has(k)) tblCache.set(k, fetchJson(`tbl/${game}/${kind}.json`, 'high'))
+  if (!tblCache.has(k)) {
+    tblCache.set(k, fetchJson(`tbl/${game}/${kind}.json`, 'high').catch((e) => { tblCache.delete(k); throw e }))
+  }
   return tblCache.get(k)
 }
 
@@ -304,6 +342,11 @@ async function initTable(root = document) {
     mountTable(slot, { cols, rows, lang: LANG, onNavigate: softNav })
   } catch (err) {
     console.error('table hydrate failed', err)
+    if (slot.isConnected) {
+      const msg = LANG === 'zh' ? '表格加载超时，点击重试' : 'Table load timed out — Retry'
+      slot.innerHTML = `<div class="empty"><button type="button" class="tbl-retry">${esc(msg)}</button></div>`
+      slot.querySelector('.tbl-retry')?.addEventListener('click', () => { slot.innerHTML = ''; void initTable(root) })
+    }
   } finally { progDone() }
 }
 
@@ -704,7 +747,7 @@ function fetchFrag(path, priority = 'auto') {
   if (pageCache.has(path)) return Promise.resolve(pageCache.get(path))
   if (inflightFrag.has(path)) return inflightFrag.get(path)
   const sep = path.includes('?') ? '&' : '?'
-  const req = fetch(`${path}${sep}frag=1`, { priority })
+  const req = fetchWithRetry(`${path}${sep}frag=1`, { priority, timeoutMs: 10000, retries: 1 })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => { if (d) cachePut(path, d); return d })
     .catch(() => null)
