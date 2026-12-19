@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.19.0",
+  "version": "1.19.0",
+  "date": "2026-12-19",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.18.0",
+  "to": "v1.19.0",
+  "title": {
+   "zh": "新增对 Historic Invasions",
+   "en": "Added native zero-compatch support for Historic Invasions…"
+  },
+  "summary": {
+   "zh": "新增对 Historic Invasions（历史入侵）模组的原生免补丁支持，覆盖入侵头衔、历史人物与动态王朝/家族词条，并同步补全原版关联历史人物。",
+   "en": "Added native zero-compatch support for Historic Invasions across all 9 official languages, covering historical invasion titles, conquerors, dynamic dynasties/houses, and related vanilla historical figures."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.18.0",
   "version": "1.18.0",
   "date": "2026-12-19",
