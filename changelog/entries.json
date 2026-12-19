@@ -1,5 +1,77 @@
 [
  {
+  "id": "v3-1.7.0",
+  "version": "1.7.0",
+  "date": "2026-12-19",
+  "mod": "3845677160",
+  "repo": "v3-descriptions-expanded",
+  "from": "v1.6.0",
+  "to": "v1.7.0",
+  "title": {
+   "zh": "补齐全部可成立国家在组建后的国家浮窗描述",
+   "en": "Added country tooltips for all formable nations once formed"
+  },
+  "summary": {
+   "zh": "补齐全部可成立国家在组建后的国家浮窗描述，新增基础商品、苏伊士/巴拿马/基尔三座运河及一批遗漏的历史人物与公司（全 11 语与超链接）。",
+   "en": "Added country tooltips for all formable nations once formed, plus base goods, the Suez, Panama, and Kiel canals, and additional historical characters and companies across all 11 official languages."
+  },
+  "auto": true
+ },
+ {
+  "id": "expanded-1.6.0",
+  "version": "1.6.0",
+  "date": "2026-12-19",
+  "mod": "3838927963",
+  "repo": "eu5-descriptions-expanded",
+  "from": "v1.5.4",
+  "to": "v1.6.0",
+  "title": {
+   "zh": "新增事件动态国家、历史银行家族、事件创建王朝以及…",
+   "en": "Added descriptions in all 11 official languages for dynamic…"
+  },
+  "summary": {
+   "zh": "新增事件动态国家、历史银行家族、事件创建王朝以及通过始祖回退显示的绝嗣历史王朝的全 11 种官方语言介绍；适配并核验 EU5 1.4.10。",
+   "en": "Added descriptions in all 11 official languages for dynamic states, historic banking houses, event-spawned dynasties, and extinct dynasties via founder fallback; verified compatibility with EU5 1.4.10."
+  },
+  "auto": true
+ },
+ {
+  "id": "characters-1.3.0",
+  "version": "1.3.0",
+  "date": "2026-12-19",
+  "mod": "3833397845",
+  "repo": "eu5-character-descriptions",
+  "from": "v1.2.4",
+  "to": "v1.3.0",
+  "title": {
+   "zh": "适配 EU5 1.4.10",
+   "en": "Updated for EU5 1.4.10 with newly added historical characters"
+  },
+  "summary": {
+   "zh": "适配 EU5 1.4.10，补齐新增开局历史人物与雅各布·德·帕齐，并解锁伦勃朗、莱布尼茨、维瓦尔第、洛克、黑格尔、富兰克林、斯宾诺莎等大量动态事件名人的全 11 语生平显示。",
+   "en": "Updated for EU5 1.4.10 with newly added historical characters and Jacopo de' Pazzi, and unlocked biographies for dynamically spawned famous event characters (such as Rembrandt, Leibniz, Vivaldi, Locke, Hegel, Franklin, and Spinoza) in all 11 languages."
+  },
+  "auto": true
+ },
+ {
+  "id": "tiles-1.5.5",
+  "version": "1.5.5",
+  "date": "2026-12-19",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.4",
+  "to": "v1.5.5",
+  "title": {
+   "zh": "同步最新原版法语官方前缀并清理西语残标",
+   "en": "Synced official vanilla text fixes"
+  },
+  "summary": {
+   "zh": "同步最新原版法语官方前缀并清理西语残标，收紧跨区域与重名地块的超链接防误链规则。",
+   "en": "Synced official vanilla text fixes (Azemmour French accents and Heidelberg Spanish stray markup) and tightened cross-region tooltip link guards."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.17.0",
   "version": "1.17.0",
   "date": "2026-12-19",
