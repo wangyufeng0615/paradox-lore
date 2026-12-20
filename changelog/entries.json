@@ -1,5 +1,77 @@
 [
  {
+  "id": "v3-1.8.0",
+  "version": "1.8.0",
+  "date": "2026-12-20",
+  "mod": "3845677160",
+  "repo": "v3-descriptions-expanded",
+  "from": "v1.7.0",
+  "to": "v1.8.0",
+  "title": {
+   "zh": "大幅扩写一批偏短的重要历史人物传记",
+   "en": "Expanded short biographies for notable historical characters…"
+  },
+  "summary": {
+   "zh": "大幅扩写一批偏短的重要历史人物传记，救活一批遗漏的 1936 年前历史人物、公司与枢纽，并精修多处人物主条目史实（全 11 语同步更新）。",
+   "en": "Expanded short biographies for notable historical characters across all 11 official languages, rescued missing pre-1936 characters, companies, and hubs, and refined historical accuracy."
+  },
+  "auto": true
+ },
+ {
+  "id": "ck3-1.20.0",
+  "version": "1.20.0",
+  "date": "2026-12-20",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.19.0",
+  "to": "v1.20.0",
+  "title": {
+   "zh": "大幅扩写全图重要历史人物与剧本名人传记",
+   "en": "Greatly expanded biographies for major historical rulers"
+  },
+  "summary": {
+   "zh": "大幅扩写全图重要历史人物与剧本名人传记，补全一批遗漏的历史君主与名士，并依据人物主条目修正多处史实与译文细节（全 9 语与超链接同步更新）。",
+   "en": "Greatly expanded biographies for major historical rulers and notable figures across all 9 official languages, added missing historical characters, and refined primary-source accuracy and in-game links."
+  },
+  "auto": true
+ },
+ {
+  "id": "expanded-1.6.1",
+  "version": "1.6.1",
+  "date": "2026-12-20",
+  "mod": "3838927963",
+  "repo": "eu5-descriptions-expanded",
+  "from": "v1.6.0",
+  "to": "v1.6.1",
+  "title": {
+   "zh": "重写数个表述含糊的国家词条",
+   "en": "Rewrote ambiguous country descriptions across all 11 official…"
+  },
+  "summary": {
+   "zh": "重写数个表述含糊的国家词条，提升历史准确性与全 11 语译文质量。",
+   "en": "Rewrote ambiguous country descriptions across all 11 official languages for greater historical clarity."
+  },
+  "auto": true
+ },
+ {
+  "id": "characters-1.4.0",
+  "version": "1.4.0",
+  "date": "2026-12-20",
+  "mod": "3833397845",
+  "repo": "eu5-character-descriptions",
+  "from": "v1.3.0",
+  "to": "v1.4.0",
+  "title": {
+   "zh": "大幅扩写一批偏短的独立历史人物生平",
+   "en": "Expanded short historical character biographies across all 11…"
+  },
+  "summary": {
+   "zh": "大幅扩写一批偏短的独立历史人物生平，并修正历史称谓与措辞细节（全 11 语与超链接同步更新）。",
+   "en": "Expanded short historical character biographies across all 11 official languages and refined historical titles and phrasing."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.19.0",
   "version": "1.19.0",
   "date": "2026-12-19",
