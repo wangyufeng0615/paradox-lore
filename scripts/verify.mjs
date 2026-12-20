@@ -4,11 +4,64 @@ import Pbf from 'pbf'
 import { VectorTile } from '@mapbox/vector-tile'
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8791'
+const REQ_TIMEOUT_MS = 30_000
+const RETRY_CODES = new Set([
+  'UND_ERR_RES_CONTENT_LENGTH_MISMATCH',
+  'UND_ERR_BODY_TIMEOUT',
+  'UND_ERR_HEADERS_TIMEOUT',
+  'UND_ERR_CONNECT_TIMEOUT',
+  'UND_ERR_SOCKET',
+  'ECONNRESET',
+  'ECONNABORTED',
+  'ETIMEDOUT',
+  'EPIPE',
+  'EAI_AGAIN',
+])
+
+function isRetryableError(err) {
+  if (!err) return false
+  if (err.name === 'TimeoutError' || err.name === 'AbortError') return true
+  if (err.code && RETRY_CODES.has(err.code)) return true
+  if (err.cause) return isRetryableError(err.cause)
+  return /fetch failed/i.test(String(err.message || ''))
+}
+
+async function request(path, opts = {}, mode = 'text') {
+  const method = (opts.method || 'GET').toUpperCase()
+  const maxAttempts = method === 'GET' || method === 'HEAD' ? 3 : 1
+  let lastErr
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(`${BASE}${path}`, {
+        ...opts,
+        signal: opts.signal || AbortSignal.timeout(REQ_TIMEOUT_MS),
+      })
+      if (maxAttempts > 1 && attempt < maxAttempts && (res.status === 502 || res.status === 503 || res.status === 504)) {
+        await res.arrayBuffer().catch(() => {})
+        await new Promise(r => setTimeout(r, 1000 * attempt))
+        continue
+      }
+      if (mode === 'buffer') {
+        return { status: res.status, ok: res.ok, headers: res.headers, buf: await res.arrayBuffer() }
+      }
+      if (mode === 'json') {
+        return { status: res.status, ok: res.ok, headers: res.headers, data: await res.json() }
+      }
+      return { status: res.status, ok: res.ok, headers: res.headers, text: await res.text() }
+    } catch (err) {
+      lastErr = err
+      if (attempt < maxAttempts && isRetryableError(err)) {
+        await new Promise(r => setTimeout(r, 1000 * attempt))
+        continue
+      }
+      throw err
+    }
+  }
+  throw lastErr
+}
 
 async function get(path, opts = {}) {
-  const res = await fetch(`${BASE}${path}`, { redirect: 'manual', ...opts })
-  const text = await res.text()
-  return { status: res.status, headers: res.headers, text }
+  return request(path, { redirect: 'manual', ...opts }, 'text')
 }
 
 const checks = [
@@ -153,22 +206,22 @@ const checks = [
     // 测试低缩放点选接口（巴黎坐标 lon=2.35, lat=48.86）
     const u = (2.3 + 180) / 360
     const v = (1 - Math.asinh(Math.tan(49.0 * Math.PI / 180)) / Math.PI) / 2
-    const pick = await fetch(`${BASE}/en/_map/pick?x=${Math.floor(u * 2 ** 24)}&y=${Math.floor(v * 2 ** 24)}`)
+    const pick = await request(`/en/_map/pick?x=${Math.floor(u * 2 ** 24)}&y=${Math.floor(v * 2 ** 24)}`, {}, 'json')
     assert.equal(pick.status, 200, 'map pick Paris')
-    const pj = await pick.json()
+    const pj = pick.data
     assert.equal(pj.id, 'paris')
     assert.ok(Number.isInteger(pj.idx), 'pick returns cell idx')
     assert.ok(pj.html.includes('/en/eu5/location/paris') && pj.html.includes('/en/eu5/country/FRA'), 'pick returns full multi-card html')
     // 按地块编号取卡片（放大后点地块、直达链接）：带回序号与坐标，未知编号 204，非法编号 400
-    const byId = await fetch(`${BASE}/zh/_map/pick?id=xianghe`)
+    const byId = await request('/zh/_map/pick?id=xianghe', {}, 'json')
     assert.equal(byId.status, 200, 'pick by id')
-    const bj = await byId.json()
+    const bj = byId.data
     assert.ok(Number.isInteger(bj.idx) && Math.abs(bj.ll[0] - 117) < 1 && Math.abs(bj.ll[1] - 39.8) < 1, 'pick by id returns idx and coordinates')
     assert.ok(bj.html.includes('/zh/eu5/location/xianghe') && bj.html.includes('/zh/eu5/country/'), 'pick by id returns full multi-card html')
-    assert.equal((await fetch(`${BASE}/zh/_map/pick?id=no_such_location_xyz`)).status, 204)
-    assert.equal((await fetch(`${BASE}/zh/_map/pick?id=${encodeURIComponent('<x>')}`)).status, 400)
+    assert.equal((await request('/zh/_map/pick?id=no_such_location_xyz')).status, 204)
+    assert.equal((await request(`/zh/_map/pick?id=${encodeURIComponent('<x>')}`)).status, 400)
     // 五大湖海域地块挖出湖面后可点选（原先被陆地压成碎条，点不到）
-    const lake = await fetch(`${BASE}/en/_map/pick?id=georgian_bay`)
+    const lake = await request('/en/_map/pick?id=georgian_bay')
     assert.equal(lake.status, 200, 'Great Lakes sea location present')
     const nf = await get('/zh/ck3/county/does_not_exist_xyz')
     assert.equal(nf.status, 404)
@@ -192,16 +245,16 @@ const checks = [
     const dataPrefix = eu5.text.match(/data-data="([^"]+)"/)?.[1]
     assert.ok(dataPrefix, 'data-data attribute present')
     for (const rel of ['tiles-ov/1/1/0.pbf', 'tiles-cul/1/1/0.pbf', 'tiles-rel/1/1/0.pbf', 'tiles/3/4/2.pbf', 'tiles/6/32/22.pbf']) {
-      const r = await fetch(`${BASE}${dataPrefix}/${rel}`)
+      const r = await request(`${dataPrefix}/${rel}`, {}, 'buffer')
       assert.equal(r.status, 200, `tile ${rel}`)
-      assert.ok((await r.arrayBuffer()).byteLength > 0, `non-empty tile ${rel}`)
+      assert.ok(r.buf.byteLength > 0, `non-empty tile ${rel}`)
     }
     // 国家融合多边形里不能有来回走两遍的长边（零宽细缝会被国界描成横穿内陆的长直线）
     for (const z of [1, 2]) {
       let worst = 0
       for (let x = 0; x < 2 ** z; x++) for (let y = 0; y < 2 ** z; y++) {
-        const r = await fetch(`${BASE}${dataPrefix}/tiles-ov/${z}/${x}/${y}.pbf`)
-        const buf = r.ok ? await r.arrayBuffer() : new ArrayBuffer(0)
+        const r = await request(`${dataPrefix}/tiles-ov/${z}/${x}/${y}.pbf`, {}, 'buffer')
+        const buf = r.ok ? r.buf : new ArrayBuffer(0)
         if (!buf.byteLength) continue
         const L = new VectorTile(new Pbf(new Uint8Array(buf))).layers.regions
         for (let k = 0; L && k < L.length; k++) {
@@ -219,20 +272,20 @@ const checks = [
       assert.ok(worst <= 16, `tiles-ov z${z} longest doubled border edge ${worst.toFixed(1)} > 16`)
     }
     for (const rel of ['labels.en.json', 'labels.zh.json', 'map-meta-en.json', 'map-meta-zh.json', 'idx-loc-en.json', 'idx-loc-zh.json']) {
-      const r = await fetch(`${BASE}${dataPrefix}/${rel}`)
+      const r = await request(`${dataPrefix}/${rel}`, {}, 'json')
       assert.equal(r.status, 200, `data ${rel}`)
-      assert.ok(await r.json(), `valid json ${rel}`)
+      assert.ok(r.data, `valid json ${rel}`)
     }
     let total = 0
     for (const g of ['eu5', 'eu4', 'ck3', 'v3']) {
-      const s = await fetch(`${BASE}${dataPrefix}/search/${g}/zh.json`)
+      const s = await request(`${dataPrefix}/search/${g}/zh.json`, {}, 'json')
       assert.equal(s.status, 200, `search shard ${g}`)
-      const j = await s.json()
+      const j = s.data
       assert.ok(j.kinds.length > 0 && j.rows.length > 0)
       total += j.rows.length
     }
     // 总数随 Mod 发版变化：与本次构建的 manifest 对齐，并设一个不应跌破的下限
-    const man = await (await fetch(`${BASE}${dataPrefix}/manifest.json`)).json()
+    const man = (await request(`${dataPrefix}/manifest.json`, {}, 'json')).data
     assert.equal(total, man.total, 'search rows match manifest total')
     assert.ok(total >= 66907, `entry total should not shrink (got ${total})`)
   },
@@ -314,9 +367,9 @@ const checks = [
     assert.equal(enArt.status, 200)
     assert.ok(enArt.text.includes('data-open-edit') && enArt.text.includes('credited'), 'EN edit notice mentions credits')
 
-    const pick = await fetch(`${BASE}/zh/_map/pick?id=paris`)
+    const pick = await request('/zh/_map/pick?id=paris', {}, 'json')
     assert.equal(pick.status, 200)
-    const pj = await pick.json()
+    const pj = pick.data
     assert.ok(pj.html.includes('/zh/eu5/location/paris#edit'), 'Map pick card links directly to #edit')
 
     const cfg = await get('/_api/edit-config')
@@ -326,7 +379,7 @@ const checks = [
     assert.equal(cj.github_repo, 'wangyufeng0615/paradox-lore')
 
     // Public credit enabled without display name must return 400 (no side effects in D1/GitHub)
-    const badCredit = await fetch(`${BASE}/_api/suggestions`, {
+    const badCredit = await request('/_api/suggestions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

@@ -161,12 +161,12 @@ def sync(force: bool) -> int:
                 break
             except Exception:  # noqa: BLE001
                 time.sleep(1)
-        run('node', 'scripts/verify.mjs', f'http://127.0.0.1:{port}')
+        run('node', 'scripts/verify.mjs', f'http://127.0.0.1:{port}', timeout=120)
     finally:
         srv.terminate()
     run('npx', 'wrangler', 'deploy', timeout=3600)
     wait_live(tags)
-    run('node', 'scripts/verify.mjs', LIVE)
+    run('node', 'scripts/verify.mjs', LIVE, timeout=300)
     run('git', 'add', 'changelog/entries.json', 'web/src/mod-versions.js')
     if subprocess.run(['git', '-C', str(ROOT), 'diff', '--cached', '--quiet']).returncode != 0:
         msg = 'data: sync lore site to ' + ', '.join(f'{k} v{v.split(" → ")[1]}' for k, v in changed.items()) if changed else 'data: rebuild lore site'
