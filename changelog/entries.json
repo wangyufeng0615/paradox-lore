@@ -1,5 +1,77 @@
 [
  {
+  "id": "ck3-1.20.1",
+  "version": "1.20.1",
+  "date": "2026-12-21",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.20.0",
+  "to": "v1.20.1",
+  "title": {
+   "zh": "补充阿倍大麻吕、阿倍鸟、大伴咋、境部摩理势、物部…",
+   "en": "Added early Asuka-period Japanese clan figures"
+  },
+  "summary": {
+   "zh": "补充阿倍大麻吕、阿倍鸟、大伴咋、境部摩理势、物部贽子、阿倍小足媛等飞鸟初期日本豪族人物传记，并修正物部氏词条中「物部麁鹿火」用字（全 9 语同步更新）。",
+   "en": "Added early Asuka-period Japanese clan figures (Abe no Ōmaro, Abe no Tori, Ōtomo no Kui, Sakaibe no Marise, Mononobe no Nieko, and Abe no Otarashihime) across all 9 official languages and corrected the kanji spelling of Mononobe no Arakabi in the Mononobe clan entry."
+  },
+  "auto": true
+ },
+ {
+  "id": "expanded-1.6.2",
+  "version": "1.6.2",
+  "date": "2026-12-21",
+  "mod": "3838927963",
+  "repo": "eu5-descriptions-expanded",
+  "from": "v1.6.1",
+  "to": "v1.6.2",
+  "title": {
+   "zh": "将英文及其他拉丁字母语种中残留的朝鲜语旧式罗马字…",
+   "en": "Standardized remaining Korean romanization to Revised…"
+  },
+  "summary": {
+   "zh": "将英文及其他拉丁字母语种中残留的朝鲜语旧式罗马字统一规范为修订罗马字，并同步对齐相关人物与地点超链接。",
+   "en": "Standardized remaining Korean romanization to Revised Romanization across English and Latin-script languages and aligned related tooltip links."
+  },
+  "auto": true
+ },
+ {
+  "id": "characters-1.4.1",
+  "version": "1.4.1",
+  "date": "2026-12-21",
+  "mod": "3833397845",
+  "repo": "eu5-character-descriptions",
+  "from": "v1.4.0",
+  "to": "v1.4.1",
+  "title": {
+   "zh": "将英文及其他拉丁字母语种中残留的朝鲜语旧式罗马字…",
+   "en": "Standardized remaining Korean romanization to Revised…"
+  },
+  "summary": {
+   "zh": "将英文及其他拉丁字母语种中残留的朝鲜语旧式罗马字统一规范为修订罗马字，并优化相关正文超链接。",
+   "en": "Standardized remaining Korean romanization to Revised Romanization across English and Latin-script languages and refined related tooltip links."
+  },
+  "auto": true
+ },
+ {
+  "id": "tiles-1.5.6",
+  "version": "1.5.6",
+  "date": "2026-12-21",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.5",
+  "to": "v1.5.6",
+  "title": {
+   "zh": "将朝鲜地区英文及其他拉丁语系正文统一规范为韩国修…",
+   "en": "Standardized Korean region descriptions to Revised Romanization…"
+  },
+  "summary": {
+   "zh": "将朝鲜地区英文及其他拉丁语系正文统一规范为韩国修订罗马字。",
+   "en": "Standardized Korean region descriptions to Revised Romanization across English and Latin-script languages."
+  },
+  "auto": true
+ },
+ {
   "id": "v3-1.8.0",
   "version": "1.8.0",
   "date": "2026-12-20",
