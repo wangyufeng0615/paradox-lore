@@ -134,6 +134,18 @@ async function isAuthorized(req, env) {
   return timingSafeEqual(auth.slice(7).trim(), secret)
 }
 
+export async function resolveClientIp(req, env) {
+  const secret = (env?.LORE_PROXY_SECRET || '').trim()
+  if (secret) {
+    const hdrSecret = (req.headers.get('X-Lore-Proxy-Secret') || '').trim()
+    const fwdIp = (req.headers.get('X-Lore-Client-IP') || '').trim()
+    if (hdrSecret && fwdIp && fwdIp.length <= 64 && await timingSafeEqual(hdrSecret, secret)) {
+      return fwdIp
+    }
+  }
+  return req.headers.get('CF-Connecting-IP') || 'unknown'
+}
+
 export async function verifyTurnstile(env, token, ip) {
   const secret = (env.TURNSTILE_SECRET_KEY || '').trim()
   if (!secret) return { ok: true, skipped: true }
@@ -332,7 +344,7 @@ export async function handleSuggestionsApi(req, env, ctx, resolveEntry = null, b
       finalPlatform = creditPlatform
     }
 
-    const ip = req.headers.get('CF-Connecting-IP') || 'unknown'
+    const ip = await resolveClientIp(req, env)
     // Verify Turnstile when configured
     const tsCheck = await verifyTurnstile(env, body?.cf_turnstile_response, ip)
     if (!tsCheck.ok) {

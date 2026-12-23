@@ -1,13 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {
-  ALLOWED_HOSTNAMES,
+import { ALLOWED_HOSTNAMES,
   EXPECTED_TURNSTILE_ACTION,
   handleSuggestionsApi,
   timingSafeEqual,
-  verifyTurnstile,
-} from '../worker/suggestions.js'
+  verifyTurnstile, resolveClientIp } from '../worker/suggestions.js'
 import worker, { buildCacheKeyUrl } from '../worker/index.js'
 
 test('Turnstile ALLOWED_HOSTNAMES excludes localhost/127.0.0.1 in production', () => {
@@ -194,4 +192,25 @@ test('robots.txt blocks high-frequency scrapers and favicon.ico is valid ICO', (
   const ico = fs.readFileSync(new URL('../web/public/favicon.ico', import.meta.url))
   assert.ok(ico.length > 100)
   assert.deepEqual([...ico.subarray(0, 4)], [0, 0, 1, 0])
+})
+
+test('resolveClientIp trusts X-Lore-Client-IP only when X-Lore-Proxy-Secret matches', async () => {
+  const env = { LORE_PROXY_SECRET: 'super-secret-proxy-key' }
+  const goodReq = new Request('https://origin-lore.wangyufeng.org/_api/suggestions', {
+    headers: {
+      'CF-Connecting-IP': '16.106.66.19',
+      'X-Lore-Proxy-Secret': 'super-secret-proxy-key',
+      'X-Lore-Client-IP': '123.45.67.89',
+    },
+  })
+  assert.equal(await resolveClientIp(goodReq, env), '123.45.67.89')
+
+  const spoofReq = new Request('https://origin-lore.wangyufeng.org/_api/suggestions', {
+    headers: {
+      'CF-Connecting-IP': '1.2.3.4',
+      'X-Lore-Proxy-Secret': 'wrong-key',
+      'X-Lore-Client-IP': '9.9.9.9',
+    },
+  })
+  assert.equal(await resolveClientIp(spoofReq, env), '1.2.3.4')
 })
