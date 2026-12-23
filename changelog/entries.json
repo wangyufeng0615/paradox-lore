@@ -1,5 +1,23 @@
 [
  {
+  "id": "tiles-1.5.7",
+  "version": "1.5.7",
+  "date": "2026-12-23",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.6",
+  "to": "v1.5.7",
+  "title": {
+   "zh": "处理加拿大东部玩家反馈",
+   "en": "Applied Eastern Canada player feedback across 31 locations in…"
+  },
+  "summary": {
+   "zh": "处理加拿大东部玩家反馈（全 11 种官方语言同步）：将夏洛特敦译名由“沙洛城”改为规范译名，新增 30 处重要城市与历史地标标注，并修复新不伦瑞克“伍德斯托克”误链王朝问题。",
+   "en": "Applied Eastern Canada player feedback across 31 locations in all 11 official languages (fixed Charlottetown Chinese name, added 30 major cities and landmarks) and fixed a false Woodstock dynasty tooltip link in New Brunswick."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.21.0",
   "version": "1.21.0",
   "date": "2026-12-23",
