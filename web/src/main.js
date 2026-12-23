@@ -858,32 +858,63 @@ if (initPageEl && location.pathname.startsWith(`/${LANG}/`)) {
   })
 }
 
-async function openEditFromPage() {
-  const rawEl = $('#entry-edit-data')
+async function openEditFromPage(mode = '') {
+  const isPick = mode === 'pick' || mode === 'pick-agent'
+  const initialTab = mode === 'agent' || mode === 'pick-agent' ? 'agent' : 'write'
+  const rawEl = isPick ? $('#pick-edit-data') : $('#entry-edit-data')
   if (!rawEl) return
   let entry
   try { entry = JSON.parse(rawEl.textContent) } catch { return }
   if (!entry.text) {
-    entry.text = [...document.querySelectorAll('.article .text p')]
+    const sel = isPick ? '#insp .rel[data-kind="location"] .text p' : '.article .text p'
+    entry.text = [...document.querySelectorAll(sel)]
       .map((el) => el.textContent.trim())
       .filter(Boolean)
       .join('\n\n')
   }
   const { openEntryEditor } = await import('./editor.js')
-  await openEntryEditor(entry)
+  await openEntryEditor(entry, { initialTab })
 }
 
 document.addEventListener('click', (e) => {
+  const copyBtn = e.target.closest?.('[data-copy-link]')
+  if (copyBtn) {
+    e.preventDefault()
+    const cleanUrl = `${location.origin}${location.pathname}`
+    const done = () => {
+      copyBtn.classList.add('copied')
+      copyBtn.dataset.tip = T.editLinkCopied || 'Copied'
+      setTimeout(() => {
+        copyBtn.classList.remove('copied')
+        delete copyBtn.dataset.tip
+      }, 1800)
+    }
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(cleanUrl).then(done).catch(() => {})
+    } else {
+      const tmp = document.createElement('input')
+      tmp.value = cleanUrl
+      document.body.appendChild(tmp)
+      tmp.select()
+      try { document.execCommand('copy'); done() } catch { /* ignore */ }
+      tmp.remove()
+    }
+    return
+  }
+
   const btn = e.target.closest?.('[data-open-edit]')
   if (!btn) return
   e.preventDefault()
-  void openEditFromPage()
+  void openEditFromPage(btn.dataset.openEdit || '')
 })
 
 function initCurrentPage() {
   if ($('#slot-map')) void initEu5Map()
   if ($('article.hub[data-list-game]')) void initTable()
-  if (location.hash === '#edit' && $('#entry-edit-data')) void openEditFromPage()
+  if ($('#entry-edit-data')) {
+    if (location.hash === '#edit') void openEditFromPage('')
+    else if (location.hash === '#edit-agent') void openEditFromPage('agent')
+  }
 }
 
 initCurrentPage()

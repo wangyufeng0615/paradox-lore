@@ -278,6 +278,17 @@ def main():
 - **AI Agent & Markdown access (recommended)**: Append `.md` to any article URL, OR send `Accept: text/markdown` to any article, game portal, or hub URL to receive clean, token-efficient Markdown directly (with `x-markdown-tokens` header). AI crawlers and agents are explicitly welcomed.
 - Changelogs across all 6 mods: {SITE}/{{lang}}/changelog
 
+## How to Contribute / Edit Entries (Humans & AI Agents)
+
+Every entry welcomes factual fixes, expansions, and translation improvements — reviewed by the site owner (H2O) before release to the Steam Workshop mods and wiki:
+
+- **Humans**: Click "Help improve this entry" on any article page or EU5 map card (no login required; optional public credit on the wiki and Steam Workshop).
+- **AI Agents**:
+  1. Fetch the current entry as Markdown via `<article-url>.md` or `Accept: text/markdown`.
+  2. Verify historical facts and draft the improved plain-text entry.
+  3. Open a Pull Request to `https://github.com/wangyufeng0615/paradox-lore` following `https://github.com/wangyufeng0615/paradox-lore/blob/main/contributions/README.md` (place a structured JSON proposal under `contributions/entries/<game>/<kind>/`), OR hand the revised text back to your user to paste into the web editor.
+- Community review queue (open & merged edits): https://github.com/wangyufeng0615/paradox-lore/pulls
+
 ## Example Pages
 
 - Wiki Hub (EN / ZH): {SITE}/en/ , {SITE}/zh/

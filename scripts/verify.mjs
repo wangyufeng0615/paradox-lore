@@ -361,16 +361,17 @@ const checks = [
     assert.ok(zhArt.text.includes('id="entry-edit-data"'), 'ZH article embeds entry-edit-data JSON')
     const editJsonMatch = zhArt.text.match(/<script type="application\/json" id="entry-edit-data">(.*?)<\/script>/s)
     assert.ok(editJsonMatch && editJsonMatch[1].length < 350 && !editJsonMatch[1].includes('"text":'), 'entry-edit-data omits duplicate text to save bandwidth')
-    assert.ok(zhArt.text.includes('GitHub PR') && zhArt.text.includes('致谢'), 'ZH edit notice mentions GitHub PR and credits')
+    assert.ok(zhArt.text.includes('art-head') && zhArt.text.includes('edit-cta') && zhArt.text.includes('data-copy-link'), 'ZH article has top lively edit CTA and copy-link button')
+    assert.ok(zhArt.text.includes('AI Agent') && zhArt.text.includes('站主审核') && zhArt.text.includes('致谢'), 'ZH edit notice highlights AI Agent, owner review, and credits')
 
     const enArt = await get('/en/eu5/location/paris')
     assert.equal(enArt.status, 200)
-    assert.ok(enArt.text.includes('data-open-edit') && enArt.text.includes('credited'), 'EN edit notice mentions credits')
+    assert.ok(enArt.text.includes('edit-cta') && enArt.text.includes('AI Agent') && enArt.text.includes('credit'), 'EN edit notice highlights CTA, AI Agent, and credits')
 
     const pick = await request('/zh/_map/pick?id=paris', {}, 'json')
     assert.equal(pick.status, 200)
     const pj = pick.data
-    assert.ok(pj.html.includes('/zh/eu5/location/paris#edit'), 'Map pick card links directly to #edit')
+    assert.ok(pj.html.includes('/zh/eu5/location/paris#edit') && pj.html.includes('id="pick-edit-data"') && pj.html.includes('data-open-edit="pick"'), 'Map pick card supports in-place edit and #edit fallback')
 
     const cfg = await get('/_api/edit-config')
     assert.equal(cfg.status, 200)

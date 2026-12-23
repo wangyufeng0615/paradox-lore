@@ -468,24 +468,34 @@ function articleHtml(entry, game, kind, id, lang) {
   const collLink = game === 'eu5'
     ? ` · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${GAMES.eu5.collection}" target="_blank" rel="noopener">${esc(t.collection)}</a>`
     : ''
-  const editIcon = '<svg class="en-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4 9-9Z"/></svg>'
+  const penIcon = '<svg class="cta-ico" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4 9-9Z"/></svg>'
+  const botIcon = '<svg class="cta-ico" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="13" height="9.5" rx="2.5"/><path d="M10 3v3.5M7.5 11.2h.01M12.5 11.2h.01M7.5 13.8c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9"/></svg>'
+  const linkIcon = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1"/></svg>'
+  const sparkleIcon = '<svg class="en-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l1.7 4.3 4.3 1.7-4.3 1.7L10 14.5l-1.7-4.3L4 8.5l4.3-1.7L10 2.5Z"/><path d="M15.8 13.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg>'
   const editMetaJson = JSON.stringify({
-    game, kind, id, lang, effLang: entry.effLang || lang,
+    game, kind, id, lang, effLang: entry.effLang || lang, isFallback: Boolean(isFallback),
     name, mod: String(modId || ''), repo: MODS[modId]?.repo || '', ver: MODS[modId]?.ver || '',
   }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
   const notice = `<aside class="edit-notice" role="note">`
-    + `<div class="en-body">${editIcon}<p>${esc(t.editNotice)}</p></div>`
+    + `<div class="en-body">${sparkleIcon}<p>${esc(t.editNotice)}</p></div>`
     + `<div class="en-actions">`
-    + `<button type="button" class="en-btn primary" data-open-edit>${esc(t.editEntryBtn)}</button>`
-    + `<a class="en-btn" href="${wsUrl}" target="_blank" rel="noopener">${esc(t.editNoticeBtn)} ↗</a>`
+    + `<button type="button" class="edit-cta" data-open-edit>${penIcon}<span>${esc(t.editEntryBtn)}</span></button>`
+    + `<button type="button" class="en-btn agent" data-open-edit="agent">${botIcon}<span>${esc(t.editAgentBtn)}</span></button>`
+    + `<a class="en-link" href="${wsUrl}" target="_blank" rel="noopener">${esc(t.editNoticeBtn)} ↗</a>`
     + `</div>`
     + `</aside>`
     + `<script type="application/json" id="entry-edit-data">${editMetaJson}</script>`
   const foot = `<footer class="art-foot">${esc(t.from)}${colon(lang)}<strong>${esc(mTitle)}</strong> · <a href="${wsUrl}" target="_blank" rel="noopener">${esc(t.workshop)}</a>${collLink}</footer>`
+  const headBar = `<div class="art-head">`
+    + `<div class="art-title"><h1>${esc(name)}</h1>${sub}</div>`
+    + `<div class="art-act">`
+    + `<button type="button" class="edit-cta" data-open-edit>${penIcon}<span>${esc(t.editEntryBtn)}</span></button>`
+    + `<button type="button" class="share-btn" data-copy-link title="${esc(t.editCopyLink)}" aria-label="${esc(t.editCopyLink)}">${linkIcon}</button>`
+    + `</div></div>`
 
   return `<article class="article">`
     + `<nav class="crumbs" aria-label="breadcrumb">${crumbs.join('')}</nav>`
-    + `<h1>${esc(name)}</h1>${sub}`
+    + headBar
     + (isFallback ? fallbackBannerHtml(game, lang) : '')
     + `<div class="art">${infobox}<div class="text">${body}${rels}${comm}${sources}</div></div>`
     + notice
@@ -510,7 +520,11 @@ function articleMarkdown(entry, game, kind, id, lang) {
     for (const x of srcList) lines.push(`- [${x.title.replace(/[[\]]/g, '')}](${x.url})`)
     lines.push('')
   }
-  lines.push('---', `${t.from}${colon(lang)}${modName(meta.mod, lang)} (https://steamcommunity.com/sharedfiles/filedetails/?id=${meta.mod})`)
+  lines.push(
+    '---',
+    `${t.from}${colon(lang)}${modName(meta.mod, lang)} (https://steamcommunity.com/sharedfiles/filedetails/?id=${meta.mod})`,
+    `Contribute / Edit (Humans & AI Agents): Edit directly at ${SITE}${entryPath(lang, game, kind, id)} or submit a PR via https://github.com/wangyufeng0615/paradox-lore/blob/main/contributions/README.md (reviewed by the site owner).`,
+  )
   return lines.join('\n')
 }
 
@@ -662,6 +676,17 @@ function portalMarkdown(game, portalData, lang) {
 }
 
 // 四作总门户首页（/{lang}/）：轻量极速、对称布局、让版式本身说明一切
+function contribStripHtml(lang, compact = false) {
+  const t = ui(lang)
+  const ico = '<svg class="cs-ico" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4 9-9Z"/></svg>'
+  return `<aside class="contrib-strip${compact ? ' compact' : ''}" role="note">`
+    + `<div class="cs-main">${ico}<p>${esc(t.hubContribText)}</p></div>`
+    + `<div class="cs-links">`
+    + `<a href="https://github.com/wangyufeng0615/paradox-lore/pulls" target="_blank" rel="noopener">${esc(t.hubContribLink)} ↗</a>`
+    + `<a href="/llms.txt" target="_blank" rel="noopener">${esc(t.hubAgentLink)} ↗</a>`
+    + `</div></aside>`
+}
+
 function hubHomeHtml(lang) {
   const t = ui(lang)
   const cards = GAME_LIST.map((gid) => {
@@ -697,6 +722,7 @@ function hubHomeHtml(lang) {
   return `<article class="article hub-home">`
     + `<header class="hub-top"><h1>${esc(t.site)}</h1>`
     + `<div class="hub-stat">${BUILD.total.toLocaleString()} ${esc(t.entriesN)} · <a href="/${lang}/changelog">${esc(t.changelog)}</a></div></header>`
+    + contribStripHtml(lang)
     + `<div class="game-grid">${cards}</div>`
     + `</article>`
 }
@@ -721,6 +747,7 @@ function eu5HomeHtml(lang) {
     + `<p class="lead">${esc(t.eu5Lead(g.total))}</p>`
     + `<div class="modcards">${modCards}</div>`
     + `<div class="coll-row"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${GAMES.eu5.collection}" target="_blank" rel="noopener">${esc(t.collection)} ↗</a></div>`
+    + contribStripHtml(lang, true)
     + `<div class="other-games">${otherGames}</div>`
     + `</div></div>`
     + `<div class="mapcol">`
@@ -769,6 +796,7 @@ function portalHtml(game, portalData, lang) {
     + `<div class="pm-langs">${langBadges}</div>`
     + `</div></div>`
     + (isFallback ? fallbackBannerHtml(game, lang) : '')
+    + contribStripHtml(lang)
     + `<div class="pgrid">${cards}</div>`
     + `</article>`
 }
@@ -915,7 +943,7 @@ async function respond(req, env, ctx, make, { variant = '', varyAccept = false, 
 function panelCardHtml(kind, eid, entry, lang) {
   if (!entry) return ''
   const body = paras(entry.text).map((p) => `<p>${renderRichText(p, lang, 'eu5')}</p>`).join('')
-  return `<section class="rel"><div class="rk">${esc(kindLabel(kind, lang))}</div>`
+  return `<section class="rel" data-kind="${esc(kind)}"><div class="rk">${esc(kindLabel(kind, lang))}</div>`
     + `<h2><a href="${entryPath(lang, 'eu5', kind, eid)}">${esc(entry.name)}</a></h2>`
     + `<div class="text">${body}</div></section>`
 }
@@ -954,14 +982,22 @@ async function handleMapPick(env, origin, url, lang) {
   ])
   const t = ui(lang)
   const wsUrl = `https://steamcommunity.com/sharedfiles/filedetails/?id=${locE.meta?.mod || '3830305546'}`
-  const editIcon = '<svg class="en-ico" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4 9-9Z"/></svg>'
+  const penIcon = '<svg class="cta-ico" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4 9-9Z"/></svg>'
+  const botIcon = '<svg class="cta-ico" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="13" height="9.5" rx="2.5"/><path d="M10 3v3.5M7.5 11.2h.01M12.5 11.2h.01M7.5 13.8c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9"/></svg>'
+  const pickModId = String(locE.meta?.mod || '3830305546')
+  const pickEditJson = JSON.stringify({
+    game: 'eu5', kind: 'location', id, lang, effLang: locE.effLang || lang, isFallback: Boolean(locE.isFallback),
+    name: locE.name, mod: pickModId, repo: MODS[pickModId]?.repo || '', ver: MODS[pickModId]?.ver || '',
+  }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
   const pickNotice = `<aside class="edit-notice compact" role="note">`
-    + `<div class="en-body">${editIcon}<p>${esc(t.editNotice)}</p></div>`
+    + `<div class="en-body"><p>${esc(t.editNotice)}</p></div>`
     + `<div class="en-actions">`
-    + `<a class="en-btn primary" href="${entryPath(lang, 'eu5', 'location', id)}#edit">${esc(t.editEntryBtn)}</a>`
-    + `<a class="en-btn" href="${wsUrl}" target="_blank" rel="noopener">${esc(t.editNoticeBtn)} ↗</a>`
+    + `<a class="edit-cta" data-open-edit="pick" href="${entryPath(lang, 'eu5', 'location', id)}#edit">${penIcon}<span>${esc(t.editEntryBtn)}</span></a>`
+    + `<a class="en-btn agent" data-open-edit="pick-agent" href="${entryPath(lang, 'eu5', 'location', id)}#edit-agent">${botIcon}<span>${esc(t.editAgentBtn)}</span></a>`
+    + `<a class="en-link" href="${wsUrl}" target="_blank" rel="noopener">${esc(t.editNoticeBtn)} ↗</a>`
     + `</div>`
     + `</aside>`
+    + `<script type="application/json" id="pick-edit-data">${pickEditJson}</script>`
   const fullHtml = panelCardHtml('location', id, locE, lang)
     + panelCardHtml('country', owTag, owE, lang)
     + panelCardHtml('culture', culId, cuE, lang)
