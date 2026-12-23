@@ -137,8 +137,11 @@ def paragraphs(a, b, lang):
     split = lambda s: [p.strip() for p in re.split(r"\n\s*\n", s) if p.strip()]
     PA, PB = split(a), split(b)
     out = []
+    has_diff = False
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, PA, PB, autojunk=False).get_opcodes():
         if op == "equal":
+            for p in PB[j1:j2]:
+                out.append([(0, p)])
             continue
         olds, news = PA[i1:i2], PB[j1:j2]
         for k in range(max(len(olds), len(news))):
@@ -146,15 +149,24 @@ def paragraphs(a, b, lang):
             pb = news[k] if k < len(news) else None
             if pa is None:
                 out.append([(1, pb)])
+                has_diff = True
             elif pb is None:
                 out.append([(-1, pa)])
+                has_diff = True
             elif difflib.SequenceMatcher(None, tokens(pa, lang), tokens(pb, lang), autojunk=False).ratio() >= 0.5:
                 segs = inline(pa, pb, lang)
                 if any(t != 0 and x.strip() for t, x in segs):
                     out.append(segs)
+                    has_diff = True
+                else:
+                    out.append([(0, pb)])
             else:
-                out.append([(-1, pa), (1, pb)] if pa != pb else [(0, pa)])
-    return [p for p in out if any(t != 0 and x.strip() for t, x in p)]
+                if pa != pb:
+                    out.append([(-1, pa), (1, pb)])
+                    has_diff = True
+                else:
+                    out.append([(0, pa)])
+    return out if has_diff else []
 
 
 def render(paras):
