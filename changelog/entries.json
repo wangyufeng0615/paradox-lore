@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.21.0",
+  "version": "1.21.0",
+  "date": "2026-12-23",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.20.1",
+  "to": "v1.21.0",
+  "title": {
+   "zh": "大幅扩充宋唐名臣文豪后妃、中世纪大主教与修会领袖…",
+   "en": "Broadly expanded historical character biographies across China"
+  },
+  "summary": {
+   "zh": "大幅扩充宋唐名臣文豪后妃、中世纪大主教与修会领袖及全球高知名度历史人物传记；打通原版动态事件历史人物生前与死后主浮窗、3D 皇家宫廷人物浮窗及已故君主国徽主头衔介绍。",
+   "en": "Broadly expanded historical character biographies across China, medieval archbishops, monastic leaders, and notable rulers worldwide; mounted dynamic event-spawned historical characters (alive and deceased), 3D Royal Court character tooltips, and deceased ruler realm tooltips."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.20.1",
   "version": "1.20.1",
   "date": "2026-12-21",
