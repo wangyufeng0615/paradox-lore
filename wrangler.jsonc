@@ -21,10 +21,6 @@
   ],
   "routes": [
     {
-      "pattern": "lore.wangyufeng.org",
-      "custom_domain": true
-    },
-    {
       "pattern": "origin-lore.wangyufeng.org",
       "custom_domain": true
     }
