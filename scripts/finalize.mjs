@@ -107,8 +107,10 @@ writeFileSync(join(DIST, '_headers'), `/*
 /favicon.svg
   Cache-Control: public, max-age=2592000, s-maxage=31536000
 /robots.txt
+  Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600, s-maxage=86400
 /llms.txt
+  Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600, s-maxage=86400
 /shell.html
   X-Robots-Tag: noindex
