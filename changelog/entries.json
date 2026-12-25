@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.22.0",
+  "version": "1.22.0",
+  "date": "2026-12-25",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.21.0",
+  "to": "v1.22.0",
+  "title": {
+   "zh": "大幅扩充全球历史男性人物传记",
+   "en": "Broadly expanded historical male character biographies worldwide"
+  },
+  "summary": {
+   "zh": "大幅扩充全球历史男性人物传记，新增一批原版双 ID 历史人物别名映射，并修正既有历史人物的史实错配。",
+   "en": "Broadly expanded historical male character biographies worldwide, added vanilla dual-ID character aliases, and corrected existing biographical mismatches."
+  },
+  "auto": true
+ },
+ {
   "id": "tiles-1.5.7",
   "version": "1.5.7",
   "date": "2026-12-23",
