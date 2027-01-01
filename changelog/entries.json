@@ -1,5 +1,23 @@
 [
  {
+  "id": "tiles-1.5.11",
+  "version": "1.5.11",
+  "date": "2027-01-01",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.10",
+  "to": "v1.5.11",
+  "title": {
+   "zh": "处理美国中西部、落基山、西南部与大平原玩家反馈",
+   "en": "Applied US Midwest"
+  },
+  "summary": {
+   "zh": "处理美国中西部、落基山、西南部与大平原玩家反馈（全 11 种官方语言同步）：迁回拉斯维加斯、里诺、卡森城、博伊西、菲尼克斯、圣菲、阿尔伯克基与圣保罗等错位大城，补齐盐湖城、图森、弗拉格斯塔夫、苏福尔斯及双城并列（锡达拉皮兹与艾奥瓦城、达文波特与迪比克）等重要城市，并修正跨州误链及中文译文与空格瑕疵。",
+   "en": "Applied US Midwest, Mountain West, Southwest, and Plains player feedback across all 11 official languages: relocated misplaced major cities (Las Vegas, Reno, Carson City, Boise, Phoenix, Santa Fe, Albuquerque, and Saint Paul), added major regional cities and twin-city entries (including Salt Lake City, Tucson, Flagstaff, Sioux Falls, Cedar Rapids & Iowa City, and Davenport & Dubuque), and fixed cross-state tooltip links and Chinese text issues."
+  },
+  "auto": true
+ },
+ {
   "id": "v3-1.8.2",
   "version": "1.8.2",
   "date": "2026-12-31",
