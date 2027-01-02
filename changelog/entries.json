@@ -1,5 +1,113 @@
 [
  {
+  "id": "v3-1.9.0",
+  "version": "1.9.0",
+  "date": "2027-01-02",
+  "mod": "3845677160",
+  "repo": "v3-descriptions-expanded",
+  "from": "v1.8.2",
+  "to": "v1.9.0",
+  "title": {
+   "zh": "校订汉阳铁厂、东洋工业、中国通商银行、高千穗制作…",
+   "en": "Corrected historical details"
+  },
+  "summary": {
+   "zh": "校订汉阳铁厂、东洋工业、中国通商银行、高千穗制作所、川崎造船所与瑞记洋行等东亚历史公司史实与译名（全 11 语）。",
+   "en": "Corrected historical details and naming for several East Asian companies (Hanyang Ironworks, Toyo Kogyo, Imperial Bank of China, Takachiho Seisakusho, Kawasaki Dockyard, and Arnhold, Karberg & Co.) across all 11 official languages."
+  },
+  "auto": true
+ },
+ {
+  "id": "ck3-events-1.2.1",
+  "version": "1.2.1",
+  "date": "2027-01-02",
+  "mod": "3865758641",
+  "repo": "ck3-historical-echoes",
+  "from": "v1.2.0",
+  "to": "v1.2.1",
+  "title": {
+   "zh": "Tighten 8 date windows",
+   "en": "Tighten 8 date windows"
+  },
+  "summary": {
+   "zh": "Tighten 8 date windows, fix SN 1054 ZH link and Russian plaque script",
+   "en": "Tighten 8 date windows, fix SN 1054 ZH link and Russian plaque script"
+  },
+  "auto": true
+ },
+ {
+  "id": "eu4-1.3.6",
+  "version": "1.3.6",
+  "date": "2027-01-02",
+  "mod": "3833082096",
+  "repo": "eu4-province-descriptions",
+  "from": "v1.3.5",
+  "to": "v1.3.6",
+  "title": {
+   "zh": "修复中文文本中拉丁字母静默丢失问题",
+   "en": "Fixed missing Latin letters in Chinese province text"
+  },
+  "summary": {
+   "zh": "修复中文文本中拉丁字母静默丢失问题，清理 6 处伟大工程与 55 处省份的 1821 年后穿帮内容，恢复 25 处缺失的游戏中文名，并整理长提示换行。",
+   "en": "Fixed missing Latin letters in Chinese province text, removed post-1821 modern anachronisms across 6 Great Projects and 55 provinces, restored 25 missing Chinese game names, and cleaned up tooltip line wrapping."
+  },
+  "auto": true
+ },
+ {
+  "id": "expanded-1.7.0",
+  "version": "1.7.0",
+  "date": "2027-01-02",
+  "mod": "3838927963",
+  "repo": "eu5-descriptions-expanded",
+  "from": "v1.6.3",
+  "to": "v1.7.0",
+  "title": {
+   "zh": "全 11 种官方语言补齐开局历史王朝覆盖",
+   "en": "Completed full setup dynasty coverage across all 11 languages"
+  },
+  "summary": {
+   "zh": "全 11 种官方语言补齐开局历史王朝覆盖，润色修正五十余条词条内容，并优化文内悬浮超链接与韩语链接覆盖。",
+   "en": "Completed full setup dynasty coverage across all 11 languages, polished over 55 historical entries, and improved in-text hover links including expanded Korean link coverage."
+  },
+  "auto": true
+ },
+ {
+  "id": "characters-1.5.0",
+  "version": "1.5.0",
+  "date": "2027-01-02",
+  "mod": "3833397845",
+  "repo": "eu5-character-descriptions",
+  "from": "v1.4.2",
+  "to": "v1.5.0",
+  "title": {
+   "zh": "全 11 种官方语言恢复大批历史人物生平并补齐剩…",
+   "en": "Restored missing historical biographies"
+  },
+  "summary": {
+   "zh": "全 11 种官方语言恢复大批历史人物生平并补齐剩余事件人物挂载，扩充简短传记、清理穿帮现代措辞，并大幅扩充文内悬浮超链接及同名防误链保护。",
+   "en": "Restored missing historical biographies and mounted remaining event characters across all 11 languages, expanded brief biographies, cleaned anachronistic wording, and significantly expanded in-text hover links with improved namesake protection."
+  },
+  "auto": true
+ },
+ {
+  "id": "tiles-1.5.12",
+  "version": "1.5.12",
+  "date": "2027-01-02",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.11",
+  "to": "v1.5.12",
+  "title": {
+   "zh": "补充萨列哈尔德、雅库茨克与瓦利的后世城市说明",
+   "en": "Added later-city notes for Salekhard"
+  },
+  "summary": {
+   "zh": "补充萨列哈尔德、雅库茨克与瓦利的后世城市说明，修正全 11 种语言共 38 处地块史实细节，并大幅优化英文、中文及其他九种语言的文内悬浮超链接。",
+   "en": "Added later-city notes for Salekhard, Yakutsk, and The Valley, corrected historical details across 38 locations in all 11 languages, and improved in-text hover links across English, Chinese, and nine other languages."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-1.24.1",
   "version": "1.24.1",
   "date": "2027-01-02",
