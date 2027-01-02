@@ -122,31 +122,35 @@ test('CK3 portal lists both CK3 Descriptions Expanded and CK3 More Historical Ev
   assert.ok(html.includes('/en/ck3/list/event'), 'CK3 portal links to event list')
 })
 
-test('CK3 event list and detail pages render Steam CTA, artwork OG card, plaque, and option flavor epilogues', async () => {
+test('CK3 event list and detail pages render Steam CTA, 1200x630 JPEG OG card, plaque, and option flavor epilogues', async () => {
   if (!BUILD.games.ck3.counts.event) return
   globalThis.caches = { default: { match: async () => undefined, put: async () => {} } }
   const env = makeMockEnv()
-  const coverUrl = `https://lore.wangyufeng.org${BUILD.data}/art/${encodeURIComponent(ck3EventCoverStem())}.webp`
 
-  for (const [lang, expectedLabel] of [['en', 'Subscribe on Steam'], ['zh', 'Steam 订阅 Mod']]) {
+  for (const [lang, expectedLabel, expectedOgUrl] of [
+    ['en', 'Subscribe on Steam', 'https://lore.wangyufeng.org/og/ck3-events-en.jpg'],
+    ['zh', 'Steam 订阅 Mod', 'https://lore.wangyufeng.org/og/ck3-events-zh.jpg'],
+  ]) {
     const listRes = await worker.fetch(new Request(`https://lore.wangyufeng.org/${lang}/ck3/list/event`), env, { waitUntil() {} })
     assert.equal(listRes.status, 200)
     const listHtml = await listRes.text()
     assert.ok(listHtml.includes(`class="steam-cta" href="${CK3_EVENT_WORKSHOP_URL}"`), `CK3 list missing Steam CTA (${lang})`)
     assert.ok(listHtml.includes(`<span>${expectedLabel}</span>`), `CK3 list missing localized CTA label (${lang})`)
-    assert.ok(listHtml.includes(`<meta property="og:image" content="${coverUrl}" />`), `CK3 list missing cover og:image (${lang})`)
+    assert.ok(listHtml.includes(`<meta property="og:image" content="${expectedOgUrl}" />`), `CK3 list missing cover og:image (${lang})`)
+    assert.ok(listHtml.includes('<meta property="og:image:type" content="image/jpeg" />'), `CK3 list missing JPEG og:image:type (${lang})`)
 
     const artRes = await worker.fetch(new Request(`https://lore.wangyufeng.org/${lang}/ck3/event/ck3he_travel.0001`), env, { waitUntil() {} })
     assert.equal(artRes.status, 200)
     const artHtml = await artRes.text()
     assert.ok(artHtml.includes(`class="steam-cta" href="${CK3_EVENT_WORKSHOP_URL}"`), `CK3 event missing Steam CTA (${lang})`)
+    assert.ok(artHtml.includes(`<meta property="og:image" content="${expectedOgUrl}" />`), `CK3 event missing JPEG og:image (${lang})`)
     assert.ok(artHtml.includes(`${BUILD.data}/art/ck3_m1_paris.webp`), `CK3 event missing WebP artwork (${lang})`)
     assert.ok(artHtml.includes('class="ev-opt-flv"'), `CK3 event missing option hover flavor (${lang})`)
     assert.ok(artHtml.includes(`/${lang}/ck3/county/c_ile_de_france`), `CK3 event missing internal title link (${lang})`)
   }
 
-  assert.equal(listOgImage('ck3', 'event', 'en')?.url, coverUrl)
-  assert.equal(eventOgImage({ meta: {}, name: 'No Art' }, 'ck3', 'event', 'en')?.url, `https://lore.wangyufeng.org${eventArtRel(ck3EventCoverStem())}`)
+  assert.equal(listOgImage('ck3', 'event', 'en')?.url, 'https://lore.wangyufeng.org/og/ck3-events-en.jpg')
+  assert.equal(eventOgImage({ meta: {}, name: 'No Art' }, 'ck3', 'event', 'en')?.url, 'https://lore.wangyufeng.org/og/ck3-events-en.jpg')
 
   const md = articleMarkdown({
     name: 'Ink and Bells on the Left Bank',
