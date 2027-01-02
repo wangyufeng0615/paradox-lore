@@ -8,6 +8,9 @@ import { DEFAULT_CENTER, defaultMapZoom, PICK_COORD_SCALE, groupColors, hash, hs
 import { mountTable } from './table.js'
 import { EU5_MAP_LOC_RE as LOC_PATH_RE, classifyNavigation, createViewStateStore } from './nav-state.js'
 import {
+  extractInitialSearchQuery, formatSearchSecondary, prepareSearchShard, querySearchShards,
+} from './search-helpers.js'
+import {
   GAME_LIST, GAMES, ui, kindLabel, fieldLabel, gameShort,
   esc, entryPath, listPath, effectiveLang,
 } from './shared.js'
@@ -106,17 +109,7 @@ function loadSearchGame(g, priority = 'high') {
   if (searchReqs.has(g)) return searchReqs.get(g)
   searchErrors.delete(g)
   const req = fetchJson(`search/${g}/${LANG}.json`, priority).then((d) => {
-    const n = d.rows.length
-    const lcPri = new Array(n)
-    const lcAlt = new Array(n)
-    const lcId = new Array(n)
-    for (let i = 0; i < n; i++) {
-      const r = d.rows[i]
-      lcId[i] = (r[1] || '').toLowerCase()
-      lcPri[i] = (r[2] || '').toLowerCase()
-      lcAlt[i] = (r[3] || '').toLowerCase()
-    }
-    const shard = { game: g, kinds: d.kinds, rows: d.rows, lcPri, lcAlt, lcId }
+    const shard = prepareSearchShard(g, d)
     searchData.set(g, shard)
     searchErrors.delete(g)
     return shard
@@ -175,39 +168,14 @@ function renderSearch() {
   const loaded = targets.map((g) => searchData.get(g)).filter(Boolean)
   const failed = targets.filter((g) => searchErrors.has(g) && !searchData.has(g))
   const inflight = targets.some((g) => searchReqs.has(g) && !searchData.has(g))
-  const retryLbl = LANG === 'zh' ? '网络较慢，加载超时，点击重试' : 'Loading timed out — Retry'
+  const retryLbl = LANG === 'zh' ? '网络较慢，加载超时，点击重试' : 'Loading timed out, click to retry'
   if (!loaded.length) {
     qBox.innerHTML = failed.length && !inflight
       ? `<div class="empty"><button type="button" data-search-retry="1">${esc(retryLbl)}</button></div>`
       : `<div class="empty"><span class="spin-inline"></span>${esc(T.loading)}…</div>`
     return
   }
-  const terms = q.split(/\s+/).filter(Boolean)
-  const multi = terms.length > 1
-  const exact = [], prefix = [], sub = []
-  for (const sh of loaded) {
-    const { game, kinds, rows, lcPri, lcAlt, lcId } = sh
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i]
-      const pri = lcPri[i], alt = lcAlt[i], idl = lcId[i]
-      if (!multi) {
-        if (pri === q || alt === q || idl === q) exact.push([game, kinds[r[0]], r[1], r[2], r[3] || ''])
-        else if (pri.startsWith(q) || alt.startsWith(q)) { if (prefix.length < 50) prefix.push([game, kinds[r[0]], r[1], r[2], r[3] || '']) }
-        else if (pri.includes(q) || alt.includes(q) || idl.includes(q)) { if (sub.length < 50) sub.push([game, kinds[r[0]], r[1], r[2], r[3] || '']) }
-      } else {
-        let ok = true
-        for (let t = 0; t < terms.length; t++) {
-          const term = terms[t]
-          if (!pri.includes(term) && !alt.includes(term) && !idl.includes(term)) { ok = false; break }
-        }
-        if (ok) {
-          if (pri.startsWith(terms[0]) || alt.startsWith(terms[0])) { if (prefix.length < 50) prefix.push([game, kinds[r[0]], r[1], r[2], r[3] || '']) }
-          else if (sub.length < 50) sub.push([game, kinds[r[0]], r[1], r[2], r[3] || ''])
-        }
-      }
-    }
-  }
-  const hits = exact.concat(prefix, sub).slice(0, 40)
+  const hits = querySearchShards(loaded, qInput.value, { limit: 40 })
   const tabs = ['all', ...GAME_LIST].map((g) => {
     const lbl = g === 'all' ? T.allGames : gameShort(g, LANG)
     return `<button type="button" data-sg="${g}" class="${searchGameFilter === g ? 'on' : ''}">${esc(lbl)}</button>`
@@ -217,12 +185,15 @@ function renderSearch() {
     ? `<div class="empty"><span class="spin-inline"></span>${esc(T.loading)}…</div>`
     : (failed.length ? `<div class="empty"><button type="button" data-search-retry="1">${esc(retryLbl)}</button></div>` : '')
   const listHtml = hits.length
-    ? hits.map(([g, k, id, pri, alt]) => `<a href="${entryPath(LANG, g, k, id)}" role="option" aria-selected="false">`
-        + `<span class="sg sg-${g}">${esc(gameShort(g, LANG))}</span>`
-        + `<span class="sn">${esc(pri)}</span>`
-        + (alt ? `<span class="alt">${esc(alt)}</span>` : '')
-        + `<span class="k">${esc(kindLabel(k, LANG))}</span>`
-        + `</a>`).join('')
+    ? hits.map(([g, k, id, pri, alt, matchedAlias]) => {
+        const subLbl = formatSearchSecondary(pri, alt, matchedAlias)
+        return `<a href="${entryPath(LANG, g, k, id)}" role="option" aria-selected="false">`
+          + `<span class="sg sg-${g}">${esc(gameShort(g, LANG))}</span>`
+          + `<span class="sn">${esc(pri)}</span>`
+          + (subLbl ? `<span class="alt">${esc(subLbl)}</span>` : '')
+          + `<span class="k">${esc(kindLabel(k, LANG))}</span>`
+          + `</a>`
+      }).join('')
       + statusTail
     : (statusTail || `<div class="empty">${esc(T.noresult)}</div>`)
   qBox.innerHTML = `<div class="sbar">${tabs}</div>${listHtml}`
@@ -270,6 +241,11 @@ if (qInput && qBox) {
       qInput.select()
     }
   })
+  const initialQ = extractInitialSearchQuery(location.search)
+  if (initialQ) {
+    qInput.value = initialQ
+    renderSearch()
+  }
 }
 
 // ---------- 5. 随机条目（支持总首页跨四作随机 + 单游戏分片秒开） ----------

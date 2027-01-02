@@ -18,7 +18,24 @@ import tempfile
 import io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MOD_ROOT = os.path.dirname(ROOT)
+
+
+def resolve_mod_root(root=ROOT):
+    env_root = os.environ.get("PARADOX_MODS_ROOT")
+    if env_root and os.path.isdir(env_root):
+        return os.path.abspath(env_root)
+    cand = os.path.dirname(root)
+    for _ in range(3):
+        if os.path.isdir(os.path.join(cand, "eu5-location-descriptions")) or os.path.isdir(os.path.join(cand, "ck3-descriptions-expanded")):
+            return cand
+        parent = os.path.dirname(cand)
+        if parent == cand:
+            break
+        cand = parent
+    return os.path.dirname(root)
+
+
+MOD_ROOT = resolve_mod_root(ROOT)
 SRC_CACHE = os.path.join(ROOT, "build", "cache", "src")
 DIST_CACHE = os.path.join(ROOT, "build", "cache", "dist")
 

@@ -1,4 +1,4 @@
-// lore.wangyufeng.org 边缘程序（H2O 的 P 社 Mod 百科：四作、6 款 Mod、11 种官方语言）
+// lore.wangyufeng.org 边缘程序（H2O 的 P 社 Mod 百科：四作、10 款 Mod、11 种官方语言）
 // 路由架构：
 //  - /{lang}/               -> 四作百科总首页（超轻量 ~9 KB，无重型地图包）
 //  - /{lang}/eu5/           -> EU5 交互地图与首页（独立规范路径 + 全链路预加载）
@@ -17,6 +17,9 @@ import {
   ogLangBucket, ogCardImage, siteOgImage, gameOgImage, fixesOgImage,
   eventCardOgImage, entryOgImage, listPageOgImage, changelogOgImage,
 } from './cta-og-helpers.js'
+import {
+  buildArticleJsonLd, buildArticleTitle, buildHomeJsonLd, buildPortalJsonLd, resolveEntryDateModified,
+} from './seo-helpers.js'
 import {
   SITE, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
   ui, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName, gameKinds, modKinds,
@@ -390,18 +393,7 @@ function fill(tpl, { lang, game = '', activeSection = '', path, title, head = ''
 }
 
 function homeJsonLd(lang, desc) {
-  const info = LANG_MAP[lang] || LANG_MAP.en
-  const names = [...new Set(LANGS.map((l) => ui(l.code).site))]
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/${lang}/`, name: ui(lang).site,
-        alternateName: names.filter((n) => n !== ui(lang).site), description: desc, inLanguage: info.bcp47,
-        author: AUTHOR, publisher: PUBLISHER, about: GAME_LIST.map((g) => GAME_SCHEMA[g]),
-      },
-    ],
-  }
+  return buildHomeJsonLd({ lang, desc, author: AUTHOR, publisher: PUBLISHER, gameSchema: GAME_SCHEMA })
 }
 
 function headTags({ lang, title, desc, path, game = null, ld = null, md = null, ogType = null, ogImage = null, preloadImage = null, noindex = false, canonicalPath: canonOverride = null, altLangs: altOverride = null }) {
@@ -677,59 +669,25 @@ export function articleMarkdown(entry, game, kind, id, lang) {
 }
 
 function articleJsonLd(entry, game, kind, id, lang, url, desc) {
-  const { meta, name } = entry
-  const info = LANG_MAP[lang] || LANG_MAP.en
-  const gHome = `${SITE}${gameHomePath(lang, game)}`
+  const citations = (entry.meta?.s || []).map(sourceOf).filter(Boolean).slice(0, 10).map((x) => x.url)
   const ogCard = entryOgImage(entry, game, kind, lang)
-  const artRel = kind === 'event' ? eventArtRel(meta?.art || eventCoverStem(game)) : null
+  const artRel = kind === 'event' ? eventArtRel(entry.meta?.art || eventCoverStem(game)) : null
   const schemaImage = artRel ? [`${SITE}${artRel}`, ogCard.url] : ogCard.url
-  const crumbs = [
-    { '@type': 'ListItem', position: 1, name: gameName(game, lang), item: gHome },
-    { '@type': 'ListItem', position: 2, name: kindLabel(kind, lang), item: `${SITE}${listPath(lang, game, kind)}` },
-    { '@type': 'ListItem', position: 3, name, item: url },
-  ]
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article', headline: name, description: desc, url, inLanguage: info.bcp47,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: schemaImage, author: AUTHOR, publisher: PUBLISHER,
-        about: meta.wd
-          ? [GAME_SCHEMA[game], { '@type': 'Thing', name, sameAs: `https://www.wikidata.org/wiki/${meta.wd}` }]
-          : GAME_SCHEMA[game],
-        isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: ui(lang).site, url: `${SITE}/${lang}/` },
-        keywords: [gameName(game, lang), kindLabel(kind, lang), ...((lang === 'zh' ? meta.c?.zh : meta.c?.en) || [])].filter(Boolean),
-        ...(meta.s?.length ? { citation: meta.s.map(sourceOf).filter(Boolean).slice(0, 10).map((x) => x.url) } : {}),
-      },
-      { '@type': 'BreadcrumbList', itemListElement: crumbs },
-    ],
-  }
+  return buildArticleJsonLd({
+    entry, game, kind, lang, url, desc,
+    imageUrl: schemaImage,
+    author: AUTHOR, publisher: PUBLISHER, gameSchema: GAME_SCHEMA,
+    citations,
+    dateModified: resolveEntryDateModified(entry.meta, BUILD),
+  })
 }
 
 function portalJsonLd(game, lang, title, desc, total) {
-  const info = LANG_MAP[lang] || LANG_MAP.en
-  const gHome = `${SITE}${gameHomePath(lang, game)}`
-  const modId = GAMES[game].collection || GAMES[game].mods[0]
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'CollectionPage', name: title, description: desc, url: gHome, inLanguage: info.bcp47,
-        image: gameOgImage(game, lang).url, author: AUTHOR, about: GAME_SCHEMA[game],
-        isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: ui(lang).site, url: `${SITE}/${lang}/` },
-        mainEntity: { '@type': 'ItemList', numberOfItems: total },
-        sameAs: `https://steamcommunity.com/sharedfiles/filedetails/?id=${modId}`,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: ui(lang).site, item: `${SITE}/${lang}/` },
-          { '@type': 'ListItem', position: 2, name: gameName(game, lang), item: gHome },
-        ],
-      },
-    ],
-  }
+  return buildPortalJsonLd({
+    game, lang, title, desc, total,
+    author: AUTHOR, gameSchema: GAME_SCHEMA,
+    imageUrl: gameOgImage(game, lang).url,
+  })
 }
 
 function listJsonLd(game, kind, lang, title, desc, total, path, imageUrl = null) {
@@ -1514,16 +1472,18 @@ async function handle(req, env, ctx) {
     })
   }
 
-  // 2. 根路径语言协商（支持 Accept: text/markdown 直出）
+  // 2. 根路径语言协商（支持 Accept: text/markdown 直出，保留 ?q= 搜索参数）
   if (path === '/') {
     const lang = negotiateLang(req)
     if (wantsMarkdown(req)) {
       return markdownResponse(hubMarkdown(lang), lang, `/${lang}/`, 'Accept, Accept-Language, Cookie')
     }
+    const q = url.searchParams.get('q')
+    const qs = q ? `?q=${encodeURIComponent(q)}` : ''
     return new Response(null, {
       status: 302,
       headers: headers({
-        Location: `/${lang}/`,
+        Location: `/${lang}/${qs}`,
         Vary: 'Accept, Accept-Language, Cookie',
         'Content-Signal': CONTENT_SIGNAL,
         Link: DISCOVERY_LINKS.join(', '),
@@ -1811,7 +1771,7 @@ async function handle(req, env, ctx) {
       const entry = await entryData(env, origin, game, kind, id, lang)
       if (!entry) return notFound(env, origin, lang, isFrag)
       if (asMd) return markdownResponse(articleMarkdown(entry, game, kind, id, lang), lang, entryPath(lang, game, kind, id))
-      const title = t.articleTitle ? t.articleTitle(entry.name, gameShort(game, lang), gameName(game, lang)) : `${entry.name} - ${gameName(game, lang)} ${kindLabel(kind, lang)} - ${t.site}`
+      const title = buildArticleTitle(entry, game, kind, lang)
       const page = articleHtml(entry, game, kind, id, lang)
       if (isFrag) return fragJson({ title, game, activeSection: '', html: page })
       const desc = summary(paras(entry.text)[0] || paras(entry.evExtra?.h)[0] || entry.name)

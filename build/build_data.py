@@ -1,5 +1,5 @@
 import pathlib
-"""统一构建四款 P 社游戏（6 款 Mod，词条数随各 Mod 发版变化，见 manifest.json）的 Wiki 数据。
+"""统一构建四款 P 社游戏（10 款 Mod，词条数随各 Mod 发版变化，见 manifest.json）的 Wiki 数据。
 
 输出到 web/public/data/：
   index.json                         EU5 交互地图与表索引（供 build/pack.mjs 打包）
@@ -21,6 +21,7 @@ from collections import defaultdict
 
 import yaml
 
+import aliases
 import build_ck3_events
 import build_eu5_events
 import ck3_names
@@ -34,7 +35,7 @@ from i18n import (
 from links import LinkConverter, load_yml_dir, strip_official_prefix
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MOD_ROOT = os.path.dirname(ROOT)
+MOD_ROOT = mod_sources.MOD_ROOT
 OUT = os.path.join(ROOT, "web", "public", "data")
 CACHE = os.path.join(ROOT, "build", "cache")
 
@@ -180,7 +181,21 @@ def load_credits(game):
     return credits
 
 
+_SEARCH_ALIASES = {}
+
+
 def store_entry(meta_shards, tx_data, game, kind, eid, meta_obj, names_by_lang, texts_by_lang, extra_by_lang=None):
+    pri_en = names_by_lang.get("en") or (meta_obj.get("n") or {}).get("en") or eid
+    pri_zh = names_by_lang.get("zh") or (meta_obj.get("n") or {}).get("zh") or pri_en
+    sa, ta = aliases.resolve_entry_aliases(
+        game, kind, str(eid), pri_en, pri_zh,
+        text_en=texts_by_lang.get("en") or "",
+        text_zh=texts_by_lang.get("zh") or "",
+    )
+    if sa:
+        _SEARCH_ALIASES[(game, kind, str(eid))] = sa
+    if ta:
+        meta_obj["ta"] = ta
     bucket = bucket_of(game, kind)
     ekey = entry_key(game, kind, eid)
     h = fnv(ekey)
@@ -1412,6 +1427,7 @@ def main():
     for sub in ("m", "tx", "names", "search", "portal", "art", "t", "p"):
         shutil.rmtree(os.path.join(OUT, sub), ignore_errors=True)
 
+    _SEARCH_ALIASES.clear()
     meta_shards = defaultdict(lambda: defaultdict(dict))
     tx_data = defaultdict(lambda: defaultdict(dict))
     search_rows = []
@@ -1460,7 +1476,13 @@ def main():
             alt = nm.get(alt_lang) or ""
             if alt == pri:
                 alt = ""
-            rows.append([game_idx[g], kind_idx[k], eid, pri, alt] if alt else [game_idx[g], kind_idx[k], eid, pri])
+            al_str = aliases.aliases_for_lang(_SEARCH_ALIASES.get((g, k, str(eid))), lang, pri, alt)
+            if al_str:
+                rows.append([game_idx[g], kind_idx[k], eid, pri, alt, al_str])
+            elif alt:
+                rows.append([game_idx[g], kind_idx[k], eid, pri, alt])
+            else:
+                rows.append([game_idx[g], kind_idx[k], eid, pri])
         write_json(os.path.join(OUT, "search", f"{lang}.json"), {
             "games": game_list, "kinds": all_kinds, "rows": rows,
         })

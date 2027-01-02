@@ -23,13 +23,14 @@ import yaml
 
 BUILD_DIR = Path(__file__).resolve().parent
 ROOT = BUILD_DIR.parent
-MODS = ROOT.parent
 if str(BUILD_DIR) not in sys.path:
     sys.path.insert(0, str(BUILD_DIR))
 
 import ck3_names
 import game_loc
 import mod_sources
+
+MODS = Path(mod_sources.MOD_ROOT)
 from i18n import GAME_LANGS
 
 DATA_OUT = ROOT / "web" / "public" / "data"
