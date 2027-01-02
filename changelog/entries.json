@@ -8,14 +8,13 @@
   "from": "v1.8.2",
   "to": "v1.9.0",
   "title": {
-   "zh": "校订汉阳铁厂、东洋工业、中国通商银行、高千穗制作…",
-   "en": "Corrected historical details"
+   "zh": "全 11 语恢复 141 条历史词条并修正时代穿帮",
+   "en": "Restored 141 missing historical descriptions across 11 languages"
   },
   "summary": {
-   "zh": "校订汉阳铁厂、东洋工业、中国通商银行、高千穗制作所、川崎造船所与瑞记洋行等东亚历史公司史实与译名（全 11 语）。",
-   "en": "Corrected historical details and naming for several East Asian companies (Hanyang Ironworks, Toyo Kogyo, Imperial Bank of China, Takachiho Seisakusho, Kawasaki Dockyard, and Arnhold, Karberg & Co.) across all 11 official languages."
-  },
-  "auto": true
+   "zh": "全 11 种官方语言恢复大批历史词条（含火炮、电话等基础商品以及多家公司、国家、枢纽与历史人物），修正时代穿帮与内容瑕疵，并优化文内悬浮超链接防误链。",
+   "en": "Restored missing historical descriptions across all 11 languages including artillery, telephones, historical companies, countries, hubs, and characters, fixed anachronisms, and tightened in-text hover link matching."
+  }
  },
  {
   "id": "ck3-events-1.2.1",
@@ -26,14 +25,13 @@
   "from": "v1.2.0",
   "to": "v1.2.1",
   "title": {
-   "zh": "Tighten 8 date windows",
-   "en": "Tighten 8 date windows"
+   "zh": "收紧 8 处历史事件年份窗口并修正超新星中文链接",
+   "en": "Tightened 8 historical event date windows and fixed SN 1054 link"
   },
   "summary": {
-   "zh": "Tighten 8 date windows, fix SN 1054 ZH link and Russian plaque script",
-   "en": "Tighten 8 date windows, fix SN 1054 ZH link and Russian plaque script"
-  },
-  "auto": true
+   "zh": "收紧包括圣女贞德（1420 至 1453 年）在内的 8 处历史事件触发年份窗口，补齐 1054 年超新星事件中文链接，并清理俄语画作铭牌混排文字。",
+   "en": "Tightened 8 historical event date windows including Joan of Arc (1420 to 1453), fixed the Chinese link on the Supernova 1054 event, and cleaned up Russian artwork plaque text."
+  }
  },
  {
   "id": "eu4-1.3.6",
