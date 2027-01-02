@@ -1,5 +1,22 @@
 [
  {
+  "id": "ck3-events-1.2.0",
+  "version": "1.2.0",
+  "date": "2027-01-02",
+  "mod": "3865758641",
+  "repo": "ck3-historical-echoes",
+  "from": "v1.1.0",
+  "to": "v1.2.0",
+  "title": {
+   "zh": "新增 46 条历史事件、8 组多步连环故事与 46 幅真实古画",
+   "en": "46 new events, 8 multi-step chains & 46 museum paintings"
+  },
+  "summary": {
+   "zh": "新增 46 条覆盖全 9 种官方语言的历史事件与 46 幅 1930 年前公版博物馆古画，总事件数达 1,306 条：包含 8 组 4 至 5 步跨代连环故事（骑士时代的黄昏、红十字与圣殿兴衰、两座教廷、冰海极西、君士坦丁堡最后的守望、山河半壁靖康南渡、底格里斯黑水与马拉盖星台、万国毡帐草原大驿道）、4 条严格交战条件彩蛋（英法百年战争 3 条与拜占庭帝都烽火 1 条）及 6 条独立历史精品。",
+   "en": "Added 46 new historical events with 46 real pre-1930 public-domain museum paintings across all 9 official languages (1,306 events total): 8 new 4- to 5-step multi-generation stories (Twilight of Chivalry, Knights of the Temple, Avignon and Western Schism, Vinland Voyages, Last Vigil of Constantinople, Jingkang and Southern Song Rebirth, Baghdad and Maragheh Observatory, and Pax Eurasica Steppe), 4 wartime conditional events (Hundred Years' War and Constantinople), and 6 standalone medieval landmarks."
+  }
+ },
+ {
   "id": "tiles-1.5.11",
   "version": "1.5.11",
   "date": "2027-01-01",
