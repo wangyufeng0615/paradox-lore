@@ -306,6 +306,8 @@ CK3_NAME_OVERRIDES: dict[str, tuple[str, str]] = {
     "han_1834": ("Emperor Shunzong (Li Song)", "唐顺宗李诵"),
     "han_518": ("Wu Zetian (Wu Zhao)", "武则天（武曌）"),
     "han_538": ("Emperor Gaozong (Li Zhi)", "唐高宗李治"),
+    "han_11083": ("Empress Chengsu Xie", "成肃皇后谢氏"),
+    "japanese_minamoto_seiwa_11": ("Ohime (Minamoto)", "大姬"),
     "226000": ("Saladin (Yusuf Ayyubid)", "萨拉丁（优素福·阿尤布）"),
     "223523": ("Baldwin IV of Jerusalem", "鲍德温四世"),
 }
@@ -394,80 +396,15 @@ EU5_EVENT_CURATED: dict[str, dict[str, dict[str, str]]] = {
         "before": {"en": "Born 1380.6.1 (24 years too early)", "zh": "出生日期错写为 1380.6.1（早了 24 年）"},
         "after": {"en": "Born 1404.1.1 (age 30-46 during the 1434-1450 window)", "zh": "修正为 1404.1.1（1434 至 1450 年间 30 至 46 岁）"},
     },
-    "event_lit_30_jan_dlugosz_dedup": {
-        "title": {"en": "The Palemonids (Jan Dlugosz in Lithuania)", "zh": "帕莱莫尼德（扬·德乌戈什）"},
-        "before": {"en": "Lithuania spawns a separate duplicate Jan Dlugosz with a conflicting script ID", "zh": "立陶宛事件使用不同脚本 ID，会与波兰重复生成扬·德乌戈什"},
-        "after": {"en": "Unified script ID and guarded against duplicating existing Jan Dlugosz", "zh": "统一脚本 ID 并增加防重复生成校验"},
-    },
-    "event_pol_1400_jan_dlugosz_dedup": {
-        "title": {"en": "Chronicler Jan Dlugosz (Poland)", "zh": "波兰编年史家扬·德乌戈什"},
-        "before": {"en": "Poland spawns a second Jan Dlugosz if Lithuania already spawned him", "zh": "若立陶宛已生成扬·德乌戈什，波兰事件仍会再生成一人"},
-        "after": {"en": "Guarded trigger prevents duplicate Jan Dlugosz across Poland and Lithuania", "zh": "触发条件增加存在性检查，杜绝波立两国重复生成"},
-    },
-    "event_dan_21_tordenskjold_dedup": {
-        "title": {"en": "An Unruly Cadet (Peter Tordenskjold, Denmark)", "zh": "桀骜不驯的海军军官（丹麦）"},
-        "before": {"en": "Denmark and its subject Norway can both spawn Peter Tordenskjold simultaneously", "zh": "丹麦与其联统国挪威可同时各自生成一位托登舍尔德"},
-        "after": {"en": "Guarded against duplicating Norway's Peter Tordenskjold", "zh": "增加防重检查，避免与挪威重复生成"},
-    },
-    "event_nor_21_tordenskjold_dedup": {
-        "title": {"en": "Peter Tordenskjold (Norway)", "zh": "海军名将托登舍尔德（挪威）"},
-        "before": {"en": "Norway spawns a duplicate Peter Tordenskjold if Denmark already spawned him", "zh": "若丹麦已生成托登舍尔德，挪威事件仍会重复生成"},
-        "after": {"en": "Guarded against duplicating Denmark's Peter Tordenskjold", "zh": "增加防重检查，避免与丹麦重复生成"},
-    },
-    "event_byz_25_plethon_birth_date": {
-        "title": {"en": "Philosopher Gemistos Plethon", "zh": "拜占庭哲学家格米斯托斯·普莱顿"},
-        "before": {"en": "Born 1380.8.6 (25 years too late)", "zh": "出生日期错写为 1380.8.6（晚了 25 年）"},
-        "after": {"en": "Born 1355.1.1 (age 55-75 during his 1410-1430 Peloponnese reforms)", "zh": "修正为 1355.1.1（1410 至 1430 年间 55 至 75 岁）"},
-    },
-    "event_cas_32_fonseca_birth_date": {
-        "title": {"en": "Archbishop Alonso III de Fonseca", "zh": "大主教阿方索三世·德·丰塞卡"},
-        "before": {"en": "Born 1436 (confused with Cisneros) in 1480-1490 window", "zh": "出生年误写为 1436 年且窗口为 1480 至 1490 年"},
-        "after": {"en": "Born 1475.1.1 in historical 1505-1525 window (age 30-50)", "zh": "修正出生年为 1475 年，事件窗口调整为 1505 至 1525 年"},
-    },
-    "event_cas_57_melchor_cano_birth_date": {
-        "title": {"en": "Theologian Melchor Cano", "zh": "萨拉曼卡学派神学家梅尔乔·卡诺"},
-        "before": {"en": "Born 1523.1.1 (14 years too late)", "zh": "出生日期错写为 1523.1.1（晚了 14 年）"},
-        "after": {"en": "Born 1509.1.6 (historical birth date)", "zh": "修正为史实出生日期 1509.1.6"},
-    },
-    "event_cas_91_quevedo_birth_date": {
-        "title": {"en": "Writer Francisco de Quevedo", "zh": "西班牙文学家弗朗西斯科·德·克维多"},
-        "before": {"en": "Born 1534.1.1 (46 years too early) in 1560-1600 window", "zh": "出生年错写为 1534 年（早了 46 年），触发窗口 1560 至 1600 年"},
-        "after": {"en": "Born 1580.9.14 in historical 1605-1640 window (age 25-60)", "zh": "修正为 1580.9.14，触发窗口调整为 1605 至 1640 年"},
-    },
-    "event_cas_2701_tupac_amaru_ii_birth_date": {
-        "title": {"en": "A Voice from the Highlands (Tupac Amaru II)", "zh": "高地的呼声（图帕克·阿马鲁二世）"},
-        "before": {"en": "Given Tupac Amaru I's 1545 birth date (making him 235 years old in 1780!)", "zh": "错填图帕克·阿马鲁一世的 1545 年出生日期（1780 年起义时高达 235 岁）"},
-        "after": {"en": "Born 1738.3.19 in 1760-1810 (with age 42 fallback if triggered earlier)", "zh": "修正为 1738.3.19（提前触发时按 42 岁回退）"},
-    },
     "event_ira_45_46_qajar_founders": {
         "title": {"en": "Rise of the Qajars (Agha Mohammad Khan & Fath-Ali Shah)", "zh": "卡扎尔王朝建立（阿迦·穆罕默德汗与法特赫-阿里沙）"},
         "before": {"en": "Fath-Ali Shah scripted as son of Agha Mohammad Khan (a castrated eunuch!) + both born 20 years early", "zh": "法特赫-阿里沙被写成宦官阿迦·穆罕默德汗的亲生儿子，且两人出生均提前 20 年"},
         "after": {"en": "Removed impossible father link, fixed both birth dates (1742 & 1772), shifted start to 1785", "zh": "移除不可能的父子关系，修正两人出生年（1742 与 1772），触发起始年调整为 1785 年"},
     },
-    "event_rus_31_jagerhorn_birth_date": {
-        "title": {"en": "The Anjala Conspiracy (Jagerhorn)", "zh": "安亚拉密谋（耶格霍恩）"},
-        "before": {"en": "Born 1752.1.1 (5 years too early)", "zh": "出生日期错写为 1752.1.1（早了 5 年）"},
-        "after": {"en": "Born 1757.4.8 (historical birth date)", "zh": "修正为史实出生日期 1757.4.8"},
-    },
     "event_sikhism_6_guru_hargobind": {
         "title": {"en": "Guru Hargobind", "zh": "锡克教第六代古鲁·哈尔戈宾德"},
         "before": {"en": "Copy-pasted his father Guru Arjan's 1563 birth date (32 years early) with no father link", "zh": "误照搬其父古鲁·阿尔琼 1563 年出生日期（早了 32 年）且漏连父亲"},
         "after": {"en": "Born 1595.6.19 and linked to father Guru Arjan", "zh": "修正为 1595.6.19 并关联生父古鲁·阿尔琼"},
-    },
-    "event_hab_19_eugene_savoy_dynasty": {
-        "title": {"en": "Prince Eugene of Savoy", "zh": "萨伏伊的欧根亲王"},
-        "before": {"en": "References undefined Carignan dynasty (falls back to lowborn)", "zh": "引用了游戏中不存在的卡里尼亚诺王朝定义"},
-        "after": {"en": "Assigned to existing House of Savoy", "zh": "修正归入现存萨伏伊王朝"},
-    },
-    "event_hab_73_esterhazy_undefined_dynasty": {
-        "title": {"en": "Miklos Esterhazy", "zh": "米克洛什·埃斯特哈齐"},
-        "before": {"en": "References undefined Esterhazy dynasty script key", "zh": "引用了未定义的埃斯特哈齐王朝脚本键"},
-        "after": {"en": "Removed broken dynasty reference while retaining the Esterhazy surname", "zh": "移除失效王朝引用，保留埃斯特哈齐姓氏"},
-    },
-    "event_ara_10_ausias_march_dynasty": {
-        "title": {"en": "Valencian Poet Ausias March", "zh": "瓦伦西亚诗人奥西亚斯·马尔克"},
-        "before": {"en": "References March dynasty before it is ever created in setup", "zh": "引用了开局未创建的马尔克王朝"},
-        "after": {"en": "Creates March dynasty in Valencia if absent before spawning Ausias March", "zh": "生成人物前若马尔克王朝不存在则先于瓦伦西亚创建"},
     },
     "event_rise_of_timur_13_barlas_compat": {
         "title": {"en": "Our Legacy (Rise of Timur Situation)", "zh": "我们的传承（帖木儿崛起局势）"},
@@ -482,6 +419,10 @@ EU5_EVENT_CURATED: dict[str, dict[str, dict[str, str]]] = {
 }
 
 EU5_COUNTRY_CURATED: dict[str, dict[str, dict[str, str]]] = {
+    "china_chi_heir_el_tegus": {
+        "before": {"en": "Yuan China starts 1337 with no designated heir apparent", "zh": "大元 1337 开局缺少史实皇太子（继承人为空）"},
+        "after": {"en": "Set 8-year-old Crown Prince El Tegüs as starting 1337 heir", "zh": "设定 8 岁的皇太子燕帖古思为 1337 开局继承人"},
+    },
     "byzrus_prk_replace_dead_ruler_alexander": {
         "before": {"en": "1337 ruler Mikhail Yaroslavich (died c. 1303, 34 years dead)", "zh": "1337 开局君主米哈伊尔·雅罗斯拉维奇已于约 1303 年去世（已故 34 年）"},
         "after": {"en": "Replaced by living son Alexander Mikhailovich of Pronsk", "zh": "替换为在世继承人普龙斯克的亚历山大·米哈伊洛维奇"},
@@ -572,14 +513,24 @@ def _clean_ck3_name_str(s: str, lang: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _resolve_fix_source(repo: str) -> tuple[Path, str]:
+    """Read fix YAML from the live repo HEAD and version from project.json."""
+    rdir = Path(mod_sources.repo_dir(repo))
+    pjson = rdir / "project.json"
+    if pjson.is_file():
+        ver = str(json.loads(pjson.read_text(encoding="utf-8")).get("version") or mod_sources.version(repo))
+    else:
+        ver = mod_sources.version(repo)
+    return rdir, ver
+
+
 # =============================================================================
 # Build CK3 Dataset
 # =============================================================================
 
 def build_ck3(live_ck3_idx: dict) -> tuple[dict, dict]:
     print("[Fixes/CK3] Loading CK3 HRF YAML & vanilla 1.21.2 index...")
-    hrf_dir = Path(mod_sources.source_dir("ck3-historical-relationships-fix"))
-    ver = mod_sources.version("ck3-historical-relationships-fix")
+    hrf_dir, ver = _resolve_fix_source("ck3-historical-relationships-fix")
     de_dir = Path(mod_sources.source_dir("ck3-descriptions-expanded"))
     game_new = MODS / "_gamefiles" / "ck3_1.21.2" / "game"
     game_old = MODS / "_gamefiles" / "ck3" / "game"
@@ -782,7 +733,16 @@ def build_ck3(live_ck3_idx: dict) -> tuple[dict, dict]:
                 ops.append({"k": "house", "b": f"house:{b_h}" if b_h else None, "a": f"house:{a_h}" if a_h else None})
             if "name" in st:
                 b_nm = game_loc.resolve(loc_map, vc.name, "en") if (vc and vc.name) else (vc.name if vc else None)
-                a_nm = game_loc.resolve(loc_map, str(st["name"]), "en") or str(st["name"])
+                a_key = str(st["name"])
+                loc_tbl = ch.get("loc") or ch.get("localization") or {}
+                a_nm = None
+                if isinstance(loc_tbl, dict):
+                    if a_key in loc_tbl and isinstance(loc_tbl[a_key], dict):
+                        a_nm = loc_tbl[a_key].get("english") or loc_tbl[a_key].get("en")
+                    elif "english" in loc_tbl or "en" in loc_tbl:
+                        a_nm = loc_tbl.get("english") or loc_tbl.get("en")
+                if not a_nm:
+                    a_nm = game_loc.resolve(loc_map, a_key, "en") or a_key
                 ops.append({"k": "name", "b": b_nm, "a": a_nm})
 
             rm_spouse_dates: dict[str, str] = {}
@@ -1155,8 +1115,7 @@ def build_ck3(live_ck3_idx: dict) -> tuple[dict, dict]:
 
 def build_eu5(live_eu5_idx: dict) -> tuple[dict, dict]:
     print("[Fixes/EU5] Loading EU5 HRF YAML & vanilla 1.4.10 index...")
-    hrf_dir = Path(mod_sources.source_dir("eu5-historical-relationships-fix"))
-    ver = mod_sources.version("eu5-historical-relationships-fix")
+    hrf_dir, ver = _resolve_fix_source("eu5-historical-relationships-fix")
     cd_dir = Path(mod_sources.source_dir("eu5-character-descriptions"))
     game_new = MODS / "_gamefiles" / "eu5_1.4.10" / "game"
 

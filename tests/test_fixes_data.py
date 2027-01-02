@@ -33,18 +33,18 @@ class TestFixesData(unittest.TestCase):
         cls.eu5_live_dyns = {row[0] for row in cls.idx_eu5.get("entries", {}).get("dynasty", [])}
 
     def test_exact_counts(self) -> None:
-        self.assertGreaterEqual(self.ck3["total"], 1000)
-        self.assertEqual(len(self.ck3["items"]), self.ck3["total"])
-        self.assertEqual(sum(self.ck3["counts"]["cat"].values()), self.ck3["total"])
-        self.assertEqual(sum(self.ck3["counts"]["reg"].values()), self.ck3["total"])
-        self.assertEqual(self.spotlights["ck3"]["total"], self.ck3["total"])
+        self.assertEqual(self.ck3["total"], 1918)
+        self.assertEqual(len(self.ck3["items"]), 1918)
+        self.assertEqual(sum(self.ck3["counts"]["cat"].values()), 1918)
+        self.assertEqual(sum(self.ck3["counts"]["reg"].values()), 1918)
+        self.assertEqual(self.spotlights["ck3"]["total"], 1918)
         self.assertEqual(len(self.spotlights["ck3"]["spotlights"]), 12)
 
-        self.assertGreaterEqual(self.eu5["total"], 400)
-        self.assertEqual(len(self.eu5["items"]), self.eu5["total"])
-        self.assertEqual(sum(self.eu5["counts"]["cat"].values()), self.eu5["total"])
-        self.assertEqual(sum(self.eu5["counts"]["reg"].values()), self.eu5["total"])
-        self.assertEqual(self.spotlights["eu5"]["total"], self.eu5["total"])
+        self.assertEqual(self.eu5["total"], 447)
+        self.assertEqual(len(self.eu5["items"]), 447)
+        self.assertEqual(sum(self.eu5["counts"]["cat"].values()), 447)
+        self.assertEqual(sum(self.eu5["counts"]["reg"].values()), 447)
+        self.assertEqual(self.spotlights["eu5"]["total"], 447)
         self.assertEqual(len(self.spotlights["eu5"]["spotlights"]), 12)
 
     def test_default_sorting_puts_spotlights_and_high_notability_first(self) -> None:
