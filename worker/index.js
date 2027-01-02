@@ -11,10 +11,11 @@ import { BUILD } from './build-info.js'
 import { pickCoordinates, pickLocation } from './map-pick.js'
 import { LOC_POS_SHARDS } from '../web/src/map-data.js'
 import { handleSuggestionsApi } from './suggestions.js'
+import { communityPageHtml, communityMarkdown, communityJsonLd, normalizeCommunityData, communityStats } from './community-page.js'
 import {
   SITE, CK3_EVENTS_MOD_ID, CK3_FIXES_MOD_ID, EU5_FIXES_MOD_ID, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
-  ui, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName, gameKinds, modKinds,
-  esc, fnv, bucketOf, entryKey, entryPath, gameHomePath, listPath, fixesPath, modPrimaryPath, modCount, effectiveLang,
+  ui, communityUi, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName, gameKinds, modKinds,
+  esc, fnv, bucketOf, entryKey, entryPath, gameHomePath, listPath, fixesPath, communityPath, modPrimaryPath, modCount, effectiveLang,
   fixUi, fixCatLabel, fixRegLabel, fixRelLabel,
   renderRichText, stripLinks, markdownLinks, paras,
 } from '../web/src/shared.js'
@@ -170,6 +171,8 @@ const API_CATALOG_JSON = JSON.stringify({
         { href: `${SITE}/en/v3/`, type: 'text/markdown' },
         { href: `${SITE}/en/changelog.md`, type: 'text/markdown' },
         { href: `${SITE}/zh/changelog.md`, type: 'text/markdown' },
+        { href: `${SITE}/en/community.md`, type: 'text/markdown' },
+        { href: `${SITE}/zh/community.md`, type: 'text/markdown' },
         { href: `${SITE}/sitemap.xml`, type: 'application/xml' },
       ],
     },
@@ -278,7 +281,7 @@ function canonicalPath(segs, req) {
   if (first) return null
   const head = segs[0].toLowerCase()
   const game = GAME_ALIAS[head] || head
-  if (GAME_LIST.includes(game) || game === 'changelog') {
+  if (GAME_LIST.includes(game) || game === 'changelog' || game === 'community') {
     return { path: [negotiateLang(req), game, ...segs.slice(1)], negotiated: true }
   }
   if (EU5_KINDS.has(head) || head === 'map' || head === 'list') {
@@ -379,6 +382,7 @@ function headerHtml(lang, activeGame, activeSection, pathWithoutLang) {
     + `<a id="nav-list" href="${idxUrl}"${activeSection === 'list' ? ' class="on"' : ''}>${esc(t.list)}</a>`
     + `<a id="nav-rand" href="${randHref}" data-random="${randTarget}">${esc(t.random)}</a>`
     + `<a id="nav-cl" href="/${lang}/changelog"${activeSection === 'changelog' ? ' class="on"' : ''}>${esc(t.changelog)}</a>`
+    + `<a id="nav-comm" href="/${lang}/community"${activeSection === 'community' ? ' class="on"' : ''}>${esc(communityUi(lang).nav)}</a>`
     + `</nav>`
     + `<div class="search" role="search"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}" /><div id="results" hidden></div></div>`
     + `<a id="contact-mail" href="mailto:alanwang424@gmail.com">alanwang424@gmail.com</a>`
@@ -578,7 +582,7 @@ function articleHtml(entry, game, kind, id, lang) {
   }).join('')
 
   const comm = meta.cr?.length
-    ? `<h2>${esc(t.community)}</h2><ul class="src">${meta.cr.map((c) => `<li><strong>${(c.url && /^https?:\/\//i.test(c.url)) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</strong> (${esc(c.version)})${colon(lang)}${esc(pickPair(c.text?.en, c.text?.zh, lang))}</li>`).join('')}</ul>`
+    ? `<h2><a class="sec-link" href="${communityPath(lang)}">${esc(t.community)}</a></h2><ul class="src">${meta.cr.map((c) => `<li><strong>${(c.url && /^https?:\/\//i.test(c.url)) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</strong> (${esc(c.version)})${colon(lang)}${esc(pickPair(c.text?.en, c.text?.zh, lang))}</li>`).join('')}</ul>`
     : ''
 
   const srcList = (meta.s || []).map(sourceOf).filter(Boolean)
@@ -855,6 +859,7 @@ function contribStripHtml(lang, compact = false) {
   return `<aside class="contrib-strip${compact ? ' compact' : ''}" role="note">`
     + `<div class="cs-main">${ico}<p>${esc(t.hubContribText)}</p></div>`
     + `<div class="cs-links">`
+    + `<a href="${communityPath(lang)}">${esc(communityUi(lang).title)}</a>`
     + `<a href="https://github.com/wangyufeng0615/paradox-lore/pulls" target="_blank" rel="noopener">${esc(t.hubContribLink)} ↗</a>`
     + `<a href="/llms.txt" target="_blank" rel="noopener">${esc(t.hubAgentLink)} ↗</a>`
     + `</div></aside>`
@@ -894,7 +899,7 @@ function hubHomeHtml(lang) {
   }).join('')
   return `<article class="article hub-home">`
     + `<header class="hub-top"><h1>${esc(t.site)}</h1>`
-    + `<div class="hub-stat">${BUILD.total.toLocaleString()} ${esc(t.entriesN)} · <a href="/${lang}/changelog">${esc(t.changelog)}</a></div></header>`
+    + `<div class="hub-stat">${BUILD.total.toLocaleString()} ${esc(t.entriesN)} · <a href="/${lang}/changelog">${esc(t.changelog)}</a> · <a href="${communityPath(lang)}">${esc(communityUi(lang).title)}</a></div></header>`
     + contribStripHtml(lang)
     + `<div class="game-grid">${cards}</div>`
     + `</article>`
@@ -1249,6 +1254,12 @@ let clIndexCache
 async function changelogIndex(env, origin) {
   if (!clIndexCache) clIndexCache = await fetchJson(env, origin, 'changelog/index.json')
   return clIndexCache
+}
+
+let commDataCache
+async function communityData(env, origin) {
+  if (!commDataCache) commDataCache = await fetchJson(env, origin, 'community.json')
+  return commDataCache
 }
 
 function changelogListHtml(list, lang) {
@@ -1636,6 +1647,42 @@ async function handle(req, env, ctx) {
         head: headTags({ lang, title, desc: summary(pickPair(c.summary.en, c.summary.zh, lang)), path, noindex: true, canonicalPath: clCanon }), page,
       }), 200, { lang })
     }, { variant: asMd ? 'md' : '', varyAccept: parts.length === 1 && !isFrag })
+  }
+
+  // 4b. 独立社区荣誉致谢墙（/{lang}/community 与 /{lang}/community.md，全 11 语支持）
+  if (parts[0] === 'community.md' && parts.length === 1) {
+    return respond(req, env, ctx, async () => {
+      const raw = await communityData(env, origin)
+      if (!raw) return new Response('Not Found', { status: 404, headers: headers({ 'Content-Type': 'text/plain; charset=utf-8' }) })
+      return markdownResponse(communityMarkdown(raw, lang), lang, communityPath(lang))
+    }, { allowFrag: false })
+  }
+  if (parts[0] === 'community' && parts.length === 1) {
+    const asMd = !isFrag && wantsMarkdown(req)
+    const activeGame = url.searchParams.get('game') || ''
+    return respond(req, env, ctx, async () => {
+      const raw = await communityData(env, origin)
+      if (!raw) return notFound(env, origin, lang, isFrag)
+      if (asMd) return markdownResponse(communityMarkdown(raw, lang), lang, communityPath(lang))
+      const ct = communityUi(lang)
+      const contributors = normalizeCommunityData(raw)
+      const stats = communityStats(contributors)
+      const title = ct.pageTitle
+      const desc = ct.desc(stats.total, stats.modCount)
+      const page = communityPageHtml(contributors, lang, { activeGame })
+      if (isFrag) return fragJson({ title, game: '', activeSection: 'community', html: page })
+      const tpl = await shell(env, origin)
+      const cPath = communityPath(lang)
+      const mdUrl = `${cPath}.md`
+      return html(fill(tpl, {
+        lang, game: '', activeSection: 'community', path: cPath, title,
+        head: headTags({
+          lang, title, desc, path: cPath,
+          ld: communityJsonLd(contributors, lang, ct.title, desc),
+          md: mdUrl, ogType: 'website',
+        }), page,
+      }), 200, { lang, varyAccept: true, extraLinks: [`<${mdUrl}>; rel="alternate"; type="text/markdown"`] })
+    }, { variant: asMd ? 'md' : '', varyAccept: !isFrag })
   }
 
   // 5. 旧 EU5 无前缀链接 301 永久重定向至 /{lang}/eu5/...（零断链；旧 he_* 事件一步直跳至 mhe_*）

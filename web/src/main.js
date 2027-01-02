@@ -953,6 +953,8 @@ function updateHeader(game, activeSection) {
   if (navRand) navRand.dataset.random = game || 'all'
   const navCl = $('#nav-cl')
   if (navCl) navCl.classList.toggle('on', activeSection === 'changelog')
+  const navComm = $('#nav-comm')
+  if (navComm) navComm.classList.toggle('on', activeSection === 'community')
 }
 
 let navSeq = 0
@@ -1177,7 +1179,7 @@ if (initPageEl && location.pathname.startsWith(`/${LANG}/`) && !$('#slot-map', i
   cachePut(location.pathname, {
     title: document.title,
     game: document.documentElement.dataset.game || '',
-    activeSection: $('#nav-list')?.classList.contains('on') ? 'list' : $('#nav-cl')?.classList.contains('on') ? 'changelog' : '',
+    activeSection: $('#nav-list')?.classList.contains('on') ? 'list' : $('#nav-cl')?.classList.contains('on') ? 'changelog' : $('#nav-comm')?.classList.contains('on') ? 'community' : '',
     html: initHtml,
   })
 }
@@ -1230,13 +1232,42 @@ document.addEventListener('click', (e) => {
     return
   }
 
+  const cwPill = e.target.closest?.('[data-cw-filter]')
+  if (cwPill) {
+    const wall = cwPill.closest('[data-cw-wall]')
+    if (wall) applyCommunityFilter(wall, cwPill.dataset.cwFilter || 'all')
+    return
+  }
+
   const btn = e.target.closest?.('[data-open-edit]')
   if (!btn) return
   e.preventDefault()
   void openEditFromPage(btn.dataset.openEdit || '')
 })
 
+function applyCommunityFilter(wall, game) {
+  const target = game || 'all'
+  wall.querySelectorAll('[data-cw-filter]').forEach((b) => {
+    const active = (b.dataset.cwFilter || 'all') === target
+    b.classList.toggle('on', active)
+    b.setAttribute('aria-pressed', active ? 'true' : 'false')
+  })
+  let shown = 0
+  wall.querySelectorAll('.cw-card').forEach((card) => {
+    const games = (card.dataset.games || '').split(/\s+/).filter(Boolean)
+    const match = target === 'all' || games.includes(target)
+    card.hidden = !match
+    if (match) shown++
+  })
+  const empty = wall.querySelector('.cw-empty')
+  if (empty) empty.hidden = shown > 0
+}
+
 function initCurrentPage(restoreState = null) {
+  const cwWall = $('[data-cw-wall]')
+  if (cwWall && cwWall.dataset.cwInit && cwWall.dataset.cwInit !== 'all') {
+    applyCommunityFilter(cwWall, cwWall.dataset.cwInit)
+  }
   if ($('#slot-map')) void initEu5Map()
   if ($('article.hub[data-list-game]')) void initTable(document, restoreState?.tableState || null)
   const fixEl = $('article.fixes-page[data-fixes-game]')
