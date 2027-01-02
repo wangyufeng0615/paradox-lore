@@ -100,6 +100,20 @@ CREDITS = [
              ["company", "company_Arnhold"],
          ]},
     ]},
+    {"name": "菅牧典", "url": None, "platform": WORKSHOP, "items": [
+        {"game": "ck3", "mod": "ck3", "version": "1.24.0",
+         "zh": "提议加入《天国：拯救》联动彩蛋（三个开局的亨利、私生子大队营地及斯卡利茨/科比拉家族）",
+         "en": "suggested adding the Kingdom Come: Deliverance crossover easter eggs (Henry across all three start dates, the Band of Bastards camp, and House of Skalitz / House Kobyla)",
+         "entries": [
+             ["character", "easteregg_henry_of_skalitz"],
+             ["character", "easteregg_henry_kobyla"],
+             ["character", "easteregg_henry_kobyla_late"],
+             ["titular_duchy", "d_laamp_henry_of_skalitz"],
+             ["house", "house_of_skalitz"],
+             ["house", "house_kobyla_late"],
+             ["house", "house_kobyla"],
+         ]},
+    ]},
 ]
 
 
