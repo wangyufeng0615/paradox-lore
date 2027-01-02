@@ -1,5 +1,22 @@
 [
  {
+  "id": "eu4-1.4.0",
+  "version": "1.4.0",
+  "date": "2027-01-02",
+  "mod": "3833082096",
+  "repo": "eu4-province-descriptions",
+  "from": "v1.3.6",
+  "to": "v1.4.0",
+  "title": {
+   "zh": "全量补齐法德西三语翻译并修复 1080p 提示框超屏截断",
+   "en": "Full native French, German & Spanish translations and 1080p tooltip clipping fix"
+  },
+  "summary": {
+   "zh": "补齐全部 3,272 个省份与 139 座伟大工程的法语、德语、西班牙语原生翻译，并修复 1080p 屏幕下长省份与双奇观提示框纵向超屏截断问题。",
+   "en": "Added full native French, German, and Spanish translations for all 3,272 provinces and 139 great projects, and fixed 1080p tooltip vertical clipping on long provinces and double-monument tooltips."
+  }
+ },
+ {
   "id": "ck3-fixes-1.1.0",
   "version": "1.1.0",
   "date": "2027-01-02",
@@ -42,14 +59,13 @@
   "from": "v1.2.2",
   "to": "v1.2.3",
   "title": {
-   "zh": "将全部 1,306 幅高清古画优化为 CK3 原生兼…",
-   "en": "Slimmed the full mod download by ~78% by switching all 1,306 museum artworks to CK3-native baseline JPEG with identical HD resolution and cleaner colors and more"
+   "zh": "全量古画改用原生 JPEG，整包瘦身 78%（543 MB 降至 121 MB）",
+   "en": "Slimmed package by 78% (543 MB to 121 MB) with native baseline JPEG artworks"
   },
   "summary": {
    "zh": "将全部 1,306 幅高清古画优化为 CK3 原生兼容的基线 JPEG，在保持原分辨率与更细腻色彩的前提下将整包体积缩减约 78%（543 MB 降至 121 MB），并同步更新 1,300+ 工坊封面。",
    "en": "Slimmed the full mod download by ~78% (543 MB to 121 MB) by switching all 1,306 museum artworks to CK3-native baseline JPEG with identical HD resolution and cleaner colors, and refreshed the Workshop covers to 1,300+."
-  },
-  "auto": true
+  }
  },
  {
   "id": "expanded-1.7.2",
@@ -60,14 +76,13 @@
   "from": "v1.7.1",
   "to": "v1.7.2",
   "title": {
-   "zh": "全 11 种官方语言补齐《历史人物关系修正》新增的 …",
-   "en": "Added 11-language entries for all 6 dynasties introduced by Historical Relationships Fix"
+   "zh": "补齐 6 个历史王朝词条并根治三座圣山跨 Mod 键冲突",
+   "en": "Added 6 Historical Relationships Fix dynasties and resolved Sacred Mountains key collisions"
   },
   "summary": {
    "zh": "全 11 种官方语言补齐《历史人物关系修正》新增的 6 个历史王朝（巴鲁剌思、弘吉剌、篾儿乞、幸州奇氏、钦察、西园寺），根治阿索斯山/富士山/白山与《所有地块的描述》的本地化键冲突，并更新封面数字至 7,600+ 历史词条。",
    "en": "Added 11-language entries for all 6 dynasties introduced by Historical Relationships Fix (Barlas, Khongirad, Merkid, Haengju Gi, Qypchaq, and Saionji), fixed Mount Athos / Mount Fuji / Mount Haku key collisions with Descriptions for Every Tile, and refreshed cover artwork to 7,600+ entries."
-  },
-  "auto": true
+  }
  },
  {
   "id": "characters-1.5.2",
@@ -78,14 +93,13 @@
   "from": "v1.5.1",
   "to": "v1.5.2",
   "title": {
-   "zh": "全 11 种官方语言完整适配《历史人物关系修正》",
-   "en": "Completed 100% compatibility"
+   "zh": "完整适配《历史人物关系修正》，补齐全部 24 位新增人物生平",
+   "en": "Full Historical Relationships Fix synergy with all 24 added character biographies"
   },
   "summary": {
    "zh": "全 11 种官方语言完整适配《历史人物关系修正》，补齐全部 24 位新增开局与事件人物生平（含阿伦德尔伯爵理查德·菲茨艾伦与明太子朱标），并修正 82 处重复人物链接。",
    "en": "Completed 100% compatibility with EU5 Historical Relationships Fix across all 11 languages, adding 24 biographies for all newly added 1337 setup and event characters (including Richard FitzAlan, 4th Earl of Arundel, and Zhu Biao) and fixing 82 links to deduplicated figures."
-  },
-  "auto": true
+  }
  },
  {
   "id": "events-1.3.2",
