@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.24.0",
+  "version": "1.24.0",
+  "date": "2027-01-02",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.23.1",
+  "to": "v1.24.0",
+  "title": {
+   "zh": "新增《天国：拯救》联动彩蛋",
+   "en": "Added easter-egg"
+  },
+  "summary": {
+   "zh": "新增《天国：拯救》联动彩蛋（亨利、私生子大队、斯卡利茨与科比拉家族）、《十字军之王3》发售宣传片三人组、杨宗保与《狮心兄弟》等文学及社区彩蛋，以及亚瑟王、克拉库斯、奥杜杜瓦等传说与神话君主（支持全部 9 种语言），同时补全整理历史词条并优化正文悬停链接。",
+   "en": "Added easter-egg and legendary entries across all 9 languages: Kingdom Come: Deliverance (Henry, Band of Bastards, Skalitz/Kobyla), the CK3 launch-trailer trio, literary and community figures (Yang Zongbao, The Brothers Lionheart, and more), and mythical rulers (Arthur, Krakus, Oduduwa, and others), plus expanded and cleaned up historical entries and refined hoverable links."
+  },
+  "auto": true
+ },
+ {
   "id": "ck3-events-1.2.0",
   "version": "1.2.0",
   "date": "2027-01-02",
