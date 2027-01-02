@@ -420,7 +420,7 @@ const checks = [
     const hubEn = await get('/en/')
     assert.ok(/<title>[^<]*EU5[^<]*CK3[^<]*<\/title>/.test(hubEn.text), 'EN hub title includes game keywords')
     assert.ok(/<title>[^<]*欧陆风云5[^<]*<\/title>/.test(hub.text), 'ZH hub title includes game keywords')
-    assert.ok(/<title>Paris — History &amp; Lore \(EU5\) \| H2O Wiki<\/title>/.test(art.text), 'EN article title concise & high-CTR')
+    assert.ok(/<title>Paris - History &amp; Lore \(EU5\) \| H2O Wiki<\/title>/.test(art.text), 'EN article title concise & high-CTR')
     assert.ok(art.text.includes('"mainEntityOfPage"') && art.text.includes('"publisher"'), 'Article JSON-LD has mainEntityOfPage & publisher')
     assert.ok(art.text.includes('rel="nofollow" href="/en/eu5/map/'), 'Map view link carries rel=nofollow')
     const clKoIdx = await get('/ko/changelog')
