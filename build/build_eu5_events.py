@@ -409,6 +409,27 @@ def _convert_one_dds(dds_path: str, cache_webp: str) -> tuple[str, bool]:
     return os.path.basename(cache_webp), True
 
 
+def artwork_filename(art_row: dict | None) -> str:
+    if not art_row:
+        return ""
+    return art_row.get("art_file") or art_row.get("jpg_file") or art_row.get("dds_file") or ""
+
+
+def _load_artwork_manifest(data_dir: str) -> tuple[dict[str, dict], set[str]]:
+    with open(os.path.join(data_dir, "artworks_manifest.json"), encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    art_by_event = {}
+    needed_dds = set()
+    for manifest_row in manifest.get("artworks") or []:
+        dds = artwork_filename(manifest_row)
+        if dds:
+            needed_dds.add(dds)
+        for eid in [manifest_row.get("event_id")] + list(manifest_row.get("shared_event_ids") or []):
+            if eid:
+                art_by_event[eid] = manifest_row
+    return art_by_event, needed_dds
+
+
 def sync_event_artworks(mhe_repo: str, root_dir: str, out_dir: str, needed_dds: set[str]) -> int:
     dds_dir = os.path.join(
         mhe_repo, "mod_template", "main_menu", "gfx", "interface", "illustrations", "event", "more_historical_events"
@@ -463,16 +484,7 @@ def build_eu5_events(
     data_dir = os.path.join(mhe_repo, "data")
     langs = GAME_LANGS["eu5"]
 
-    manifest = json.load(open(os.path.join(data_dir, "artworks_manifest.json"), encoding="utf-8"))
-    art_by_event = {}
-    needed_dds = set()
-    for row in manifest.get("artworks") or []:
-        dds = row.get("art_file") or row.get("jpg_file") or row.get("dds_file") or ""
-        if dds:
-            needed_dds.add(dds)
-        for eid in [row.get("event_id")] + list(row.get("shared_event_ids") or []):
-            if eid:
-                art_by_event[eid] = row
+    art_by_event, needed_dds = _load_artwork_manifest(data_dir)
 
     art_i18n = {}
     for lang in langs:
@@ -481,7 +493,8 @@ def build_eu5_events(
         pdx = CODE_TO_PDX[lang]
         p = os.path.join(data_dir, "artwork_credits_i18n", f"{pdx}.json")
         if os.path.exists(p):
-            art_i18n[lang] = json.load(open(p, encoding="utf-8"))
+            with open(p, encoding="utf-8") as fh:
+                art_i18n[lang] = json.load(fh)
 
     tr_by_lang = {lang: {} for lang in langs if lang not in ("en", "zh")}
     for lang in tr_by_lang:
@@ -490,7 +503,8 @@ def build_eu5_events(
         if not os.path.isdir(tdir):
             continue
         for fp in sorted(glob.glob(os.path.join(tdir, "*.json"))):
-            d = json.load(open(fp, encoding="utf-8"))
+            with open(fp, encoding="utf-8") as fh:
+                d = json.load(fh)
             if isinstance(d, dict):
                 tr_by_lang[lang].update(d)
 
@@ -594,7 +608,8 @@ def build_eu5_events(
     parent_of = {}
     for fp in sorted(glob.glob(os.path.join(data_dir, "events", "*.json"))):
         fname = os.path.basename(fp)
-        doc = json.load(open(fp, encoding="utf-8"))
+        with open(fp, encoding="utf-8") as fh:
+            doc = json.load(fh)
         file_pillar = doc.get("pillar")
         loaded_docs.append((fname, file_pillar, doc))
         for ev in doc.get("events") or []:
@@ -687,7 +702,7 @@ def build_eu5_events(
             }
 
             art_row = art_by_event.get(eid) or {}
-            dds_file = art_row.get("art_file") or row.get("jpg_file") or row.get("dds_file") or ""
+            dds_file = artwork_filename(art_row)
             art_stem = os.path.splitext(dds_file)[0]
 
             nm = {}

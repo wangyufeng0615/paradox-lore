@@ -210,15 +210,22 @@ test('built EU5 event shards have 100% WebP artwork coverage and valid list cove
   assert.ok(webpFiles.has(eu5EventCoverStem()), `EU5 event list cover artwork missing: ${eu5EventCoverStem()}.webp`)
 
   let totalEvents = 0
+  const uniqueArtStems = new Set()
+  const artByKey = new Map()
   for (const fn of fs.readdirSync(shardDir).filter((f) => f.endsWith('.json'))) {
     const shard = JSON.parse(fs.readFileSync(path.join(shardDir, fn), 'utf8'))
     for (const [key, meta] of Object.entries(shard)) {
       totalEvents++
       assert.ok(meta.art, `${key} missing meta.art`)
       assert.ok(webpFiles.has(meta.art), `${key} references missing WebP: ${meta.art}.webp`)
+      uniqueArtStems.add(meta.art)
+      artByKey.set(key, meta.art)
     }
   }
   assert.ok(totalEvents >= 2518, `expected at least 2518 EU5 events, found ${totalEvents}`)
+  assert.ok(uniqueArtStems.size >= 2000, `expected >= 2000 distinct EU5 event artworks, found ${uniqueArtStems.size}`)
+  assert.equal(artByKey.get('event:mhe_cities.1001'), 'constantinople_bosphorus')
+  assert.equal(artByKey.get('event:mhe_figures.1116'), 'xf_1116_delacroix_liberty')
 })
 
 test('Legacy EU5 event URLs with he_* prefix permanently redirect (301) to mhe_* including .md and query string', async () => {

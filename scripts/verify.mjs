@@ -134,7 +134,7 @@ const checks = [
       const evArt = await get(`/${lang}/eu5/event/mhe_figures.1116`)
       assert.equal(evArt.status, 200, `eu5 event mhe_figures.1116 ${lang}`)
       assert.ok(evArt.text.includes('class="steam-cta"') && evArt.text.includes('https://steamcommunity.com/sharedfiles/filedetails/?id=3864936534'), `eu5 event detail has Steam Workshop CTA in ${lang}`)
-      assert.ok(evArt.text.includes('class="ev-art"') && evArt.text.includes('.webp"'), `event artwork banner in ${lang}`)
+      assert.ok(evArt.text.includes('class="ev-art"') && evArt.text.includes('/art/xf_1116_delacroix_liberty.webp"'), `event artwork banner in ${lang}`)
       assert.ok(evArt.text.includes('property="og:image" content="https://lore.wangyufeng.org/data/') && evArt.text.includes('property="og:image:type" content="image/webp"') && evArt.text.includes('name="twitter:card" content="summary_large_image"') && evArt.text.includes('rel="preload" as="image"'), `event og:image, twitter card & preload in ${lang}`)
       assert.ok(!(evArt.headers.get('permissions-policy') || '').includes('interest-cohort'), 'Permissions-Policy omits deprecated interest-cohort')
       assert.ok(evArt.text.includes('class="ev-hist"') && evArt.text.includes('class="ev-opts"'), `event hist & opts in ${lang}`)
@@ -143,7 +143,14 @@ const checks = [
     }
     const evZh = await get('/zh/eu5/event/mhe_figures.1116')
     const artSrc = evZh.text.match(/<figure class="ev-art"><img src="([^"]+)"/)?.[1]
-    assert.ok(artSrc && artSrc.endsWith('.webp'), 'event artwork src extracted')
+    assert.ok(artSrc && artSrc.endsWith('/art/xf_1116_delacroix_liberty.webp'), `unexpected mhe_figures.1116 artSrc: ${artSrc}`)
+    for (const lang of ['zh', 'en']) {
+      const evCity = await get(`/${lang}/eu5/event/mhe_cities.1001`)
+      assert.equal(evCity.status, 200, `eu5 event mhe_cities.1001 ${lang}`)
+      assert.ok(evCity.text.includes('/art/constantinople_bosphorus.webp"'), `mhe_cities.1001 artwork in ${lang}`)
+      assert.ok(evCity.text.includes('Ivan Aivazovsky') && evCity.text.includes('View of Constantinople and the Bosphorus'), `mhe_cities.1001 plaque in ${lang}`)
+      assert.ok(!evCity.text.includes('v110s_1045_ambassador_coaches') && !evCity.text.includes('阿拉斯'), `mhe_cities.1001 has no leaked Arras artwork/caption in ${lang}`)
+    }
     const artRes = await request(artSrc, {}, 'buffer')
     assert.equal(artRes.status, 200, `event artwork ${artSrc} returns 200`)
     assert.ok(artRes.buf.byteLength > 2000, 'event artwork WebP non-empty')
