@@ -1,5 +1,23 @@
 [
  {
+  "id": "ck3-1.24.1",
+  "version": "1.24.1",
+  "date": "2027-01-02",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.24.0",
+  "to": "v1.24.1",
+  "title": {
+   "zh": "将联动与文学彩蛋人物介绍改写为贴合中世纪史书语境…",
+   "en": "Rewrote crossover"
+  },
+  "summary": {
+   "zh": "将联动与文学彩蛋人物介绍改写为贴合中世纪史书语境的沉浸式写法，移除出戏的元梗人物，补全更多历史词条并进一步优化正文悬停链接。",
+   "en": "Rewrote crossover and literary character descriptions in an immersive in-world medieval tone, removed out-of-world joke entries, recovered additional historical entries, and refined hoverable links."
+  },
+  "auto": true
+ },
+ {
   "id": "eu5-fixes-1.0.0",
   "version": "1.0.0",
   "date": "2027-01-02",
