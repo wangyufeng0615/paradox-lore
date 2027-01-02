@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "c8252e6b-f2c1-4bd2-8490-28cbf9066939",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Kaiserliche_Werften",
+    "lang": "en",
+    "entry_name": "Kaiserliche Werften",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Kaiserliche_Werften"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Kaiserliche Werften, or Imperial Shipyards, operated facilities at Danzig, Wilhelmshaven, and Kiel. From 1916 onward, these yards produced various training seaplanes for the Imperial German Navy during the First World War, alongside a limited number of armed front-line reconnaissance types.",
+    "suggested_text": "Kaiserliche Werften (Imperial Shipyards) were the three state-owned naval dockyards of the Imperial German Navy, located at Danzig, Wilhelmshaven, and Kiel and renamed from earlier Prussian and North German Federal yards after German unification in 1871. Wilhelmshaven and Kiel built and maintained battleships, cruisers, and other capital ships for the High Seas Fleet, while Danzig constructed smaller cruisers and became the navy’s principal state-owned U-boat builder during the First World War.\n\nLater in the war, the yards also built naval training seaplanes and a small number of reconnaissance aircraft. Following Germany’s defeat in 1918, all three were reorganized: Wilhelmshaven continued as a Weimar naval yard, Kiel was absorbed into commercial industry under Deutsche Werke, and Danzig became the civilian Danziger Werft.",
+    "reason": "Restore core naval shipbuilding history: the Imperial Shipyards at Danzig, Wilhelmshaven, and Kiel were the Kaiserliche Marine’s three state-owned warship and U-boat yards (not merely wartime seaplane builders)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kaiserliche_Werft_Danzig",
+      "https://en.wikipedia.org/wiki/Kaiserliche_Werft_Kiel",
+      "https://en.wikipedia.org/wiki/Kaiserliche_Werft_Wilhelmshaven"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

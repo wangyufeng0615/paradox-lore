@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "50f336a3-a60d-4ffa-b3d4-bd03f4417e22",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Pindad",
+    "lang": "en",
+    "entry_name": "Pindad",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Pindad"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Pindad, formerly Perindustrian Angkatan Darat, was a military and commercial manufacturer based in East Java. It produced armaments, munitions, transport equipment, and commercial Explosives for uniformed services and industrial users. Its works combined design, development, engineering, fabrication, and maintenance, giving it a broad role in regional defense supply. It served both defense and commercial markets.",
+    "suggested_text": "The enterprise later known as Pindad traced its origins to the military workshops of the Dutch East Indies. In 1808, Governor-General Herman Willem Daendels established the Constructie Winkel in Surabaya, East Java, to repair and maintain arms for colonial forces; in 1851 the expanded facility became the Artillerie Constructie Winkel (ACW).\n\nTo place vital armaments production further inland for defense, colonial authorities relocated the main weapons and munitions workshops from Surabaya to Bandung in West Java between 1918 and 1932 (with the core transfer around 1923), where they were integrated into the Artillerie Inrichtingen. By 1936, the Bandung works served as the Dutch East Indies’ principal arsenal for arms maintenance and ammunition production.",
+    "reason": "Replace anachronistic post-1983 Indonesian state-enterprise description with the actual 1808–1936 Dutch East Indies history (Constructie Winkel / Artillerie Constructie Winkel in Surabaya, relocated to Bandung in West Java around 1918–1932)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pindad"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

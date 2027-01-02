@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "fe17c82f-128d-45ad-9a0e-44403202b050",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Citroen",
+    "lang": "en",
+    "entry_name": "Citroën, Hinstin et Cie",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Citroen"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Citroën, Hinstin et Cie was a French automobile manufacturing business rooted in the Île-de-France industrial region. The company was founded by André Citroën on 4 June 1919 and became one of France’s leading motor vehicle producers. In 1934, it introduced the Traction Avant, a mass-produced front-wheel-drive car with four-wheel independent suspension and unibody construction, strengthening its reputation for technical innovation before 1936.",
+    "suggested_text": "Citroën grew out of the Paris-area industrial ventures of French engineer André Citroën. Before the First World War, he partnered with Jacques Hinstin in Citroën, Hinstin et Cie to manufacture double-helical gears, and during the war he built a major munitions plant on the Quai de Javel in Paris.\n\nAfter the armistice, André Citroën converted the factory to automobile production as Automobiles Citroën and unveiled the Type A on 4 June 1919—Europe’s first mass-produced car—quickly becoming one of France’s leading motor vehicle makers. In 1934, the company introduced the Traction Avant, a mass-produced front-wheel-drive car with independent front suspension and unibody construction, cementing its reputation for technical innovation before 1936.",
+    "reason": "Distinguish the pre-war gear-making partnership Citroën, Hinstin et Cie from Automobiles Citroën, clarify that 4 June 1919 was the launch of the Type A, and correct Traction Avant suspension to independent front suspension",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Citro%C3%ABn",
+      "https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn",
+      "https://en.wikipedia.org/wiki/Citro%C3%ABn_Type_A"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

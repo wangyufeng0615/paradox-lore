@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "8b2270b8-77cf-4e07-9105-580694488b1f",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Labatt",
+    "lang": "zh",
+    "entry_name": "拉巴特酿酒公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Labatt"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "拉巴特酿酒公司是总部位于安大略省多伦多的加拿大啤酒厂。爱尔兰裔加拿大酿酒师约翰·金德·拉巴特于1847年创立该公司，此后它在加拿大发展啤酒生产。",
+    "suggested_text": "拉巴特酿酒公司由爱尔兰裔加拿大酿酒师约翰·金德·拉巴特于1847年在安大略省伦敦创立，并在整个19世纪至20世纪前期一直以安大略省伦敦为总部与核心酿酒基地。\n\n在其子约翰·拉巴特接手经营后，公司凭借印度淡色艾尔啤酒于1870年代起依托铁路网络打开加拿大全国市场，逐步发展为加拿大最具影响力的酿酒企业之一。",
+    "reason": "修正现代总部穿越错误：拉巴特酿酒公司1847年创立于安大略省伦敦，并在19世纪至20世纪末长期以伦敦为总部与核心酿酒基地（而非多伦多）",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Labatt_Brewing_Company",
+      "https://en.wikipedia.org/wiki/John_Kinder_Labatt"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

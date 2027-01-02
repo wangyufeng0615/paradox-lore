@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "44f6ae77-2d76-4764-adbb-f979bd1d5f14",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_TelecomEgypt",
+    "lang": "zh",
+    "entry_name": "东方电话公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_TelecomEgypt"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "东方电话公司是活跃在下埃及的埃及电话企业。1881年，在连接开罗与亚历山大的第一条电话线装设完成后，埃及政府收购该公司，并以其业务为基础设立电话电报管理局。它因此体现了早期电话业务由私人经营转入国家管理的过程。",
+    "suggested_text": "东方电话公司是活跃在下埃及的早期电话企业，与埃及近代电信业的起步紧密相连。1881年，连接开罗与亚历山大的埃及第一条电话线建成开通，随后私营电话公司逐步扩展当地电话网络。\n\n1918年，埃及政府出资收购该私营电话企业，并在其业务基础上设立国营电话电报管理局。这一收购标志着埃及电话业务由早期私营特许经营正式转入国家直接管理。",
+    "reason": "修正国有化年份错误：1881年为开罗至亚历山大首条电话线开通年份，埃及政府收购东方电话公司并将其收归国有设立电话电报管理局发生于1918年而非1881年",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Telecom_Egypt",
+      "https://en.wikipedia.org/wiki/Oriental_Telephone_Company"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

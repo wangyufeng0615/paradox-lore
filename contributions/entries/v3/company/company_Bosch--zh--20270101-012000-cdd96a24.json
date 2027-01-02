@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "cdd96a24-f7cb-4860-b05f-895132afd2ba",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Bosch",
+    "lang": "zh",
+    "entry_name": "博世公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Bosch"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "罗伯特·博世有限公司通称博世公司，是德国一家工程与电气企业，由罗伯特·博世人于1886年在斯图加特创立。1890年代末期，公司开始为机动车装配磁电机点火装置，汽车行业由此成为其长期主要市场。1901年，公司在斯图加特的首座工厂建成；1917年，企业改组为股份公司。第一次世界大战前，公司92%的销售额来自德国境外，但战争环境使其丧失了大部分海外资产。两次世界大战之间，管理层重建了海外业务，多元化经营也在1930年代持续推进。",
+    "suggested_text": "罗伯特·博世有限公司通称博世公司，是德国一家工程与电气企业，由罗伯特·博世于1886年在斯图加特创立。1890年代末期，公司开始为机动车装配磁电机点火装置，汽车行业由此成为其长期主要市场。1901年，公司在斯图加特的首座工厂建成；1917年，企业改组为股份公司。第一次世界大战前，公司92%的销售额来自德国境外，但战争环境使其丧失了大部分海外资产。两次世界大战之间，管理层重建了海外业务，多元化经营也在1930年代持续推进。",
+    "reason": "修正中文多字错别字：“由罗伯特·博世人于1886年在斯图加特创立”更正为“由罗伯特·博世于1886年在斯图加特创立”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Robert_Bosch_GmbH",
+      "https://zh.wikipedia.org/wiki/%E7%BD%97%E4%BC%AF%E7%89%B9%C2%B7%E5%8D%9A%E4%B8%96"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

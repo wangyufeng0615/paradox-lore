@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "3efc9e76-def3-4800-903c-69d9a1d0798f",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Zsolnay",
+    "lang": "zh",
+    "entry_name": "若尔瑙伊",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Zsolnay"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "若尔瑙伊于1853年由米克洛什·若尔瑙伊在佩奇创立，生产粗陶器与陶瓷。维尔莫什·若尔瑙伊于1863年加入，随后主持扩张；1873年维也纳与1878年巴黎的展览为其赢得国际声誉。火花岗陶瓷于1886年前投产，伊红釉工艺则于1893年推出。1900年，米克洛什·若尔瑙伊接掌管理。到1914年，它已是奥匈帝国最大的工业企业；战时管制使其部分生产转向军用绝缘器材，随后又经历战后萎缩。",
+    "suggested_text": "若尔瑙伊于1853年由米克洛什·若尔瑙伊在佩奇创立，生产粗陶器与陶瓷。其子维尔莫什·若尔瑙伊于1863年加入并主持扩张，在1873年维也纳与1878年巴黎世界博览会上为工厂赢得国际声誉。抗冻的火花岗建筑陶瓷于1886年前投入生产，标志性的伊红釉工艺则于1893年推出。\n\n1900年，维尔莫什之子米克洛什·若尔瑙伊接掌经营。到1914年，若尔瑙伊已成为奥匈帝国规模最大的陶瓷企业之一；第一次世界大战期间，战时管制使其部分产能转向军用与电工绝缘瓷器，战后则在疆界变动中经历收缩。",
+    "reason": "修正将若尔瑙伊瓷厂夸大为“1914年奥匈帝国最大的工业企业”的史实偏差（实为帝国境内最大的陶瓷制造企业之一），并明确1900年接掌管理者系维尔莫什之子米克洛什",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zsolnay"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

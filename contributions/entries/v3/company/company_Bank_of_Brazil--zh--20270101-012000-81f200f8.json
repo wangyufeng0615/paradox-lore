@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "81f200f8-a59e-43f0-b382-d86f308b411a",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Bank_of_Brazil",
+    "lang": "zh",
+    "entry_name": "巴西银行",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Bank_of_Brazil"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "巴西银行于1808年10月12日由葡萄牙国王若昂六世在里约热内卢创立。它是巴西历史最悠久的银行，也是该国重要的金融机构，在十九世纪至二十世纪初期支持公共财政、商业、农业和国民经济的扩展。",
+    "suggested_text": "巴西银行最初于1808年10月12日由移驻里约热内卢的葡萄牙摄政王若昂（1816年即位为若昂六世）颁诏设立，是巴西历史上第一家现代银行，承担发钞与王室财政代理职能。王室返葡带走准备金后，该行陷入危机并于1829年奉令清算。\n\n1851年，日后受封为毛阿男爵的企业家在里约热内卢创办新的巴西银行；1853年，在佩德罗二世治下，该行与里约热内卢商业银行合并重组为延续下来的巴西银行，在19世纪后期至20世纪初期长期支撑巴西公共财政、农业贸易与国民经济扩展。",
+    "reason": "修正1808年创立者的历史头衔（当时为葡萄牙摄政王若昂，1816年始即位为若昂六世），并补正第一家巴西银行1829年清算、1851年重建及1853年合并重组的史实",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Banco_do_Brasil",
+      "https://en.wikipedia.org/wiki/John_VI_of_Portugal"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

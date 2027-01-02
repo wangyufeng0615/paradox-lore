@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "193a03e0-0b75-4e4c-8d06-5400b934d471",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_VRailways",
+    "lang": "zh",
+    "entry_name": "越南铁路",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_VRailways"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "越南铁路是越南国有铁路系统的运营者，其路网在法国殖民统治时期逐步建成。越南最早的铁路出现于1880年代，1888年开工兴建西贡至堤岸的电车线以及西贡至美萩的铁路。1897年后铁路建设大规模展开，单线米轨南北铁路自1899年动工，至1936年竣工；这条连接河内与西贡的干线全长1726千米。",
+    "suggested_text": "越南铁路是越南国有铁路系统的运营者，其路网在法国殖民统治时期逐步建成。越南最早的铁路出现于19世纪80年代：西贡至堤岸的蒸汽电车线于1881年通车，连接西贡与美湫的铁路干线则自1881年动工、1885年建成通车，成为法属印度支那第一条正式铁路。\n\n1897年后铁路建设大规模展开，单线米轨南北铁路自1899年动工，至1936年全线竣工；这条连接河内与西贡的干线全长1726千米。",
+    "reason": "修正早期铁路开工年份错误与地名错别字：西贡至堤岸蒸汽电车线于1881年通车，西贡至美湫（非“美萩”）铁路于1881年动工、1885年竣工通车，而非1888年才开工",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vietnam_Railways",
+      "https://en.wikipedia.org/wiki/History_of_rail_transport_in_Vietnam"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

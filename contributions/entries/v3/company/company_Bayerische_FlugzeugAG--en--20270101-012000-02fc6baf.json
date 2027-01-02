@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "02fc6baf-4b54-41b7-9f1e-c6f3d0efe182",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Bayerische_FlugzeugAG",
+    "lang": "en",
+    "entry_name": "Bayerische Flugzeugwerke AG",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Bayerische_FlugzeugAG"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Bayerische Flugzeugwerke AG was a German aircraft manufacturer based in Bavaria. Its predecessor Gustav Otto Flugmaschinenfabrik was founded in 1910, and the firm was reorganized under its formal name on March 7, 1916. It produced early civilian and military aircraft including late-1920s designs by Willy Messerschmitt, and acquired engine production assets and naming rights from a local engine maker in 1922, gaining a key position in Germany’s interwar aviation sector by 1936.",
+    "suggested_text": "Bayerische Flugzeugwerke AG (BFW) was the name of two successive German aircraft manufacturers in Bavaria. The first BFW was formed in Munich on 7 March 1916 through the reorganization of Gustav Otto Flugmaschinenfabrik and built military aircraft during the First World War. Under postwar aviation restrictions, it took over the engine-building operations and corporate name of Bayerische Motoren Werke in 1922, becoming BMW AG.\n\nA second, separate Bayerische Flugzeugwerke AG was established in Augsburg in 1926 from the assets of Udet Flugzeugbau. Aeronautical designer Willy Messerschmitt joined this re-established firm as chief designer in 1927, and his civilian and military aircraft designs made it a prominent force in Germany’s interwar aviation industry by 1936.",
+    "reason": "Distinguish the two successive firms named Bayerische Flugzeugwerke AG: the 1916 Munich firm became BMW AG in 1922, whereas Willy Messerschmitt joined a separately re-established BFW in Augsburg in 1927",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bayerische_Flugzeugwerke",
+      "https://en.wikipedia.org/wiki/Messerschmitt",
+      "https://en.wikipedia.org/wiki/BMW"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

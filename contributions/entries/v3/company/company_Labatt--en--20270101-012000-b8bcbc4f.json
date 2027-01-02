@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "b8bcbc4f-ed65-4169-a99f-de8e22ea7678",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Labatt",
+    "lang": "en",
+    "entry_name": "Labatt Brewing Company",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Labatt"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Labatt Brewing Company is a Canadian brewery headquartered in Toronto, Ontario. Irish-Canadian brewer John Kinder Labatt founded the firm in 1847, and it developed as a beer producer in Canada.",
+    "suggested_text": "Labatt Brewing Company was founded in 1847 in London, Ontario, by Irish-Canadian brewer John Kinder Labatt, and remained headquartered and centered in London throughout the nineteenth and early twentieth centuries.\n\nUnder his son John Labatt, the brewery gained wider fame for its India Pale Ale and used expanding railway links from the 1870s onward to distribute its beer across Canada, growing into one of the country’s leading breweries.",
+    "reason": "Fix anachronistic modern headquarters and verb tense: Labatt was founded in and headquartered in London, Ontario from 1847 throughout the 1836–1936 era (headquarters moved to Toronto only in the late 20th century)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Labatt_Brewing_Company",
+      "https://en.wikipedia.org/wiki/John_Kinder_Labatt"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

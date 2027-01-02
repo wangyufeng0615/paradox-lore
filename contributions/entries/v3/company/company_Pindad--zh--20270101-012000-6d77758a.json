@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "6d77758a-9a16-4c90-a9bd-248f441c3f4c",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Pindad",
+    "lang": "zh",
+    "entry_name": "品达德军工",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Pindad"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "品达德公司，旧称印度尼西亚陆军工业，是位于东爪哇的军事与商业制造商。它为制服部门和工业用户生产武器、弹药、运输设备及商业炸药。其工厂集设计、开发、工程、制造与维护于一体，在地区国防供应中发挥广泛作用。公司同时服务国防与商业市场。",
+    "suggested_text": "品达德的历史前身可追溯至荷属东印度时期的殖民地兵工厂体系。1808年，荷兰总督赫尔曼·威廉·丹德尔斯在东爪哇泗水设立军械修理工场（Constructie Winkel），为驻岛殖民军队修造武器与装备；1851年，该机构扩编并改称炮兵制造工场（Artillerie Constructie Winkel，简称ACW）。\n\n出于海防安全考量，荷兰殖民当局自1918年至1932年间（核心搬迁在1923年前后）将主要枪炮与弹药制造设施从沿海的泗水迁往西爪哇内陆的万隆，并整合为炮兵工业机构。至1936年，万隆军工基地一直是荷属东印度最重要的武器维修与弹药制造中心。",
+    "reason": "修正严重的现代时空穿越错误：将1950—1983年后才出现的现代印尼国企“品达德/印度尼西亚陆军工业”简介还原为1808—1936年荷属东印度泗水—万隆炮兵制造工场（ACW）的真实历史",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pindad"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

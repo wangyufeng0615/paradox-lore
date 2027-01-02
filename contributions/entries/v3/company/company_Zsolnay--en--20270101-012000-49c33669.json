@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "49c33669-be4d-4770-891f-c4345943b613",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Zsolnay",
+    "lang": "en",
+    "entry_name": "Zsolnay",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Zsolnay"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Zsolnay was founded in Pécs in 1853 by Miklós Zsolnay to make stoneware and ceramics. Vilmos Zsolnay joined in 1863 and later directed its expansion; displays at Vienna in 1873 and Paris in 1878 brought international recognition. Pyrogranite entered production by 1886, and the eosin glazing process was introduced in 1893. In 1900 Miklós Zsolnay took over management. By 1914 it was Austro-Hungary’s largest industrial company, though wartime controls redirected part of its work to military insulators, followed by postwar contraction.",
+    "suggested_text": "Zsolnay was founded in Pécs in 1853 by Miklós Zsolnay to make stoneware and ceramics. His son Vilmos Zsolnay joined in 1863 and led its expansion, winning international acclaim at the 1873 Vienna and 1878 Paris exhibitions. Frost-resistant pyrogranite architectural ceramics entered production by 1886, and the distinctive eosin glaze was introduced in 1893.\n\nIn 1900, Vilmos’s son Miklós Zsolnay assumed management. By 1914, Zsolnay was one of the largest ceramics manufacturers in Austria-Hungary; wartime controls during the First World War redirected part of its output toward electrical and military insulators, followed by contraction amid postwar border changes.",
+    "reason": "Correct overstated claim that Zsolnay was Austro-Hungary’s largest industrial company overall by 1914 (it was one of the empire’s largest ceramics manufacturers) and disambiguate Vilmos’s son Miklós Zsolnay in 1900",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zsolnay"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

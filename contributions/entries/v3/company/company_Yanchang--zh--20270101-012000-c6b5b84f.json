@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "c6b5b84f-de2d-4b48-bbd9-96be2998e22e",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Yanchang",
+    "lang": "zh",
+    "entry_name": "延长石油",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Yanchang"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "延长石油创立于1905年，是一家以陕西为根基的中国石油企业。其业务涵盖石油与天然气的勘探、开采、运输和销售，并生产、销售石化产品。该公司几乎全部石油储量和炼油厂都位于陕西境内，使该省成为其经营与工业发展的核心区域。",
+    "suggested_text": "延长石油的前身是清政府于1905年在陕西巡抚曹鸿勋推动下设立的延长石油官厂，是中国近代最早创办的官办石油企业。1907年，官厂聘请日本技师并引进冲击式钻机，在陕西延长县钻成“延一井”——中国陆上第一口近代工业油井，随后建起小型炼油装置，提炼灯用煤油与润滑油以抵制外油输入。\n\n民国时期，受交通闭塞、资金匮乏与政局动荡制约，延长油矿长期维持小规模开采与炼制。1935年，该厂由红军接管后继续生产煤油、汽油与蜡烛，为陕北根据地提供了珍贵的燃料与照明物资。",
+    "reason": "修正照搬现代国企简介导致的穿越错误：1905—1936年的延长石油官厂以钻采原油与提炼煤油为主（1907年钻成中国陆上第一口油井延一井），尚无现代天然气开采与石化产品工业",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shaanxi_Yanchang_Petroleum",
+      "https://zh.wikipedia.org/wiki/%E5%BB%B6%E9%95%BF%E7%9F%B3%E6%B2%B9"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

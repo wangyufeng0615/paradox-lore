@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "11d409d0-170f-449e-97c2-e6ff8e508f1f",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_BeneAG",
+    "lang": "en",
+    "entry_name": "Bene AG",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_BeneAG"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Bene AG traces its corporate origins to an Austrian enterprise founded in 1790. The available historical summary does not detail its pre-1936 product range, while its industrial-scale office-furniture production began only after the stated cutoff.",
+    "suggested_text": "Bene AG traced its corporate origins to 1790, when Michael Bene founded a joinery workshop in Waidhofen an der Ybbs, Lower Austria. For generations through the nineteenth and early twentieth centuries, the family enterprise operated as a traditional carpentry and cabinetmaking workshop, laying the craft foundation for the later Austrian furniture manufacturer.",
+    "reason": "Remove prompt-cutoff meta-text ('available historical summary... after the stated cutoff') and supply verified pre-1936 joinery history in Waidhofen an der Ybbs",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bene_AG",
+      "https://de.wikipedia.org/wiki/Bene_(Unternehmen)"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

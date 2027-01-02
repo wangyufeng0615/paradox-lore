@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "2e1e8704-a8af-4985-ba39-fb0be71c00a7",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_BIC",
+    "lang": "en",
+    "entry_name": "British India Corporation",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_BIC"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "British India Corporation was a major British Indian textile enterprise headquartered in Kanpur. Its origins date to 1872 or 1876, when Sir Alexander MacRobert combined six companies into one organisation; the firm was formally incorporated on 24 February 1920. It operated textile and woollen mills, producing woollen goods under the Lal-imli and Dhariwal brands for civilian markets. MacRobert died on 22 June 1922, after which his widow Rachel, Lady MacRobert, became a director and guided the corporation through the interwar years.",
+    "suggested_text": "The British India Corporation was a major British Indian textile enterprise headquartered in Kanpur. Its oldest core unit, the Cawnpore Woollen Mills, was founded in 1876; Scottish industrialist Alexander McRobert (later Sir Alexander MacRobert) arrived in India in 1884, soon took over and revived its management, and on 24 February 1920 formally incorporated the British India Corporation by amalgamating six enterprises, including the Cawnpore Woollen Mills and the New Egerton Woollen Mills at Dhariwal.\n\nThe corporation operated cotton and woollen mills, producing woollen goods under the Lal Imli and Dhariwal brands for military and civilian markets. After MacRobert died on 22 June 1922, his widow Rachel, Lady MacRobert, became a director and helped guide the company through the interwar years.",
+    "reason": "Correct consolidation timeline: Alexander McRobert arrived in India in 1884 to manage Cawnpore Woollen Mills (founded 1876) and amalgamated six firms into the British India Corporation on 24 February 1920, not in 1872 or 1876",
+    "sources": [
+      "https://en.wikipedia.org/wiki/British_India_Corporation",
+      "https://en.wikipedia.org/wiki/Alexander_McRobert"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

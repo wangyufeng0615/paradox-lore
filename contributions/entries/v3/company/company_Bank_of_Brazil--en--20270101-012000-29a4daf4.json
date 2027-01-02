@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "29a4daf4-ef19-4eb5-b0d1-b9df7c2cf7fe",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Bank_of_Brazil",
+    "lang": "en",
+    "entry_name": "Bank of Brazil",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Bank_of_Brazil"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Banco do Brasil, or Bank of Brazil, was founded on 12 October 1808 by John VI, King of Portugal, in Rio de Janeiro. It became the oldest bank in Brazil and a central financial institution for the young state, supporting public finance, trade, agriculture, and the expansion of the national economy during the nineteenth and early twentieth centuries.",
+    "suggested_text": "Banco do Brasil, or Bank of Brazil, was first established on 12 October 1808 in Rio de Janeiro by decree of Prince Regent Dom João of Portugal (later King John VI from 1816), after the Portuguese royal court relocated to Brazil. Serving as a bank of issue and fiscal agent, this first institution suffered a reserve crisis after the court’s return to Lisbon and was ordered liquidated in 1829.\n\nA new Banco do Brasil was founded in 1851 by the entrepreneur later known as the Baron of Mauá, and under Emperor Pedro II an 1853 merger with the Banco Comercial do Rio de Janeiro created the enduring institution that anchored Brazil’s public finance, trade, and agricultural economy through the early twentieth century.",
+    "reason": "Correct Dom João’s 1808 title (Prince Regent of Portugal; he became King John VI only in 1816) and note the 1829 liquidation and 1851–1853 re-establishment of Banco do Brasil",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Banco_do_Brasil",
+      "https://en.wikipedia.org/wiki/John_VI_of_Portugal"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

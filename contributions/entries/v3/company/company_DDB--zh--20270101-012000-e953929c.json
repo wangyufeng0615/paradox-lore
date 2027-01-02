@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "e953929c-4c6d-4dd8-8f46-f868dfc57dc1",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_DDB",
+    "lang": "zh",
+    "entry_name": "丹麦棉纺",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_DDB"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "丹麦棉纺公司的起源可追溯至1892年，马里乌斯·温费尔德—汉森在丹麦瓦埃勒创办瓦埃勒棉纺厂。1901年，该厂与瓦埃勒棉纺厂及欧登塞的莫根森纺纱厂合并。1906年，合并后的企业改称丹麦棉纺公司；1907年，公司以哥本哈根附近瓦尔比的一座现代棉纺厂取代欧登塞的生产点。1936年前，它主要生产棉纱和纺织用纱。",
+    "suggested_text": "丹麦棉纺公司的起源可追溯至1892年，马里乌斯·温费尔德—汉森在丹麦瓦埃勒创办瓦埃勒棉纺厂。1901年，该厂与当地的瓦埃勒棉织品厂及欧登塞的莫根森纺纱厂合并。1906年，合并后的企业改称丹麦棉纺公司；1907年，公司以哥本哈根附近瓦尔比的一座现代棉纺厂取代欧登塞的生产点。1936年前，它主要生产棉纱和纺织用纱。",
+    "reason": "修正译名重复导致的逻辑病句：1901年系瓦埃勒棉纺厂（Vejle Bomuldsspinderi）与瓦埃勒棉织品厂（Vejle Bomuldsvarefabrikker）及欧登塞莫根森纺纱厂合并，而非“瓦埃勒棉纺厂与瓦埃勒棉纺厂合并”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/De_Danske_Bomuldsspinderier",
+      "https://da.wikipedia.org/wiki/De_Danske_Bomuldsspinderier"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

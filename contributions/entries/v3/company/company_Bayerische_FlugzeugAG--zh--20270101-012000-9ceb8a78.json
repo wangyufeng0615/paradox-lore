@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "9ceb8a78-18eb-4d18-8191-031937c659ed",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Bayerische_FlugzeugAG",
+    "lang": "zh",
+    "entry_name": "巴伐利亚飞机制造",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Bayerische_FlugzeugAG"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "巴伐利亚飞机制造股份公司是总部位于德国巴伐利亚的飞机制造企业，前身古斯塔夫·奥托飞机制造厂成立于1910年，1916年3月7日正式重组并启用现名。企业生产早期民用与军用飞机，包括1920年代末威利·梅塞施密特设计的机型，1922年从本地发动机制造商处收购发动机生产资产与命名权，到1936年已在德国战间期航空领域占据重要地位。",
+    "suggested_text": "巴伐利亚飞机制造股份公司（BFW）是两次在德国巴伐利亚设立的同名航空制造企业。第一家BFW于1916年3月7日在慕尼黑由古斯塔夫·奥托飞机制造厂改组而成，在第一次世界大战期间制造军用飞机；在战后航空限制下，该公司于1922年承接巴伐利亚发动机制造厂的发动机资产与名称，由此演变为宝马股份公司（BMW AG）。\n\n1926年，奥格斯堡依托原乌德特飞机制造厂资产重建了第二家巴伐利亚飞机制造股份公司。1927年，飞机设计师威利·梅塞施密特加入该厂担任总设计师，其研制的民用与军用机型使该企业在1936年前成为德国战间期航空工业的重要力量。",
+    "reason": "厘清两家先后同名的巴伐利亚飞机制造股份公司（BFW）：1916年慕尼黑成立的第一家BFW于1922年承接宝马发动机业务并改称BMW AG；与威利·梅塞施密特合作的是1926年在奥格斯堡重建的第二家BFW",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bayerische_Flugzeugwerke",
+      "https://en.wikipedia.org/wiki/Messerschmitt",
+      "https://en.wikipedia.org/wiki/BMW"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

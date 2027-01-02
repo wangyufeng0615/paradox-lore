@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "3c32d772-916a-4ab0-a87a-e2ea0afd3147",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Yanchang",
+    "lang": "en",
+    "entry_name": "Yanchang Petroleum",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Yanchang"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Founded in 1905, Yanchang Petroleum was a Chinese petroleum enterprise based in Shaanxi. Its business covered the exploration, production, transportation, and sale of petroleum and natural gas, together with the manufacture and sale of petrochemical products. Nearly all of its oil reserves and refineries were located within Shaanxi, making the province the center of its operations and industrial growth.",
+    "suggested_text": "Yanchang Petroleum originated in 1905 as the Yanchang Oil Factory, established by the Qing government in Shaanxi with the backing of provincial governor Cao Hongxun as China’s first modern petroleum enterprise. In 1907, using imported percussion drilling equipment and Japanese technicians, the works drilled the Yan-1 Well in Yanchang County—mainland China’s first modern onshore oil well—and erected a small refinery producing kerosene and lubricants.\n\nConstrained by poor transport, limited capital, and political unrest during the Republican era, operations remained modest in scale. After Chinese Communist forces took over the works in 1935, the facility continued supplying lamp oil, fuel, and wax for the Shaanxi base area.",
+    "reason": "Replace anachronistic modern corporate blurb (natural gas and petrochemical products) with the historical 1905–1936 record of the Yanchang Oil Factory and China’s first onshore oil well (Yan-1 Well, 1907)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shaanxi_Yanchang_Petroleum",
+      "https://zh.wikipedia.org/wiki/%E5%BB%B6%E9%95%BF%E7%9F%B3%E6%B2%B9"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

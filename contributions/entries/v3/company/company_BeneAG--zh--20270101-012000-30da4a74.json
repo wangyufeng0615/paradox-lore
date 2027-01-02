@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "30da4a74-c909-4192-9a63-993bd0071cc6",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_BeneAG",
+    "lang": "zh",
+    "entry_name": "贝尼股份公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_BeneAG"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "贝尼股份公司的渊源可追溯至1790年创立的一家奥地利企业。现有史料概述未详述其1936年以前的产品门类，其工业化办公家具生产则始于所述下限之后。",
+    "suggested_text": "贝尼股份公司的历史可追溯至1790年，当时米夏埃尔·贝尼在下奥地利伊布斯河畔魏德霍芬创办了一家手工作坊。在19世纪至20世纪前半叶，贝尼家族世代在此经营传统木工与细木作业务，为日后发展为奥地利知名家具制造企业奠定了工艺根基。",
+    "reason": "清除AI提示词截断语泄露（“现有史料概述未详述……始于所述下限之后”），补充1790年米夏埃尔·贝尼在下奥地利魏德霍芬创立细木工作坊的真实历史",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bene_AG",
+      "https://de.wikipedia.org/wiki/Bene_(Unternehmen)"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

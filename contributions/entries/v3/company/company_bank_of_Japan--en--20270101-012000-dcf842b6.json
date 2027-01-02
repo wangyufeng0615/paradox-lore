@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "dcf842b6-e809-4762-bb58-f0f027b4758d",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_bank_of_Japan",
+    "lang": "en",
+    "entry_name": "Bank of Japan",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_bank_of_Japan"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "The Bank of Japan was the central bank of Japan, with its headquarters in Nihonbashi, Tokyo. It functioned as a corporate body carrying public responsibilities in monetary affairs, while its autonomy was intended to support long-term monetary stability and political neutrality.",
+    "suggested_text": "The Bank of Japan was Japan’s central bank, headquartered in Nihonbashi, Tokyo. Championed by Finance Minister Matsukata Masayoshi to curb early Meiji inflation and unify note issuance, it was chartered under the Bank of Japan Act of June 1882 and commenced operations on 10 October 1882.\n\nThe bank began issuing silver-convertible banknotes in 1885 and transitioned to gold-convertible notes when Japan adopted the gold standard in 1897. Operating under the supervision of the Ministry of Finance through 1936, it served as fiscal agent to the state and anchored the monetary and credit system of modernizing Japan.",
+    "reason": "Replace anachronistic post-1997 Bank of Japan Act boilerplate ('autonomy... political neutrality') with the actual 1882–1936 history of Matsukata Masayoshi’s reform, silver convertibility (1885), and the 1897 gold standard",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bank_of_Japan",
+      "https://en.wikipedia.org/wiki/Matsukata_Masayoshi"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

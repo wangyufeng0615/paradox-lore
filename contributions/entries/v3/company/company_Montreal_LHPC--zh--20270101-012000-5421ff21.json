@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "5421ff21-3ae0-4c8a-a748-f98d819cce26",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Montreal_LHPC",
+    "lang": "zh",
+    "entry_name": "蒙特利尔光热发电公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Montreal_LHPC"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "蒙特利尔光热电力公司是服务于魁北克蒙特利尔的加拿大公用事业企业。它于1901年由皇家电气公司与蒙特利尔煤气公司合并而成。1918年，经过合并与企业重组，公司更名为蒙特利尔光热电力联合公司。该公司掌控蒙特利尔地区的电力和煤气分销，在所述时期之前是当地的公用事业垄断企业。",
+    "suggested_text": "蒙特利尔光热电力公司是服务于魁北克蒙特利尔的加拿大公用事业企业。它于1901年由皇家电气公司与蒙特利尔煤气公司合并而成。1918年，经过合并与企业重组，公司更名为蒙特利尔光热电力联合公司。该公司掌控蒙特利尔地区的电力和煤气分销，在20世纪前半叶长期是当地的公用事业垄断企业。",
+    "reason": "清除AI提示词截断语泄露（“在所述时期之前”），改为自然的1936年前历史表述",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Montreal_Light,_Heat_%26_Power"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

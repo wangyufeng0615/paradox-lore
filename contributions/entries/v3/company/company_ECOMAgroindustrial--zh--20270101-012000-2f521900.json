@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "2f521900-1fbd-4a77-a433-2167341abdae",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_ECOMAgroindustrial",
+    "lang": "zh",
+    "entry_name": "经济农工集团",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_ECOMAgroindustrial"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "埃科姆农工公司起源于1849年，当时何塞·埃斯特韦在西班牙创办了一家棉花贸易企业。1885年，埃斯特韦家族在美国立足，随后扩展了海外联系。该企业始终以农产品贸易为根基，并于1935年拓展至巴西，均属本条目所述时期之内。",
+    "suggested_text": "埃科姆农工公司起源于1849年，当时何塞·埃斯特韦在西班牙创办了一家棉花贸易企业。1885年，埃斯特韦家族在美国立足，随后进一步扩展了海外商贸联系。该企业始终以农产品贸易为根基，并于1935年将业务拓展至巴西。",
+    "reason": "清除元文本截断语泄露（“均属本条目所述时期之内”），保持流畅的百科历史叙述",
+    "sources": [
+      "https://en.wikipedia.org/wiki/ECOM_Agroindustrial"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "4373f4a2-c5fd-4fd6-8a2f-e2c3aeb72ba0",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Citroen",
+    "lang": "zh",
+    "entry_name": "雪铁龙",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Citroen"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "雪铁龙与赫因斯坦公司是法国法兰西岛工业区的汽车制造企业。1919年6月4日，安德列·雪铁龙创立该公司，其后成为法国主要机动车生产商之一。1934年，公司推出牵引先锋车型，这是一款大批量生产的前轮驱动汽车，配备四轮独立悬架并采用承载式车身，在1936年之前巩固了技术创新声誉。",
+    "suggested_text": "雪铁龙源于法国工业家安德烈·雪铁龙在巴黎地区创办的工程与制造事业。第一次世界大战前，他与雅克·赫因斯坦合办“雪铁龙与赫因斯坦公司”，以生产双人字齿轮闻名，战时则在巴黎雅维尔码头建成大型兵工厂。\n\n战后，安德烈·雪铁龙将兵工厂转产民用汽车并创办雪铁龙汽车公司，于1919年6月4日在巴黎正式推出欧洲首款大批量生产的汽车Type A，迅速跻身法国主要汽车制造商之列。1934年，公司推出牵引先锋车型，这款大批量生产的前轮驱动汽车配备独立前悬架并采用承载式车身，在1936年前确立了其技术创新声誉。",
+    "reason": "厘清早期齿轮合伙商号“雪铁龙与赫因斯坦公司”与1919年转型成立雪铁龙汽车公司的区别，注明1919年6月4日系首款量产车Type A发布日，修正牵引先锋悬架表述（独立前悬架而非四轮独立悬架），并统一创始人标准译名“安德烈·雪铁龙”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Citro%C3%ABn",
+      "https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn",
+      "https://en.wikipedia.org/wiki/Citro%C3%ABn_Type_A"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

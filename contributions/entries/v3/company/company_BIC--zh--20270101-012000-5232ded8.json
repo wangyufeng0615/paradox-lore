@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "5232ded8-b842-415a-9f85-d5cac198cb1b",
+  "created_at": "2027-01-01T01:20:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_BIC",
+    "lang": "zh",
+    "entry_name": "英属印度公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_BIC"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "英属印度公司是英属印度一家大型纺织企业，总部设在坎普尔。其历史可追溯至1872年或1876年，当时亚历山大·麦克罗伯特爵士将六家公司合并为一家企业；公司于1920年2月24日正式注册成立。它经营纺织厂和毛纺厂，以拉尔伊姆利和达里瓦尔品牌生产面向民用市场的毛织品。麦克罗伯特于1922年6月22日去世，此后其遗孀麦克罗伯特夫人雷切尔出任董事，在两次世界大战之间的岁月里主持公司经营。",
+    "suggested_text": "英属印度公司是英属印度一家大型纺织与工业企业，总部设在坎普尔。其核心根基可追溯至1876年创办的坎普尔毛纺厂；苏格兰实业家亚历山大·麦克罗伯特于1884年赴印，随后接管并振兴该厂，并于1920年2月24日将包括坎普尔毛纺厂与达里瓦尔新埃杰顿毛纺厂在内的六家企业合并，正式注册成立英属印度公司。\n\n该公司经营棉纺厂与毛纺厂，以拉尔伊姆利和达里瓦尔品牌生产军需及民用毛织品。麦克罗伯特于1922年6月22日去世后，其遗孀麦克罗伯特夫人雷切尔出任董事，在两次世界大战之间继续引导公司经营。",
+    "reason": "修正合并年份错误：亚历山大·麦克罗伯特1884年才赴印度接管1876年创立的坎普尔毛纺厂，并于1920年2月24日将六家企业合并注册为英属印度公司，而非在1872年或1876年合并",
+    "sources": [
+      "https://en.wikipedia.org/wiki/British_India_Corporation",
+      "https://en.wikipedia.org/wiki/Alexander_McRobert"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}
