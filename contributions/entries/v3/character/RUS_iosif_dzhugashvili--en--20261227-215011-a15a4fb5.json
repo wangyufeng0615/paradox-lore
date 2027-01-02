@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "a15a4fb5-fb65-4e6a-9163-eb2f01a4b130",
+  "created_at": "2026-12-27T21:50:11.133Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "RUS_iosif_dzhugashvili",
+    "lang": "en",
+    "entry_name": "Iosif Dzhugashvili",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.0",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/character/RUS_iosif_dzhugashvili"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Iosif Dzhugashvili, later known as Joseph Stalin, was a revolutionary and Soviet politician born in 1878 to a Georgian family in Gori, in the Russian Empire’s Tiflis Governorate. Stalin became Communist Party general secretary in 1922 and emerged from the Soviet Union’s collective leadership as its leading figure in the late 1920s. By the 1930s, Stalin had consolidated enough personal power to rule as the Soviet Union’s de facto dictator.",
+    "suggested_text": "Iosif Vissarionovich Dzhugashvili (Georgian: Ioseb Jughashvili), later known as Joseph Stalin, was a Georgian-born revolutionary and Soviet politician. He was born in 1878 in Gori, in the Russian Empire's Tiflis Governorate, and studied at the Orthodox seminary in Tiflis, which he left in 1899 as he turned to Marxist revolutionary activity. A member of the Bolshevik faction, he endured repeated arrest and exile, and by 1913 had adopted the name Stalin, derived from the Russian word for steel.\n\nAfter the October Revolution of 1917, Stalin served as People's Commissar for Nationalities. He became general secretary of the Communist Party in 1922, an office whose control over appointments helped him build a loyal following. Following Lenin's death in 1924, he outmaneuvered Leon Trotsky and other rivals, emerging as the dominant Soviet leader by the late 1920s.\n\nStalin then pursued rapid industrialization and the forced collectivization of agriculture. Collectivization and grain requisitioning brought catastrophic famine, which killed millions, with Ukraine and Kazakhstan among the regions worst affected. By the mid-1930s he ruled as the country's de facto dictator, and the Moscow show trials that began in 1936 heralded a new wave of political terror.",
+    "reason": "Added native name, early revolutionary career, route to power, and the industrialization, collectivization and famine years through 1936.",
+    "sources": []
+  },
+  "credit": {
+    "consent": false,
+    "display_name": "",
+    "platform": "anonymous",
+    "profile_url": ""
+  },
+  "meta": {
+    "submitted_via": "lore.wangyufeng.org"
+  }
+}
