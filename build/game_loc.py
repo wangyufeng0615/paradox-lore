@@ -4,7 +4,8 @@ import os
 import re
 
 import mod_sources
-from i18n import CODE_TO_PDX, GAME_LANGS
+import yaml
+from i18n import CODE_TO_PDX, GAME_LANGS, PDX_TO_CODE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODS = mod_sources.MOD_ROOT
@@ -14,6 +15,11 @@ LOC_ROOTS = {
     "eu5": os.path.join(GAMEFILES, "eu5", "main_menu", "localization"),
     "ck3": os.path.join(GAMEFILES, "ck3", "game", "localization"),
     "v3":  os.path.join(GAMEFILES, "v3", "game", "localization"),
+}
+
+MOD_FIX_REPOS = {
+    "eu5": ("eu5-historical-relationships-fix",),
+    "ck3": ("ck3-historical-relationships-fix",),
 }
 
 LINE_RE = re.compile(r'^\s+([^\s:#][^:\s]*):\d*\s+"(.*)"\s*$')
@@ -66,7 +72,64 @@ def load_game(game, langs=None):
             except OSError:
                 continue
         out[code] = table
+    _overlay_mod_fix_localizations(game, wanted, out)
     return out
+
+
+def _overlay_mod_fix_localizations(game, wanted, out):
+    """叠加关系修正 Mod 新增王朝/人物的多语本地化（从已发布标签读取，不覆盖原版已有键）。"""
+    wanted_set = set(wanted)
+    for repo in MOD_FIX_REPOS.get(game, ()):
+        try:
+            src_dir, _ = mod_sources.source_dir(repo)
+        except Exception:
+            src_dir = mod_sources.repo_dir(repo)
+        fixes_root = os.path.join(src_dir, "data", "fixes")
+        if not os.path.isdir(fixes_root):
+            continue
+        for yf in sorted(glob.glob(os.path.join(fixes_root, "**", "*.yaml"), recursive=True)):
+            try:
+                with open(yf, encoding="utf-8") as fh:
+                    doc = yaml.safe_load(fh)
+            except Exception:
+                continue
+            fixes = doc.get("fixes") if isinstance(doc, dict) else None
+            if not isinstance(fixes, list):
+                continue
+            for fix in fixes:
+                if not isinstance(fix, dict):
+                    continue
+                ch = fix.get("changes") or {}
+                loc = ch.get("localization") if isinstance(ch, dict) else None
+                if not isinstance(loc, dict) or not loc:
+                    continue
+                # Format A: flat {pdx_lang: text} (e.g. EU5 dynasty_add / character_add)
+                if any(k in PDX_TO_CODE for k in loc):
+                    keys = []
+                    tt = fix.get("target_type")
+                    if tt == "dynasty_add":
+                        for k in (ch.get("name"), fix.get("target")):
+                            if k and k not in keys:
+                                keys.append(str(k))
+                    elif ch.get("first_name"):
+                        keys.append(str(ch["first_name"]))
+                    elif fix.get("target"):
+                        keys.append(str(fix["target"]))
+                    for pdx_lang, val in loc.items():
+                        code = PDX_TO_CODE.get(pdx_lang)
+                        if code in wanted_set and isinstance(val, str) and val.strip():
+                            tbl = out.setdefault(code, {})
+                            for k in keys:
+                                tbl.setdefault(k, val.strip())
+                else:
+                    # Format B: nested {loc_key: {pdx_lang: text}} (e.g. CK3 character_add)
+                    for sub_key, lang_map in loc.items():
+                        if not isinstance(lang_map, dict):
+                            continue
+                        for pdx_lang, val in lang_map.items():
+                            code = PDX_TO_CODE.get(pdx_lang)
+                            if code in wanted_set and isinstance(val, str) and val.strip():
+                                out.setdefault(code, {}).setdefault(str(sub_key), val.strip())
 
 
 def resolve(loc_map, key, lang, depth=5):

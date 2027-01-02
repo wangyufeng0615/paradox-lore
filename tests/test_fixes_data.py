@@ -93,6 +93,34 @@ class TestFixesData(unittest.TestCase):
                 bad_eu5.append((cid, en, zh))
         self.assertEqual(bad_eu5, [], f"Bad EU5 character names: {bad_eu5[:15]}")
 
+    def test_zero_unresolved_dynasty_and_country_names(self) -> None:
+        snake_re = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$")
+        bad = []
+        for label, mapping in (
+            ("ck3.dyns", self.ck3["dyns"]),
+            ("eu5.dyns", self.eu5["dyns"]),
+            ("eu5.countries", self.eu5["countries"]),
+        ):
+            for key, info in mapping.items():
+                en, zh = info[0], info[1]
+                raw_id = key.split(":", 1)[-1]
+                if (
+                    not en
+                    or not zh
+                    or en == raw_id
+                    or zh == raw_id
+                    or snake_re.match(en)
+                    or snake_re.match(zh)
+                ):
+                    bad.append((label, key, en, zh))
+        for sp in self.spotlights["eu5"]["spotlights"] + self.spotlights["ck3"]["spotlights"]:
+            for node in self._iter_spotlight_refs(sp):
+                for lg in ("en", "zh"):
+                    val = node.get(lg, "")
+                    if val and (val == node.get("id") or snake_re.match(val)):
+                        bad.append(("spotlight", sp["id"], lg, val))
+        self.assertEqual(bad, [], f"Unresolved raw dynasty/country names: {bad[:15]}")
+
     def test_zero_broken_bio_links_ck3(self) -> None:
         for cid, info in self.ck3["chars"].items():
             if info[2]:
