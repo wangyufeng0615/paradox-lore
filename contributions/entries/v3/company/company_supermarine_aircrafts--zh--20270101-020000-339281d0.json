@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "339281d0-e23e-4c85-ac39-1bc3b8bb98fd",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_supermarine_aircrafts",
+    "lang": "zh",
+    "entry_name": "超级马林",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_supermarine_aircrafts"
+  },
+  "change": {
+    "category": "translation",
+    "original_text": "超级马林公司于1913年以彭伯顿-比林有限公司之名成立，是位于南安普敦伍尔斯顿附近伊钦河畔的英国飞机制造商。1916年，休伯特·斯科特-佩恩收购后，公司更名为超级马林航空制造有限公司，专营水上飞机和飞艇。其竞速飞机于1927年、1929年和1931年三次赢得施耐德杯。1928年，维克斯-阿姆斯特朗接管超级马林，但公司仍以自己的名义继续设计和制造飞机。",
+    "suggested_text": "超级马林公司于1913年以彭伯顿-比林有限公司之名成立，是位于南安普敦伍尔斯顿附近伊钦河畔的英国飞机制造商。1916年，休伯特·斯科特-佩恩收购后，公司更名为超级马林航空制造有限公司，专营水上飞机和水上飞船。其竞速飞机于1927年、1929年和1931年三次赢得施耐德杯。1928年，维克斯-阿姆斯特朗接管超级马林，但公司仍以自己的名义继续设计和制造飞机。",
+    "reason": "修正航空术语错译：将英文“flying boats”（船身式水上飞机/水上飞船）的误译“飞艇”（airship）更正为“水上飞船”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Supermarine"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

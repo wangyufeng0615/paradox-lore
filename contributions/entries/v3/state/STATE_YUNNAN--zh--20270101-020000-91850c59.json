@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "91850c59-1d74-40a6-9515-961fd40ef93e",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "state",
+    "entry_id": "STATE_YUNNAN",
+    "lang": "zh",
+    "entry_name": "云南",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/state/STATE_YUNNAN"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "云南是中国西南部的内陆山地省份，与缅甸、老挝和越南接壤。滇国兴起于滇池一带，昆明后来得益于连接云南与南亚、东南亚的商路。\n\n1910年，法国修建的铁路从河内经河口通抵昆明，使云南与法属印度支那之间有了铁路联系。1915年，蔡锷宣布云南反对袁世凯称帝，云南由此成为护国战争的基地。\n\n唐继尧接掌云南后，云南正式重新归属中央政府，但保留了省军。1927年，龙云等人迫使唐继尧下台。龙云后来转而支持南京国民政府，同时维护云南的地方自主权。",
+    "suggested_text": "云南是中国西南部的内陆山地省份，与缅甸、老挝和越南接壤。滇国兴起于滇池一带，昆明后来得益于连接云南与南亚、东南亚的商路。\n\n1910年，法国修建的铁路从河内经河口通抵昆明，使云南与法属印度支那之间有了铁路联系。1913年，唐继尧接替奉调入京的蔡锷出任云南都督，执掌云南；1915年12月，潜返昆明的蔡锷与唐继尧等人宣布云南独立，反对袁世凯称帝，云南由此成为护国战争的基地。\n\n战后，唐继尧继续统治云南，云南在名义上重新归属中央政府的同时保留了省军。1927年，龙云等人迫使唐继尧下台。龙云后来转而支持南京国民政府，同时维护云南的地方自主权。",
+    "reason": "修正民国云南时序倒置：唐继尧1913年已接替蔡锷出任云南都督，1915年12月与潜返昆明的蔡锷共同发动护国起义",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tang_Jiyao",
+      "https://en.wikipedia.org/wiki/Cai_E",
+      "https://en.wikipedia.org/wiki/National_Protection_War"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

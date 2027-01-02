@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "f8ea86ad-1098-4be4-85f5-52d4f942d349",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "usa_henry_ford",
+    "lang": "zh",
+    "entry_name": "亨利·福特",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/character/usa_henry_ford"
+  },
+  "change": {
+    "category": "translation",
+    "original_text": "亨利·福特是美国实业家和工程师，1863年7月30日出生于密歇根州格林菲尔德镇的一座农场。他16岁时离家到底特律找工作。\n\n他在1903年创立福特汽车公司，公司于1908年推出了以英文字母表第二十个字母为型号的汽车。福特在1911年获得这款车所用变速机构的专利。1913年，福特汽车公司在高地公园工厂引入移动装配线，使更多美国家庭买得起汽车。",
+    "suggested_text": "亨利·福特是美国实业家和工程师，1863年7月30日出生于密歇根州格林菲尔德镇的一座农场。他16岁时离家到底特律找工作。\n\n他在1903年创立福特汽车公司，公司于1908年推出了T型汽车。福特在1911年获得这款车所用变速机构的专利。1913年，福特汽车公司在高地公园工厂引入移动装配线，使更多美国家庭买得起汽车。",
+    "reason": "修正规避拉丁字母的生硬绕译：将“以英文字母表第二十个字母为型号的汽车”（Model T）改为“T型汽车”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ford_Model_T"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

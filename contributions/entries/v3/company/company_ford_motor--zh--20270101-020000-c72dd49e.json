@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "c72dd49e-f950-4447-8b89-d366084830f7",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_ford_motor",
+    "lang": "zh",
+    "entry_name": "福特汽车公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_ford_motor"
+  },
+  "change": {
+    "category": "translation",
+    "original_text": "福特汽车公司由亨利·福特于1903年在美国密歇根州底特律创立。早期工厂里，每辆车由一小组工人装配，零部件大多由外部供应商制造。\n\n福特于1908年推出梯型车，1913年又在海兰帕克工厂启用移动式装配线。生产效率的提高让中产阶层也买得起汽车，梯型车由此售出数百万辆。\n\n福特在1927年以新款埃型车取代梯型车。公司于1929年同苏联政府签约，协助兴建高尔基汽车厂，把福特的生产方法带到了国外。1932年，福特推出一款搭载八缸发动机的低价车，发动机的两列气缸呈夹角排列，公司的产品线也由此扩大。",
+    "suggested_text": "福特汽车公司由亨利·福特于1903年在美国密歇根州底特律创立。早期工厂里，每辆车由一小组工人装配，零部件大多由外部供应商制造。\n\n福特于1908年推出T型车，1913年又在海兰帕克工厂启用移动式装配线。生产效率的提高让中产阶层也买得起汽车，T型车由此售出数百万辆。\n\n福特在1927年以新款A型车取代T型车。公司于1929年同苏联政府签约，协助兴建高尔基汽车厂，把福特的生产方法带到了国外。1932年，福特推出一款搭载V型八缸发动机的低价车，公司的产品线也由此扩大。",
+    "reason": "修正型号错译与绕译：将“梯型车”“埃型车”及“两列气缸呈夹角排列”规范为“T型车”“A型车”与“V型八缸发动机”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ford_Model_T",
+      "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931932)",
+      "https://en.wikipedia.org/wiki/Ford_flathead_V8_engine"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

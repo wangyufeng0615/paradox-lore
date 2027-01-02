@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "aed95b05-2ac1-410a-a3a8-4af219900293",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_werkspoor",
+    "lang": "zh",
+    "entry_name": "尼德兰机械与铁路设备厂",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_werkspoor"
+  },
+  "change": {
+    "category": "translation",
+    "original_text": "尼德兰机械与铁路设备厂（官方名称为荷兰器械与铁路装备厂）是荷兰的一家机械工厂，厂址位于荷兰省，前身为范·弗利辛根与杜多克·范·希尔公司，后改称皇家蒸汽及其他器械厂。该厂生产铁路车辆、船用蒸汽机和柴油机。1925年，其制造的电力机车在荷属东印度投入运营。1927年，该厂接到专用双翼货运飞机巨无霸号的订单，飞机于1931年交付，由荷兰皇家航空公司运营两年。",
+    "suggested_text": "尼德兰机械与铁路设备厂（荷兰语：Nederlandsche Fabriek van Werktuigen en Spoorwegmaterieel，通称韦克斯普尔／Werkspoor）是荷兰的一家机械工厂，厂址位于荷兰省，前身为范·弗利辛根与杜多克·范·希尔公司，后改称皇家蒸汽及其他器械厂。该厂生产铁路车辆、船用蒸汽机和柴油机。1925年，其制造的电力机车在荷属东印度投入运营。1927年，该厂接到专用双翼货运飞机巨无霸号的订单，飞机于1931年交付，由荷兰皇家航空公司运营两年。",
+    "reason": "消除句首中文重言，保留游戏内标题并补回荷兰语官方全称及通称“韦克斯普尔”（Werkspoor）",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Werkspoor"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

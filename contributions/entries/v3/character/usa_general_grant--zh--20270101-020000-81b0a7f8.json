@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "81b0a7f8-d248-47f6-9c38-65a68b2b528d",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "usa_general_grant",
+    "lang": "zh",
+    "entry_name": "尤利西斯·格兰特",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/character/usa_general_grant"
+  },
+  "change": {
+    "category": "translation",
+    "original_text": "尤利西斯·格兰特是美国将领和总统，1822年生于俄亥俄州。他曾参加美墨战争，1861年重返军队，为联邦作战。\n\n1863年，格兰特攻占维克斯堡，随后哈德逊港守军投降，联邦由此控制了整条密西西比河。格兰特在查塔努加获胜后，亚伯拉罕·林肯任命他统率联邦各支军队。1865年，罗伯特·李在阿波马托克斯法院镇向格兰特投降。\n\n格兰特于1869—1877年担任总统，支持重建和禁止在投票权上实行种族歧视的宪法第十五修正案。为保护非裔美国人的公民权利，他领导的政府起诉了库克卢克斯克兰成员。1873年金融恐慌引发经济衰退，格兰特政府未能遏止这场衰退。",
+    "suggested_text": "尤利西斯·格兰特是美国将领和总统，1822年生于俄亥俄州。他曾参加美墨战争，1861年重返军队，为联邦作战。\n\n1863年，格兰特攻占维克斯堡，随后哈德逊港守军投降，联邦由此控制了整条密西西比河。格兰特在查塔努加获胜后，亚伯拉罕·林肯任命他统率联邦各支军队。1865年，罗伯特·李在阿波马托克斯法院镇向格兰特投降。\n\n格兰特于1869—1877年担任总统，支持重建和禁止在投票权上实行种族歧视的宪法第十五修正案。为保护非裔美国人的公民权利，他领导的政府起诉了三K党成员。1873年金融恐慌引发经济衰退，格兰特政府未能遏止这场衰退。",
+    "reason": "修正专有名词生硬音译：将“Ku Klux Klan”的逐音节音译“库克卢克斯克兰”改为中文通行标准译名“三K党”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ku_Klux_Klan"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

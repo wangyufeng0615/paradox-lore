@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "47ea3c0f-cf27-48a5-ad33-675a74fa83e9",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Peugeot",
+    "lang": "en",
+    "entry_name": "Peugeot",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Peugeot"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Peugeot was founded as a French family manufacturing business in 1810, with roots in Sochaux. In 1858, Émile Peugeot filed for the lion trademark. Armand Peugeot developed the firm’s first steam-powered tricycle, and after an 1886 collaboration with Léon Serpollet, it launched an internal combustion car in 1890 using a Panhard-Daimler engine. Automobiles Peugeot was formally established in 1896, and its cars won the Indianapolis 500 in 1913, 1916, and 1919.",
+    "suggested_text": "Peugeot was founded as a French family manufacturing business in 1810, with roots in Hérimoncourt in the Doubs (the major Sochaux factory opened in 1912). In 1858, Émile Peugeot filed for the lion trademark. Working with Léon Serpollet, Armand Peugeot unveiled the firm’s first steam-powered tricycle at the 1889 Paris Universal Exhibition, and in 1890 launched an internal combustion car using a Panhard-Daimler engine. Automobiles Peugeot was formally established in 1896, and its cars won the Indianapolis 500 in 1913, 1916, and 1919.",
+    "reason": "Fix origins & date: 1810 roots in Hérimoncourt (Sochaux opened 1912); Serpollet steam tricycle debuted 1889",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Peugeot",
+      "https://en.wikipedia.org/wiki/Stellantis_Sochaux_Plant",
+      "https://en.wikipedia.org/wiki/L%C3%A9on_Serpollet"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

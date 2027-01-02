@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "51802d02-afbc-48d3-80e8-d0c295c44f1d",
+  "created_at": "2027-01-01T02:00:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_hofbrauhaus",
+    "lang": "zh",
+    "entry_name": "皇家宫廷啤酒屋",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_hofbrauhaus"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "皇家宫廷啤酒厂是位于德国巴伐利亚慕尼黑的历史悠久的皇家酿酒企业，渊源可追溯至巴伐利亚王国时期。酒厂沿用巴伐利亚公爵威廉五世传承的配方酿造啤酒，旗下运营知名的普拉茨尔宫廷啤酒屋，截至1920年，该场馆已是慕尼黑颇具知名度的大型公共活动场地。",
+    "suggested_text": "皇家宫廷啤酒厂是位于德国巴伐利亚慕尼黑的历史悠久的酿酒企业，渊源可追溯至1589年巴伐利亚公国时期由威廉五世公爵创建的宫廷酒厂。1806年巴伐利亚升格为王国后，酒厂归属巴伐利亚王室，国王路德维希一世于1828年将普拉茨尔宫廷啤酒屋向公众开放；截至1920年，该场馆已是慕尼黑颇具知名度的大型公共活动场地。",
+    "reason": "修正政体年代矛盾：威廉五世公爵1589年建厂时为巴伐利亚公国，1806年才升格为王国（1828年向公众开放）",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hofbr%C3%A4uhaus_am_Platzl",
+      "https://en.wikipedia.org/wiki/Staatliches_Hofbr%C3%A4uhaus_in_M%C3%BCnchen"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}
