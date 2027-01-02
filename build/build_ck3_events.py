@@ -43,7 +43,12 @@ CK3_TRACK_GROUPS = [
 ]
 CK3_TRACK_IDX = {k: i for i, (k, _, _) in enumerate(CK3_TRACK_GROUPS)}
 
-EVENT_FILES_GLOB = "m[1-8]_*.jsonl"
+def _prod_jsonl_files(directory: str) -> list[str]:
+    """Return all production *.jsonl files in directory, skipping dev probe_*.jsonl."""
+    return [
+        fp for fp in sorted(glob.glob(os.path.join(directory, "*.jsonl")))
+        if not os.path.basename(fp).startswith("probe")
+    ]
 BRACKET_RE = re.compile(r"\[([^\]]+)\]")
 CALL_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\(\s*'([^']+)'\s*\)\.([A-Za-z0-9_]+)$")
 TITLE_CALL_RE = re.compile(r"\[GetTitleByKey\(\s*'([^']+)'\s*\)\.[A-Za-z0-9_]+\]")
@@ -215,10 +220,10 @@ def build_ck3_events(
     data_dir = os.path.join(ck3_events_repo, "data")
     langs = GAME_LANGS["ck3"]
 
-    # 1. Load events (m1..m8 only, skipping probe_phase0.jsonl)
+    # 1. Load all production events (m1..m8, v120_*, etc., skipping probe_*.jsonl)
     events = []
     seen_ids = set()
-    for fp in sorted(glob.glob(os.path.join(data_dir, "events", EVENT_FILES_GLOB))):
+    for fp in _prod_jsonl_files(os.path.join(data_dir, "events")):
         with open(fp, encoding="utf-8") as fh:
             for line in fh:
                 line = line.strip()
@@ -235,7 +240,7 @@ def build_ck3_events(
     manifest = json.load(open(os.path.join(data_dir, "artworks_manifest.json"), encoding="utf-8"))
     art_manifest = {row["artwork_id"]: row for row in (manifest.get("artworks") or []) if row.get("artwork_id")}
     art_specs = {}
-    for fp in sorted(glob.glob(os.path.join(data_dir, "artworks", EVENT_FILES_GLOB))):
+    for fp in _prod_jsonl_files(os.path.join(data_dir, "artworks")):
         with open(fp, encoding="utf-8") as fh:
             for line in fh:
                 line = line.strip()
@@ -282,7 +287,7 @@ def build_ck3_events(
         tdir = os.path.join(data_dir, "translations", pdx)
         if not os.path.isdir(tdir):
             continue
-        for fp in sorted(glob.glob(os.path.join(tdir, EVENT_FILES_GLOB))):
+        for fp in _prod_jsonl_files(tdir):
             with open(fp, encoding="utf-8") as fh:
                 for line in fh:
                     line = line.strip()
@@ -455,7 +460,12 @@ def build_ck3_events(
             (ev.get("historical_info") or {}).get("en") or "",
         ])
         rel_titles = []
-        for tid in list(trig.get("titles") or []) + TITLE_CALL_RE.findall(en_blob):
+        extra_trig_titles = list(trig.get("titles") or []) + list(trig.get("titles_at_war") or []) + list(trig.get("all_titles_exist") or [])
+        if trig.get("title_holder_at_war"):
+            extra_trig_titles.append(trig["title_holder_at_war"])
+        if isinstance(trig.get("title_controls_county"), list):
+            extra_trig_titles.extend(trig["title_controls_county"])
+        for tid in extra_trig_titles + TITLE_CALL_RE.findall(en_blob):
             tk = title_kind_by_id.get(tid)
             if tk and (tk, tid) in entry_names and tid not in rel_titles:
                 rel_titles.append(tid)

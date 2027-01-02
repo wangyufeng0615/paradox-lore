@@ -35,7 +35,7 @@ class Ck3EventsBuildTests(unittest.TestCase):
         for fp in sorted(glob.glob(str(meta_dir / "*.json"))):
             with open(fp, encoding="utf-8") as fh:
                 metas.update(json.load(fh))
-        self.assertEqual(len(metas), 1260, f"Expected 1,260 CK3 events, found {len(metas)}")
+        self.assertEqual(len(metas), 1306, f"Expected 1,306 CK3 events, found {len(metas)}")
 
         for key, meta in metas.items():
             self.assertEqual(meta["mod"], "3865758641", key)
@@ -51,7 +51,7 @@ class Ck3EventsBuildTests(unittest.TestCase):
             for fp in sorted(glob.glob(str(tx_dir / "*.json"))):
                 with open(fp, encoding="utf-8") as fh:
                     txs.update(json.load(fh))
-            self.assertEqual(len(txs), 1260, f"CK3 events tx count mismatch for {lang}")
+            self.assertEqual(len(txs), 1306, f"CK3 events tx count mismatch for {lang}")
             for key, row in txs.items():
                 title, body, extra = row
                 self.assertTrue(title, f"Empty title {key} ({lang})")
@@ -71,6 +71,10 @@ class Ck3EventsBuildTests(unittest.TestCase):
         chain_meta = metas["event:ck3he_global_chains.0001"]
         chain_rel = dict(chain_meta.get("r") or {}).get("event_chain") or []
         self.assertEqual(len(chain_rel), 3)
+        v120_chain = metas["event:ck3he_v120_a.0001"]
+        v120_chain_rel = dict(v120_chain.get("r") or {}).get("event_chain") or []
+        self.assertEqual(len(v120_chain_rel), 5)
+        self.assertIn("event:ck3he_v120_b.0022", metas)
 
 
 if __name__ == "__main__":

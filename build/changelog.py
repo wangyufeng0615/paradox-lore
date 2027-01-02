@@ -30,6 +30,7 @@ REPOS = {
     "eu5-descriptions-expanded": {"game": "eu5", "kind": None, "files": ["data/entries.jsonl"], "en": "en", "zh": "zh"},
     "eu4-province-descriptions": {"game": "eu4", "kind": "province", "files": ["data/entries.jsonl", "data/wonders.jsonl"], "en": "en", "zh": "zh"},
     "ck3-descriptions-expanded": {"game": "ck3", "kind": None, "files": ["data/entries.jsonl"], "en": "en", "zh": "zh"},
+    "ck3-historical-echoes": {"game": "ck3", "kind": "event", "files": ["data/events/"], "en": "en", "zh": "zh"},
     "v3-descriptions-expanded": {"game": "v3", "kind": None, "files": ["data/entries.jsonl"], "en": "en", "zh": "zh"},
 }
 PREFIX = {"lde_ctry_": "country", "lde_cult_": "culture", "lde_dyn_": "dynasty"}
@@ -64,7 +65,22 @@ def unescape(v):
     return v.replace('\\n', "\n").replace('\\"', '"')
 
 
-def snapshot(repo, ref):
+CK3_BRACKET_RE = re.compile(r"\[([A-Za-z_][A-Za-z0-9_]*)\(\s*'([^']+)'\s*\)\.[A-Za-z0-9_]+\]")
+
+def _clean_ck3_event_text(raw, lang, names):
+    if not raw:
+        return ""
+    s = re.sub(r"#[A-Za-z0-9_]+\s*", "", raw).replace("#!", "")
+    def repl(m):
+        key = m.group(2)
+        for k in ("hegemony", "empire", "titular_empire", "kingdom", "titular_kingdom", "duchy", "titular_duchy", "county", "barony", "culture", "heritage", "language", "holy_site"):
+            nm = names.get(("ck3", k, key))
+            if nm and nm.get(lang):
+                return nm[lang]
+        return re.sub(r"^(?:[hbdkce]_|heritage_|language_|faith_|religion_)", "", key).replace("_", " ").title()
+    return re.sub(r" {2,}", " ", CK3_BRACKET_RE.sub(repl, s)).strip()
+
+def snapshot(repo, ref, names=None):
     """{(kind, id): {"en": text, "zh": text}}"""
     rows = {}
     if repo.startswith("steam-"):
@@ -92,18 +108,29 @@ def snapshot(repo, ref):
         return rows
     cfg = REPOS[repo]
     for fspec in cfg["files"]:
-        paths = [p for p in git(rdir, "ls-tree", "-r", "--name-only", ref, fspec).split() if p.endswith(".jsonl")]
+        paths = [p for p in git(rdir, "ls-tree", "-r", "--name-only", ref, fspec).split() if p.endswith(".jsonl") and not os.path.basename(p).startswith("probe")]
         for p in paths:
             for line in git(rdir, "show", f"{ref}:{p}").splitlines():
                 if not line.strip():
                     continue
                 d = json.loads(line)
-                if p.endswith("wonders.jsonl"):
+                if repo == "ck3-historical-echoes":
+                    kind, eid = "event", str(d["id"])
+                    desc = d.get("desc") or {}
+                    hist = d.get("historical_info") or {}
+                    en_raw = "\n\n".join(x for x in (desc.get("en") or "", hist.get("en") or "") if x)
+                    zh_raw = "\n\n".join(x for x in (desc.get("zh") or "", hist.get("zh") or "") if x)
+                    rows[(kind, eid)] = {
+                        "en": _clean_ck3_event_text(en_raw, "en", names or {}),
+                        "zh": _clean_ck3_event_text(zh_raw, "zh", names or {}),
+                    }
+                elif p.endswith("wonders.jsonl"):
                     kind, eid = "wonder", str(d.get("key") or d.get("id"))
+                    rows[(kind, eid)] = {"en": d.get(cfg["en"]) or "", "zh": d.get(cfg["zh"]) or ""}
                 else:
                     kind = cfg["kind"] or d.get("kind")
                     eid = str(d["id"])
-                rows[(kind, eid)] = {"en": d.get(cfg["en"]) or "", "zh": d.get(cfg["zh"]) or ""}
+                    rows[(kind, eid)] = {"en": d.get(cfg["en"]) or "", "zh": d.get(cfg["zh"]) or ""}
     return rows
 
 
@@ -197,6 +224,11 @@ def load_all_names():
         for k, rows in obj.items():
             for r in rows:
                 out[(g, k, r[0])] = {"en": r[1], "zh": r[2]}
+    ck3_ev_path = os.path.join(data_dir, "idx-ck3-events.json")
+    if os.path.exists(ck3_ev_path):
+        obj = json.load(open(ck3_ev_path, encoding="utf-8"))
+        for r in obj.get("rows") or []:
+            out[("ck3", "event", r[0])] = {"en": r[1], "zh": r[2]}
     return out
 
 
@@ -234,7 +266,7 @@ def main():
         if e.get("from"):
             for ref in (e["from"], e["to"]):
                 if (e["repo"], ref) not in cache:
-                    cache[(e["repo"], ref)] = snapshot(e["repo"], ref)
+                    cache[(e["repo"], ref)] = snapshot(e["repo"], ref, NAMES)
             old, new = cache[(e["repo"], e["from"])], cache[(e["repo"], e["to"])]
             rows = []
             for (kind, i), n in new.items():
