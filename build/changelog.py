@@ -15,6 +15,7 @@ from urllib.parse import quote
 
 import yaml
 
+from build_eu5_events import PILLAR_NAMESPACE
 from i18n import GAMES, MODS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +30,7 @@ REPOS = {
     "eu5-location-descriptions": {"game": "eu5", "kind": "location", "files": ["data/descriptions/"], "en": "english", "zh": "simp_chinese"},
     "eu5-character-descriptions": {"game": "eu5", "kind": "character", "files": ["data/bios.jsonl"], "en": "en", "zh": "zh"},
     "eu5-descriptions-expanded": {"game": "eu5", "kind": None, "files": ["data/entries.jsonl"], "en": "en", "zh": "zh"},
+    "eu5-more-historical-events": {"game": "eu5", "kind": "event", "files": ["data/events/"], "en": "en", "zh": "zh"},
     "eu4-province-descriptions": {"game": "eu4", "kind": "province", "files": ["data/entries.jsonl", "data/wonders.jsonl"], "en": "en", "zh": "zh"},
     "ck3-descriptions-expanded": {"game": "ck3", "kind": None, "files": ["data/entries.jsonl"], "en": "en", "zh": "zh"},
     "ck3-historical-echoes": {"game": "ck3", "kind": "event", "files": ["data/events/"], "en": "en", "zh": "zh"},
@@ -111,6 +113,30 @@ def snapshot(repo, ref, names=None):
         return rows
     cfg = REPOS.get(repo)
     if not cfg:
+        return rows
+    if repo == "eu5-more-historical-events":
+        for fspec in cfg["files"]:
+            paths = [p for p in git(rdir, "ls-tree", "-r", "--name-only", ref, fspec).split() if p.endswith(".json")]
+            for fp in paths:
+                doc = json.loads(git(rdir, "show", f"{ref}:{fp}"))
+                file_pillar = doc.get("pillar")
+                for ev in doc.get("events") or []:
+                    pillar = ev.get("pillar") or file_pillar
+                    ns = PILLAR_NAMESPACE.get(pillar)
+                    if not ns or ev.get("numeric_id") is None:
+                        continue
+                    eid = f"{ns}.{ev['numeric_id']}"
+                    en_parts = [ev.get("desc_en") or "", ev.get("historical_info_en") or ""]
+                    zh_parts = [ev.get("desc_zh") or "", ev.get("historical_info_zh") or ""]
+                    for opt in ev.get("options") or []:
+                        if opt.get("tooltip_en"):
+                            en_parts.append(opt["tooltip_en"])
+                        if opt.get("tooltip_zh"):
+                            zh_parts.append(opt["tooltip_zh"])
+                    rows[("event", eid)] = {
+                        "en": "\n\n".join(x for x in en_parts if x),
+                        "zh": "\n\n".join(x for x in zh_parts if x),
+                    }
         return rows
     if cfg.get("kind") == "fix":
         for fspec in cfg["files"]:
@@ -237,6 +263,8 @@ def load_all_names():
     for k, rows in eu5["entries"].items():
         for r in rows:
             out[("eu5", k, r[0])] = {"en": r[1], "zh": r[2]}
+    for r in (eu5.get("events") or {}).get("rows") or []:
+        out[("eu5", "event", r[0])] = {"en": r[1], "zh": r[2]}
     for g, fn in (("eu4", "idx-eu4.json"), ("ck3", "idx-ck3.json"), ("v3", "idx-v3.json")):
         obj = json.load(open(os.path.join(data_dir, fn), encoding="utf-8"))
         for k, rows in obj.items():
