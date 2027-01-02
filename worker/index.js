@@ -11,7 +11,7 @@ import { BUILD } from './build-info.js'
 import { pickCoordinates, pickLocation } from './map-pick.js'
 import { LOC_POS_SHARDS } from '../web/src/map-data.js'
 import { handleSuggestionsApi } from './suggestions.js'
-import { communityPageHtml, communityMarkdown, communityJsonLd, normalizeCommunityData, communityStats } from './community-page.js'
+import { COMMUNITY_FILTER_GAMES, communityPageHtml, communityMarkdown, communityJsonLd, normalizeCommunityData, communityStats } from './community-page.js'
 import {
   SITE, CK3_EVENTS_MOD_ID, CK3_FIXES_MOD_ID, EU5_FIXES_MOD_ID, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
   ui, communityUi, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName, gameKinds, modKinds,
@@ -1659,7 +1659,8 @@ async function handle(req, env, ctx) {
   }
   if (parts[0] === 'community' && parts.length === 1) {
     const asMd = !isFrag && wantsMarkdown(req)
-    const activeGame = url.searchParams.get('game') || ''
+    const rawGame = url.searchParams.get('game') || ''
+    const activeGame = COMMUNITY_FILTER_GAMES.includes(rawGame) ? rawGame : ''
     return respond(req, env, ctx, async () => {
       const raw = await communityData(env, origin)
       if (!raw) return notFound(env, origin, lang, isFrag)
@@ -1682,7 +1683,7 @@ async function handle(req, env, ctx) {
           md: mdUrl, ogType: 'website',
         }), page,
       }), 200, { lang, varyAccept: true, extraLinks: [`<${mdUrl}>; rel="alternate"; type="text/markdown"`] })
-    }, { variant: asMd ? 'md' : '', varyAccept: !isFrag })
+    }, { variant: asMd ? 'md' : (activeGame ? `game-${activeGame}` : ''), varyAccept: !isFrag })
   }
 
   // 5. 旧 EU5 无前缀链接 301 永久重定向至 /{lang}/eu5/...（零断链；旧 he_* 事件一步直跳至 mhe_*）

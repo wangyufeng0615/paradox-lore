@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { LANG_CODES, LANG_MAP, COMMUNITY_UI, communityUi, communityPath, bucketOf, entryKey, fnv } from '../web/src/shared.js'
+import { LANG_CODES, LANG_MAP, COMMUNITY_UI, ui, communityUi, communityPath, bucketOf, entryKey, fnv } from '../web/src/shared.js'
 import { BUILD } from '../worker/build-info.js'
 import worker from '../worker/index.js'
 import { communityPageHtml, communityMarkdown, normalizeCommunityData, safeExternalUrl, safeAvatarPath } from '../worker/community-page.js'
@@ -57,6 +57,8 @@ test('all 11 UI languages have localized COMMUNITY_UI copy with zero em-dashes a
     const s = ct.stat(30, 8)
     assert.ok(!EM_DASH_RE.test(d), `Em-dash in COMMUNITY_UI.${lang}.desc: ${d}`)
     assert.ok(!EM_DASH_RE.test(s), `Em-dash in COMMUNITY_UI.${lang}.stat: ${s}`)
+    const btnLabel = ui(lang).editEntryBtn
+    assert.ok(ct.inviteText.includes(btnLabel), `COMMUNITY_UI.${lang}.inviteText must quote exact editEntryBtn (${btnLabel}): ${ct.inviteText}`)
   }
   assert.equal(communityPath('zh'), '/zh/community')
   assert.equal(communityPath('en'), '/en/community')
@@ -146,6 +148,42 @@ test('soft navigation (?frag=1), markdown (/.md & Accept), and /community redire
   )
   assert.equal(redirRes.status, 302)
   assert.equal(redirRes.headers.get('location'), '/zh/community')
+})
+
+test('/{lang}/community?game=<g> isolates edge cache keys without poisoning bare /{lang}/community', async () => {
+  const raw = loadCommunityJson()
+  const env = makeMockEnv(raw)
+  const store = new Map()
+  globalThis.caches = {
+    default: {
+      match: async (req) => store.get(req.url)?.clone(),
+      put: async (req, res) => { store.set(req.url, res.clone()) },
+    },
+  }
+  const ctx = { waitUntil(p) { return p } }
+
+  const rCk3 = await worker.fetch(new Request('https://lore.wangyufeng.org/zh/community?game=ck3'), env, ctx)
+  assert.equal(rCk3.status, 200)
+  assert.ok((await rCk3.text()).includes('data-cw-init="ck3"'))
+
+  // Bare /zh/community MUST NOT inherit ck3 from cache
+  const rBase = await worker.fetch(new Request('https://lore.wangyufeng.org/zh/community'), env, ctx)
+  assert.equal(rBase.status, 200)
+  assert.equal(rBase.headers.get('x-cache'), 'MISS')
+  assert.ok((await rBase.text()).includes('data-cw-init="all"'))
+
+  // Invalid game param falls back cleanly to base cache key (bounded cardinality)
+  const rBad = await worker.fetch(new Request('https://lore.wangyufeng.org/zh/community?game=invalid_xyz'), env, ctx)
+  assert.equal(rBad.status, 200)
+  assert.equal(rBad.headers.get('x-cache'), 'HIT')
+  assert.ok((await rBad.text()).includes('data-cw-init="all"'))
+  assert.equal(store.size, 2)
+})
+
+test('scripts/finalize.mjs hashes worker/community-page.js and configures /avatars/* headers', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'scripts', 'finalize.mjs'), 'utf8')
+  assert.ok(src.includes('../worker/community-page.js'), 'finalize.mjs must hash worker/community-page.js')
+  assert.ok(src.includes('/avatars/*'), 'finalize.mjs must configure /avatars/* static headers')
 })
 
 test('XSS payloads and unsafe URLs/avatars are strictly escaped or rejected', () => {

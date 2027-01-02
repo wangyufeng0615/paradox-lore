@@ -195,6 +195,10 @@ class CommunityWallParityTests(unittest.TestCase):
 
         v3_cr = index_for("v3")
         self.assertIn("Schimotzki", v3_cr.get(("company", "company_Chongqing"), []))
+        self.assertIn("Schimotzki", v3_cr.get(("company", "company_Peugeot"), []))
+        self.assertIn("Schimotzki", v3_cr.get(("state", "STATE_YUNNAN"), []))
+        schi_total = sum(len(it["entries"]) for it in self.by_name["Schimotzki"]["items"])
+        self.assertEqual(schi_total, 57)
 
         eu5_cr = index_for("eu5")
         self.assertIn("江澤にこ", eu5_cr.get(("location", "ligurian_sea_location_1"), []))
