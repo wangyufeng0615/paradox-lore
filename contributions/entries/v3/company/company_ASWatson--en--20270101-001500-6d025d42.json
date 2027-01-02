@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "6d025d42-b4e6-42e3-8269-6265b4d24b89",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_ASWatson",
+    "lang": "en",
+    "entry_name": "AS Watson",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_ASWatson"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "AS Watson traces its origins to the Canton Dispensary and Soda Water Establishment, founded in Guangzhou in 1828 to provide free medical care. It moved to Hong Kong in 1843 and became the Hong Kong Dispensary; Dr Alexander Skirving Watson joined in 1858. From 1871 it traded as A.S. Watson and Company. By 1886 it had built its first Hong Kong factory and become a limited company; by 1895 it operated thirty-five stores and produced three hundred dispensary, toiletry and perfumery lines. Watsons Water began in 1903.",
+    "suggested_text": "AS Watson traces its origins to the Canton Dispensary established in Guangzhou in 1828 and the Hong Kong Dispensary opened in 1841. Scottish physician Dr. Thomas Boswell Watson acquired a stake in the Hong Kong Dispensary in 1856, and in 1858 his nephew, British pharmacist Alexander Skirving Watson, joined to manage the business.\n\nFrom 1871 it traded formally as A.S. Watson & Company. By 1886 it had built its first Hong Kong factory and incorporated as a limited company; by 1895 it operated thirty-five stores and produced three hundred dispensary, toiletry, and perfumery lines. Watsons Water began in 1903.",
+    "reason": "Correct title of Alexander Skirving Watson from 'Dr' to British pharmacist (his uncle, Dr. Thomas Boswell Watson, was the physician who bought a stake in the Hong Kong Dispensary in 1856)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/AS_Watson",
+      "https://zh.wikipedia.org/wiki/%E5%B1%88%E8%87%A3%E6%B0%8F%E9%9B%86%E5%9B%A2"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

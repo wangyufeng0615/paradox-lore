@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "bd01fdda-290c-42ef-85e3-1f47db8f2070",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "CHI_zizhen_gong",
+    "lang": "zh",
+    "entry_name": "自珍·龚",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/character/CHI_zizhen_gong"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "龚自珍1792年生于浙江杭州仁和书香官宦之家，六岁随父母迁居北京，随外祖父段玉裁治汉代古文经，后又从刘逢禄研习今文经并接触天台佛学。1821年他中举人，屡试不第后于1829年方得进士，因名次靠后无缘翰林院，仕途最高只至1837年礼部主官。\n\n这位诗人兼书法家以《公羊传》盛衰循环之说针砭时弊，1830年与同道结社倡议变法，痛陈精神根基丧失为最大隐患，亦警醒北防沙俄、东防日本。他性情狂放，好赌违礼且不敬长辈，禁烟一事上深交林则徐，建言加固东南海防以御英舰。1839年他心灰意冷辞官，欲寄情佛门却难舍家国，1841年去世，其著述预示并影响了晚清近代化潮流。",
+    "suggested_text": "龚自珍1792年生于浙江杭州仁和书香官宦之家，自幼随父母迁居北京，随外祖父段玉裁治汉代古文经学，后又从刘逢禄研习今文经学并接触天台佛学。1818年他中浙江乡试举人，屡试不第后于1829年方中进士，因殿试名次靠后无缘翰林院，历任内阁中书、宗人府主事，1837年改任礼部主事，终生未跻身高官。\n\n这位诗人兼思想家以《公羊传》通经致用之说针砭时弊，1830年与同道结社倡议变法，痛陈人才凋敝与社会危机，亦警醒北防沙俄、东防日本。他性情狂放不羁，禁烟一事上深交林则徐并建言整饬海防。1839年他辞官南归，沿途作《己亥杂诗》，1841年去世，其著述深刻启迪了晚清变法维新思潮。",
+    "reason": "修正两处史实错误：龚自珍中举年份实为1818年（非1821年），1837年所任系礼部主事（六品司官）而非“礼部主官”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gong_Zizhen",
+      "https://zh.wikipedia.org/wiki/%E9%BE%9A%E8%87%AA%E7%8F%8D"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

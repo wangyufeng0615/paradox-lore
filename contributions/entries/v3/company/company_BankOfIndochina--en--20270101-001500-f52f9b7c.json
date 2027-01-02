@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "f52f9b7c-893c-4b8a-a15c-83aca38e8bcc",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_BankOfIndochina",
+    "lang": "en",
+    "entry_name": "Banque de l'Indochine",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_BankOfIndochina"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "The Banque de l'Indochine, known in China as the Banque de l'Orient, was created in Paris in 1875 to finance French colonial development in Asia. It acted as a bank of issue in French Indochina and held many functions of a central bank there. It also supported French-backed ventures in China and Siam. Its Shanghai branch building on the Bund was constructed between 1911 and 1914 with wholly French capital.",
+    "suggested_text": "The Banque de l'Indochine, known in Chinese as Dongfang Huili Yinhang (literally the Oriental Exchange Bank), was created in Paris in 1875 to finance French colonial development in Asia. It acted as a bank of issue in French Indochina and held many functions of a central bank there. It also supported French-backed ventures in China and Siam. Its Shanghai branch building on the Bund was constructed between 1911 and 1914 with wholly French capital.",
+    "reason": "Remove erroneous French alias 'Banque de l'Orient' (a separate 1904 Greek bank); clarify its Chinese name Dongfang Huili Yinhang while its French name remained Banque de l'Indochine",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Banque_de_l%27Indochine",
+      "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E6%B1%87%E7%90%86%E9%93%B6%E8%A1%8C"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

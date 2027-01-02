@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "ca26c2a9-93c3-4651-8594-a226e9cdb3a6",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Chohung_Bank",
+    "lang": "zh",
+    "entry_name": "朝兴银行",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Chohung_Bank"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "朝兴银行的前身可追溯至1897年在汉城创立的汉城银行，该行常被称为韩国第一家银行。另一支源自1906年，由一批韩国地主创办韩一银行，其名称意为韩日银行。该行在日本殖民时期经历重组，吸收湖西银行，并于1931年更名为东一银行。这些以汉城为基地的银行业务构成了朝兴银行在1936年前的身份基础。",
+    "suggested_text": "朝兴银行的前身可追溯至1897年在汉城创立的汉城银行，该行常被称为朝鲜半岛最早的近代民族商业银行。另一支脉源自1906年5月由韩国实业家与地主共同创办的民族资本银行韩一银行（韓一銀行）。\n\n在日本殖民统治时期，韩一银行历经整并，于1930年11月合并湖西银行，并于1931年正式更名为东一银行。汉城银行与东一银行两支以汉城为基地的银行业务，构成了日后合并组建朝兴银行在1936年前的历史根基。",
+    "reason": "修正将1906年民族资本银行“韩一银行（韓一銀行）”误解为“韩日银行”的错误，并厘清1930年11月合并湖西银行、1931年更名东一银行的沿革",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chohung_Bank",
+      "https://ko.wikipedia.org/wiki/%EC%A1%B0%ED%9D%A5%EC%9D%80%ED%96%89",
+      "https://zh.wikipedia.org/wiki/%E6%9C%9D%E8%88%88%E9%8A%80%E8%A1%8C"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

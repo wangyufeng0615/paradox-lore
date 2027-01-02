@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "08b1168f-edaf-4632-8141-d225f954160b",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "JAP_kodama_gentaro",
+    "lang": "en",
+    "entry_name": "Gentarō Kodama",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/character/JAP_kodama_gentaro"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Gentarō Kodama was a famed general of the Russo-Japanese War who held the title of viscount. His house stood closely bound to Meiji Japan’s ruling elite: his eldest son, Hideo Kodama, born in Yamaguchi Prefecture in 1876, studied law at Tokyo Imperial University, entered the Finance Ministry in 1900, and married Prime Minister Masatake Terauchi’s daughter.\n\nDuring the Russo-Japanese War, Hideo served at Imperial General Headquarters on the Liaodong Peninsula, linking Tokyo’s civilian government to the armies in Manchuria. Gentarō died in 1906, passing the viscountcy and a House of Peers seat to his heir. Upon Hideo’s petition, the Meiji Emperor elevated him to count in 1907 in recognition of Gentarō’s service, securing the family’s influence across Korea, Kwantung, and Tokyo’s cabinets.",
+    "suggested_text": "Gentarō Kodama was a prominent Imperial Japanese Army general and Meiji statesman born in 1852 to a samurai family in Tokuyama Domain, Suō Province (modern Yamaguchi Prefecture). A veteran of the Boshin War and the Satsuma Rebellion, he played a central role in modernizing the Japanese army alongside German adviser Klemens Meckel before touring Europe in 1891–1892 to study Western military systems.\n\nFrom 1898 to 1906 Kodama served as the fourth Governor-General of Taiwan, partnering with civil administrator Gotō Shinpei to overhaul colonial administration, finance, and infrastructure while also holding cabinet posts including Minister of the Army and Minister of Home Affairs. Stepping down from the cabinet in 1903 to become Vice Chief of the General Staff, he served as Chief of Staff of the Manchurian Army during the Russo-Japanese War of 1904–1905 and directed operational planning at major battles such as Mukden. Appointed Chief of the Army General Staff in 1906, he died later that year as a viscount.",
+    "reason": "Fix biographical mix-up: the existing text describes his eldest son Hideo Kodama instead of Gentarō Kodama himself",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kodama_Gentar%C5%8D",
+      "https://zh.wikipedia.org/wiki/%E5%85%92%E7%8E%89%E6%BA%90%E5%A4%AA%E9%83%8E"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

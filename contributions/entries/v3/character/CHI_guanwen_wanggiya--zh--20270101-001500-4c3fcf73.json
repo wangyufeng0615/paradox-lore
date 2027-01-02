@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "4c3fcf73-4fc1-4f47-84c0-bd9127ef5566",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "CHI_guanwen_wanggiya",
+    "lang": "zh",
+    "entry_name": "官文·王佳",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/character/CHI_guanwen_wanggiya"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "官文，字秀峰，1798年生于满洲王佳氏，历任晚清军政要职，官至内阁大臣，并出任湖广总督与直隶总督、兼统中原军团。太平天国起事席卷国内之际，他于1856年临危受命出任湖广总督；此前已有两任前任战死沙场、另一任自尽身亡，足见彼时局势凶险。\n\n内战期间，官文募集绿营兵有效对抗太平军，在中原统率六十万绿营大军。他与左宗棠、李鸿章等重臣携手稳固清廷秩序，向以战略眼光与行政才干著称，为日后开启“同治中兴”奠定局面。1871年官文辞世，作为危机中力稳清室大局的满洲重臣，其声名亦与中兴将相并垂。",
+    "suggested_text": "官文，字秀峰，1798年生于满洲正白旗王佳氏，历任晚清军政要职，官至文华殿大学士，先后出任湖广总督并署理直隶总督。太平天国战事席卷长江中游之际，他于1855年由荆州将军升任湖广总督并授钦差大臣，接掌历经多次败绩的动荡危局。\n\n任湖广总督十余年间，官文善于调和满汉关系，推心倚重湖北巡抚胡林翼并放手由其统筹军政粮饷，时人以“官胡”并称，使湖北成为曾国藩湘军东征天京的稳固后方基地。太平天国平定后，官文获封一等果威伯；1866年底卸任湖广总督，1867年署理直隶总督，1871年病逝，谥文恭。",
+    "reason": "修正湖广总督任期始于1855年（非1856年），移除夸大失实的“在中原统率六十万绿营大军”表述，补正其与湖北巡抚胡林翼密切协作（官胡并称）的真实史实",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Guanwen",
+      "https://zh.wikipedia.org/wiki/%E5%AE%98%E6%96%87"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

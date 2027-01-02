@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "b125450a-ed4a-42c5-b111-fa9f2e939972",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_ASWatson",
+    "lang": "zh",
+    "entry_name": "屈臣氏",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_ASWatson"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "屈臣氏源于1828年在广州创办的广东大药房及汽水厂，最初为贫苦民众提供免费医疗服务。1843年迁往香港并改称香港大药房；亚历山大·斯克林·沃森医生于1858年加入。自1871年起，公司以沃森公司名义经营。到1886年，它已在香港建成首家工厂并注册为有限公司；到1895年，公司经营三十五家门店，生产三百种药房、化妆及香水产品。屈臣氏蒸馏水业务始于1903年。",
+    "suggested_text": "屈臣氏的渊源可追溯至1828年在广州创办的广东大药房及1841年在香港开设的香港大药房。1856年，苏格兰医生托马斯·博斯韦尔·沃森（Thomas Boswell Watson）入股香港大药房，并于1858年延请其侄、英国药剂师亚历山大·斯克文·沃森（Alexander Skirving Watson，旧译屈臣）来港主持药房业务。\n\n自1871年起，公司正式以屈臣氏公司（A.S. Watson & Company）名义经营。至1886年，公司已在香港建厂并注册为有限公司；到1895年经营三十五家门店，产销三百余种药房、化妆及香水产品，并于1903年推出屈臣氏蒸馏水。",
+    "reason": "修正亚历山大·斯克文·沃森（屈臣）为药剂师而非医生（其叔父托马斯·沃森才是医生），并将“沃森公司”规范为中文通行商号“屈臣氏公司（屈臣氏大药房）”",
+    "sources": [
+      "https://en.wikipedia.org/wiki/AS_Watson",
+      "https://zh.wikipedia.org/wiki/%E5%B1%88%E8%87%A3%E6%B0%8F%E9%9B%86%E5%9B%A2"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

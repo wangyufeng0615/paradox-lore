@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "c12fcc1b-97da-49a9-9e64-07fbb657c5b5",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "CHI_zizhen_gong",
+    "lang": "en",
+    "entry_name": "Zizhen Gong",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/character/CHI_zizhen_gong"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "From a distinguished official family near Hangzhou, Gong Zizhen, born in 1792, moved to Beijing as a child, studying Han classics under his grandfather Duan Yucai alongside new text scholarship and Buddhism. He won the Juren degree in 1821 and the Jinshi in 1829, though ranked too low for the Hanlin Academy. By 1837 he was a chief official on the Board of Rites.\n\nDrawing on the Gongyang Zhuan, this poet, calligrapher, and eccentric joined a reformist club in 1830, warning of spiritual decay plus Russian and Japanese threats. Defying ritual and elders, he advised Lin Zexu to fortify the southern coasts against British warships. Disillusioned, he resigned in 1839, sought solace in Buddhism without shedding his passion for the nation, and died in 1841, heralding late Qing modernization.",
+    "suggested_text": "From a distinguished official family in Renhe near Hangzhou, Gong Zizhen, born in 1792, moved to Beijing as a child, studying Han classical philology under his maternal grandfather Duan Yucai alongside New Text scholarship under Liu Fenglu and Tiantai Buddhism. He earned the juren degree in 1818 and the jinshi in 1829, though ranked too low for the Hanlin Academy; his official career peaked in mid-level clerical posts, including secretary (zhushi) in the Board of Rites in 1837.\n\nDrawing on the Gongyang Zhuan to criticize dynastic decay, this poet and thinker joined a reform-minded circle in 1830, warning of institutional stagnation as well as Russian and Japanese threats. Unconventional and outspoken, he corresponded with Lin Zexu during the opium crisis and urged stronger coastal defenses. Disillusioned, he resigned in 1839, composed his famous Jihai Zashi poems on his journey south, and died in 1841, leaving writings that inspired late Qing reformers.",
+    "reason": "Fix three errors: Gong Zizhen earned his juren degree in 1818 (not 1821), served in 1837 as a junior sixth-rank secretary (zhushi) in the Board of Rites rather than 'chief official', and Duan Yucai was his maternal grandfather",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gong_Zizhen",
+      "https://zh.wikipedia.org/wiki/%E9%BE%9A%E8%87%AA%E7%8F%8D"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "24c47e79-68de-4849-9002-b1ba60033f05",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Charoen",
+    "lang": "en",
+    "entry_name": "Charoen Pokphand",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Charoen"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Charoen Pokphand originated in Bangkok in 1921, when Chinese immigrant brothers Chia Ek Chor and Chia Jin Chor opened a small seed shop called Chia Tai Chung. The business imported seeds and vegetables from China and exported pigs and eggs to nearby ports in Hong Kong, Singapore, Kuala Lumpur, and Taipei. During its early years it remained a modest trading firm, experimenting with products and markets before specializing later in animal feed, poultry, and integrated agribusiness. By the 1930s, its founding trade in seeds and farm produce had laid the basis for later growth.",
+    "suggested_text": "Charoen Pokphand originated in Bangkok in 1921, when Chinese immigrant brothers Chia Ek Chor and Chia Seow Whooy from Shantou, Guangdong, opened a small seed shop called Chia Tai Chung in Bangkok’s Chinatown. The shop imported vegetable seeds from China and exported pigs and eggs to regional ports such as Hong Kong and Singapore.\n\nDuring its early years it remained a modest agricultural trading firm, experimenting with products and markets before expanding later into animal feed, poultry, and integrated agribusiness. By the 1930s, its founding trade in seeds and farm produce had laid the basis for later growth.",
+    "reason": "Correct co-founder name from erroneous 'Chia Jin Chor' to Chia Seow Whooy (younger brother of Chia Ek Chor)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Charoen_Pokphand",
+      "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%A4%A7%E9%9B%86%E5%9B%A2"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

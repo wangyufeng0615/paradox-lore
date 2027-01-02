@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "b9425290-93b8-4e43-b0d2-8e466dfa2d1b",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Chohung_Bank",
+    "lang": "en",
+    "entry_name": "Jusighoesa joheung-eunhaeng",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Chohung_Bank"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "The institution later known as Chohung Bank traced its origins to Hanseong Bank, founded in Seoul in 1897 and often described as Korea’s first bank. A second strand began in 1906, when a group of Korean landowners created Hanil Bank, meaning Korean-Japanese Bank. It underwent restructuring during the Japanese colonial period, absorbed Hoseo Bank, and was renamed Dong-il Bank in 1931. These Seoul-based Banking operations formed the pre-1936 foundation of the Chohung Bank identity.",
+    "suggested_text": "The institution later known as Chohung Bank traced its origins to Hanseong Bank, founded in Seoul in 1897 and widely regarded as Korea’s earliest modern domestic commercial bank. A second lineage began in May 1906, when Korean entrepreneurs and landowners established the native-capital Hanil Bank (韓一銀行).\n\nUnder Japanese colonial rule, Hanil Bank underwent consolidation, merging with Hoseo Bank in November 1930 and formally renaming itself Dong-il Bank in 1931. These two Seoul-based banking lineages formed the pre-1936 foundation of the later Chohung Bank.",
+    "reason": "Remove erroneous gloss of 1906 Hanil Bank (韓一銀行) as 'Korean-Japanese Bank' and clarify its November 1930 merger with Hoseo Bank and 1931 renaming to Dong-il Bank",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chohung_Bank",
+      "https://ko.wikipedia.org/wiki/%EC%A1%B0%ED%9D%A5%EC%9D%80%ED%96%89"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

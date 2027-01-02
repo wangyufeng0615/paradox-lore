@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "35340d75-000f-4fd3-b74e-60e1a1681641",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Churin",
+    "lang": "en",
+    "entry_name": "Churin & Co.",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Churin"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Churin & Co. was founded in Harbin in 1867 and grew into the city's leading department store and food enterprise. In 1909 it created Hongchang sausages, drawing on local Russian-influenced culinary traditions, and the product became a regional staple. Through the early twentieth century the firm expanded retailing and food processing, linking Manchurian agricultural produce with urban consumer markets.",
+    "suggested_text": "Churin & Co. was founded in 1867 by Russian merchant Ivan Yakovlevich Churin in Nikolayevsk-on-Amur in the Russian Far East, beginning in frontier trade and retailing before expanding across the Amur basin.\n\nFollowing the construction of the Chinese Eastern Railway, the firm opened a branch in Harbin in 1900 and grew into the city’s leading department store and food enterprise. In 1909 it established a sausage factory in Harbin that introduced Hongchang sausages, drawing on Eastern European curing traditions. After the 1917 Russian Revolution, Harbin became the company’s main headquarters, anchoring its retail and food-processing operations in Manchuria.",
+    "reason": "Correct founding location: Churin & Co. was founded in 1867 in Nikolayevsk-on-Amur (not Harbin), expanding to Harbin in 1900 along the Chinese Eastern Railway",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Churin_Group",
+      "https://zh.wikipedia.org/wiki/%E7%A7%8B%E6%9E%97%E6%B4%8B%E8%A1%8C"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

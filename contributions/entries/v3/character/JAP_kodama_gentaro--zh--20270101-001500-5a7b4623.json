@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "5a7b4623-1600-4e30-9e12-0be6d5f62f61",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "JAP_kodama_gentaro",
+    "lang": "zh",
+    "entry_name": "源太郎·儿玉",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/character/JAP_kodama_gentaro"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "儿玉源太郎是日俄战争中声名显赫的日本将领，生前拥有子爵爵位。他与明治统治精英渊源深厚：长子儿玉秀雄1876年生于山口县，毕业于东京帝国大学法科，1900年入职大藏省，并迎娶首相寺内正毅之女，使家族与政坛高层结为姻亲。\n\n日俄战争期间，秀雄奉派进驻辽东半岛大本营，负责联络东京文官政府与驻满洲的日本各军。1906年源太郎逝世，长子袭取子爵并入贵族院。经秀雄请愿，明治天皇于1907年因源太郎功勋将其子晋封伯爵。此后儿玉氏在朝鲜、关东州及东京内阁中仍具显赫影响，延续将领余荫。",
+    "suggested_text": "儿玉源太郎生于1852年周防国德山藩（今山口县）武士之家，是明治时期日本帝国陆军核心将领与政治家。他早年参加戊辰战争与西南战争，深度参与日本陆军近代化改革，曾与德国教官梅克尔合作整编参谋与师团体制，并于1891至1892年赴欧洲考察军制。\n\n1898年至1906年，儿玉源太郎出任第四任台湾总督，重用民政长官后藤新平推行土地调查、财政整顿与基础建设；其间亦兼任陆军大臣、内务大臣等要职。1903年他主动降任参谋次长筹划对俄作战，日俄战争期间出任满洲军总参谋长，主导辽阳、奉天等关键战役规划。1906年出任参谋总长不久病逝，生前获封子爵，死后由其子儿玉秀雄袭爵并晋封伯爵。",
+    "reason": "修正严重人物张冠李戴：原词条90%篇幅错写长子儿玉秀雄生平，现重写为儿玉源太郎本人真实履历",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kodama_Gentar%C5%8D",
+      "https://zh.wikipedia.org/wiki/%E5%85%92%E7%8E%89%E6%BA%90%E5%A4%AA%E9%83%8E"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

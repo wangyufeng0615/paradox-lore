@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "d56fd7ea-7bd4-43f6-a5a8-21f97a2c4517",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "JAP_dan_takuma",
+    "lang": "en",
+    "entry_name": "Takuma Dan",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/character/JAP_dan_takuma"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "A graduate of the Massachusetts Institute of Technology, Baron Dan Takuma was born in 1858 and married the younger sister of statesman Kaneko Kentarō. Rising to Director-General of Mitsui, one of Japan’s premier family zaibatsu, he worked closely with Baron Shibusawa Eiichi and Prince Tokugawa Iesato to foster peace and international commerce. In 1908 they welcomed Frank A. Vanderlip’s American business delegation, strengthening bilateral ties after the Russo-Japanese War.\n\nDan deepened those Western links by leading a Japanese Businessmen’s Mission to the United States, Britain, and France in 1921, and in 1927 he acquired Takasago Life Insurance to found Mitsui Life. Yet Mitsui’s bets against Japan’s economy in favor of Britain stirred fury: in 1932 right-wing nationalist Gorō Hishinuma assassinated him during the League of Blood Incident, receiving a life sentence.",
+    "suggested_text": "A graduate of the Massachusetts Institute of Technology, Baron Dan Takuma was born in 1858 and married the younger sister of statesman Kaneko Kentarō. Rising to Director-General of Mitsui, one of Japan’s premier family zaibatsu, he worked closely with Baron Shibusawa Eiichi and Prince Tokugawa Iesato to foster peace and international commerce. In 1908 they welcomed Frank A. Vanderlip’s American business delegation, strengthening bilateral ties after the Russo-Japanese War.\n\nDan deepened those Western links by leading a Japanese Businessmen’s Mission to the United States, Britain, and France in 1921, and in 1927 he acquired Takasago Life Insurance to found Mitsui Life. After Britain abandoned the gold standard in September 1931, however, Mitsui’s heavy purchases of U.S. dollars in anticipation of a yen devaluation—the Dollar-Buying Incident—provoked intense public fury. In March 1932 right-wing nationalist Gorō Hishinuma assassinated him during the League of Blood Incident, receiving a life sentence.",
+    "reason": "Correct the 1931 Dollar-Buying Incident: after Britain left the gold standard, Mitsui sold yen to buy US dollars (not 'betting in favor of Britain')",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dan_Takuma",
+      "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%AB%E8%B2%B7%E3%81%84%E4%BA%8B%E4%BB%B6"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "e67244fb-9935-4ccb-85c7-f437df3217d9",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Li",
+    "lang": "zh",
+    "entry_name": "利丰公司",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Li"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "利丰有限公司于1906年由冯柏燎和李道明创办。这家总部位于香港的贸易行最初经营瓷器出口，随后扩展到其他商品。它从传统经纪人起步，逐步扩大在中国生产商与海外买家之间的贸易作用。公司在香港和中国南方以商号形式经营。",
+    "suggested_text": "利丰有限公司于1906年由冯柏燎和李道明在广州创办，是中国近代最早一批完全由华资经营、直接面向海外出口的贸易商行之一。公司最初主营瓷器与丝绸出口，随后逐步扩展至玉器、工艺品、竹藤制品与爆竹等商品。\n\n作为连接华南手工业生产者与欧美买家的贸易经纪商，利丰在1936年前始终以广州为总号展开经营，直至1937年才在香港设立分号，日后逐渐将总部迁往香港。",
+    "reason": "修正地点与时代错置：利丰1906年创立于广州而非香港，直至1937年才在香港设立分号并随后迁港",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Li_%26_Fung",
+      "https://zh.wikipedia.org/wiki/%E5%88%A9%E8%B1%90"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

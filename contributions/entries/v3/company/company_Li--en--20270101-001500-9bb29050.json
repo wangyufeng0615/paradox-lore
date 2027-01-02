@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "9bb29050-af02-44b2-bd8e-fae8fbf2ba25",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Li",
+    "lang": "en",
+    "entry_name": "Li & Fung Limited",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Li"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Li & Fung Limited was established in 1906 by Fung Pak-liu and Li To-ming. The Hong Kong-based trading firm initially engaged in exporting Porcelain before diversifying into other products. It began as a traditional broker and broadened its role in trade between Chinese producers and overseas buyers. The company operated as a merchant house in Hong Kong and southern China.",
+    "suggested_text": "Li & Fung Limited was established in Guangzhou in 1906 by Fung Pak-liu and Li To-ming as one of the earliest Chinese-financed trading firms exporting directly to overseas buyers. Initially exporting porcelain and silk, it soon diversified into handicrafts, jade, bamboo ware, and fireworks.\n\nBeginning as a trading broker linking southern Chinese producers with foreign merchants, the company remained headquartered in Guangzhou throughout the pre-1936 period, opening its first branch in Hong Kong only in 1937 before later relocating its headquarters there.",
+    "reason": "Correct anachronistic headquarters: Li & Fung was founded and based in Guangzhou in 1906, opening its first Hong Kong branch only in 1937",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Li_%26_Fung",
+      "https://zh.wikipedia.org/wiki/%E5%88%A9%E8%B1%90"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

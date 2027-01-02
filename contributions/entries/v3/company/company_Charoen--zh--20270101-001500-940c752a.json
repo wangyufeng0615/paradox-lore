@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "940c752a-a6fa-4044-969f-086a4ca1274e",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Charoen",
+    "lang": "zh",
+    "entry_name": "正大集团",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Charoen"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "正大集团的前身始于1921年的曼谷。当时，来自中国的移民兄弟谢易初与谢进贤开设了一家名为正大庄的小型种子店。该店从中国输入种子和蔬菜，并向香港、新加坡、吉隆坡和台北等邻近港口输出猪只与鸡蛋。创业初期，它只是一家规模有限的贸易行，不断尝试不同产品与市场，后来才专注于动物饲料、家禽和一体化农业经营。至20世纪30年代，种子与农产品贸易已为其日后扩张奠定基础。",
+    "suggested_text": "正大集团的前身始于1921年的曼谷。当时，来自中国广东潮汕地区的移民兄弟谢易初与谢少飞在曼谷唐人街开设了一家名为正大庄的小型种子店。该店从中国输入蔬菜种子，并向香港、新加坡等邻近口岸输出猪只与鸡蛋。\n\n创业初期，正大庄规模有限，不断探索各类农产品与区域市场，后来才逐步拓展至动物饲料、家禽与一体化农牧经营。至20世纪30年代，种子与农产品贸易已为其日后扩张奠定基础。",
+    "reason": "将正大集团联合创始人误写姓名“谢进贤”更正为真实姓名谢少飞（谢易初之弟）",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Charoen_Pokphand",
+      "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%A4%A7%E9%9B%86%E5%9B%A2"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

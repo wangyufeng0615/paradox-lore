@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "57305956-422b-4b04-b550-2e2d8ad9de13",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Yahata",
+    "lang": "zh",
+    "entry_name": "八幡制铁所",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Yahata"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "八幡制铁所于1896年作为日本官营钢铁企业创立，位于福冈县八幡地区。它旨在满足造船、铁路、建筑和军备工业不断增长的需求。厂址靠近北九州，邻近煤矿且便于海运，有利于一体化钢铁生产。该厂成为九州的重要工业综合体和日本重工业在1936年前的重要供应者。",
+    "suggested_text": "官营八幡制铁所系日本政府于1896年立法筹设、1897年在福冈县远贺郡八幡村设立的近代大型钢铁企业，1901年首座高炉正式点火投产。该厂旨在满足日本造船、铁路、建筑与军备工业日益增长的钢铁需求。\n\n厂址位于九州北部洞海湾沿岸（今北九州市八幡东区一带），毗邻筑丰煤田煤矿且便于海运输入铁矿石，十分有利于一体化钢铁生产，在1936年前始终是日本重工业的核心支柱。",
+    "reason": "修正时代错置：北九州市1963年方由八幡等五市合并而成，1936年前并无“靠近北九州”一说，并补充1897年设所与1901年高炉点火投产史实",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yahata_Steel_Works",
+      "https://zh.wikipedia.org/wiki/%E5%85%AB%E5%B9%A1%E5%88%B6%E9%93%81%E6%89%80",
+      "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

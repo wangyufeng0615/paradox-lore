@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "37d8fc8a-0fce-45ac-a434-db545c4b664b",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Churin",
+    "lang": "zh",
+    "entry_name": "秋林集团",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Churin"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "秋林洋行于1867年在哈尔滨创立，逐步发展为当地首屈一指的百货与食品企业。1909年，该厂借鉴本地俄式饮食工艺创制红肠，该产品随后成为东北地区的代表性食品。二十世纪初，公司扩展零售与食品加工业务，将满洲农产品与城市消费市场连接起来。",
+    "suggested_text": "秋林洋行由俄国商人伊万·秋林于1867年在俄国远东的阿穆尔河畔尼古拉耶夫斯克（庙街）创立，最初经营边境贸易与百货零售，随后业务扩展至阿穆尔河沿岸与东西伯利亚各地。\n\n随着中东铁路兴建，公司于1900年在哈尔滨设立分号，逐步发展为当地首屈一指的百货与食品企业，并于1909年在哈尔滨开设肉灌肠加工厂，融合东欧工艺创制哈尔滨红肠。1917年俄国革命后，公司将经营重心与总部迁至哈尔滨，在20世纪前期持续经营百货零售与食品加工。",
+    "reason": "修正“1867年在哈尔滨创立”的史实错误：秋林洋行1867年创立于俄国阿穆尔河畔尼古拉耶夫斯克（庙街），1900年始在哈尔滨设分号",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Churin_Group",
+      "https://zh.wikipedia.org/wiki/%E7%A7%8B%E6%9E%97%E6%B4%8B%E8%A1%8C",
+      "https://zh.wikipedia.org/wiki/%E7%A7%8B%E6%9E%97%E9%9B%86%E5%9B%A2"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

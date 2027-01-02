@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "e7112a6b-6b51-4a56-916f-551a16a23582",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Yahata",
+    "lang": "en",
+    "entry_name": "Yahata seitetsu-sho",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/company/company_Yahata"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "The Yahata Steel Works was established in 1896 as an imperial steel enterprise in Yahata, Fukuoka Prefecture, Japan. It was created to meet increasing demand from shipbuilding, Railways, construction, and armaments. The site near Kitakyūshū was chosen for its proximity to Coal Mines and easy sea access, supporting integrated iron and steel production. The works became a major industrial complex in Kyushu and an important supplier to Japanese heavy industry before 1936.",
+    "suggested_text": "The Imperial Yahata Steel Works was authorized by the Japanese government in 1896 and established in 1897 at Yahata Village in Fukuoka Prefecture, beginning integrated iron and steel production when its first blast furnace was lit in 1901. It was created to meet rising demand from shipbuilding, railways, construction, and armaments.\n\nPositioned on Dokai Bay in northern Kyushu (in present-day Yahatahigashi Ward, Kitakyushu, formed in 1963), the site offered proximity to the Chikuhō coal mines and direct maritime access for imported iron ore, making it a cornerstone of Japanese heavy industry before 1936.",
+    "reason": "Fix anachronism: Kitakyushu was only formed in 1963 through the merger of Yahata and four neighboring cities; clarify 1896 authorization, 1897 founding, and 1901 blast-furnace startup",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yahata_Steel_Works",
+      "https://en.wikipedia.org/wiki/Kitakyushu"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

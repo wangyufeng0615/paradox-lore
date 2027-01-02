@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "cb25bde6-fc84-4f2d-9f2e-404dab2a4020",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "company",
+    "entry_id": "company_Xie_Zhi",
+    "lang": "zh",
+    "entry_name": "协志企业",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/company/company_Xie_Zhi"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "协志企业于1918年由林尚志在台湾创立。该企业经营建筑与公共工程业务，承接了淡水河堤防工程与行政院建筑等重要合约。这些营造业务奠定了工业基础，日后更广泛的制造事业即由此发展而来。",
+    "suggested_text": "协志商号（后发展为大同公司）于1918年由林尚志在日治台湾台北创立，最初从事建筑营造与土木工程业务。公司凭借扎实的施工技术承接了淡水河堤防及台北多项重要官署与公共设施工程，后来亦于1937年至1940年间承建台北市役所厅舍（战后改作行政院大楼）。这些营造业务为其日后转向钢铁机械与电机工业奠定了资本与技术基础。",
+    "reason": "修正时代错置：日治时期并无“行政院建筑”，林尚志的协志商号系于日治时期承建淡水河堤防及台北公共工程，1937—1940年承建台北市役所（战后1957年改作行政院）",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tatung_Company",
+      "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%90%8C%E5%85%AC%E5%8F%B8",
+      "https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8C%97%E5%B8%82%E5%BD%B9%E6%89%80"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

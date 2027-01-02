@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "89a1b0f1-15bd-4974-89a9-786ea808c5f4",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "JAP_terauchi_masatake",
+    "lang": "zh",
+    "entry_name": "正毅·寺内",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/character/JAP_terauchi_masatake"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "出身长州藩武士之家的寺内正毅伯爵生于1852年，后过继母系寺内氏。他早年加入奇兵队，1867年起投身戊辰战争讨幕，并在箱馆建功。此后他接受法军教官操练、入选明治天皇近卫军，在初创的日本陆军中步步高升；即便1877年西南战争田原坂一役失去右手，仍未阻其仕途。\n\n曾任驻法武官的他，在甲午战争中总揽运输补给，又首任教育总监，并在义和团运动期间亲赴中国督师。1901年他出任陆军大臣，历经日俄战争并兼任南满洲铁道总裁。因连历战功，他于1907年晋封子爵，最终官至元帅，并于1916年至1918年出任首相，1919年去世。",
+    "suggested_text": "出身长州藩武士之家的寺内正毅生于1852年，后过继母系寺内氏。他早年加入奇兵队，1868年投身戊辰战争讨幕，并在箱馆战役中建功。此后他接受法军教官操练、入选近卫军，在初创的日本陆军中步步高升；即便1877年西南战争田原坂一役右手负重伤致残，仍未阻其仕途。\n\n曾任驻法武官的他，在甲午战争中总揽运输补给，后任首任教育总监，并在义和团运动期间参与对华军事调度。1902年3月他出任陆军大臣，历经日俄战争，1906年在儿玉源太郎病逝后接任南满洲铁道设立委员长。1907年他获封子爵，1910年日韩合并后出任首任朝鲜总督，后晋封伯爵并授元帅称号，1916年至1918年出任日本首相，1919年去世。",
+    "reason": "修正四处史实错误：戊辰战争始于1868年（非1867年）、田原坂之战系右手负重伤致残、1902年出任陆军大臣（非1901年）、1906年系任满铁设立委员长而非总裁，并补齐首任朝鲜总督履历",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Terauchi_Masatake",
+      "https://zh.wikipedia.org/wiki/%E5%AF%BA%E5%85%A7%E6%AD%A3%E6%AF%85"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "22652183-cac9-4aeb-9373-2b0da8326073",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "CHI_guanwen_wanggiya",
+    "lang": "en",
+    "entry_name": "Guanwen Wanggiya",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/character/CHI_guanwen_wanggiya"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Guanwen of the Manchu Wanggiya clan, styled Xiufeng and born in 1798, rose through late Qing civil and military service to enter the Grand Secretariat and hold the viceroyalties of Huguang and Zhili. Amid the turmoil of the Taiping Rebellion, he was appointed Viceroy of Huguang in 1856, inheriting a perilous post after two predecessors had fallen in battle and a third had taken his own life.\n\nRaising and commanding the 600,000-strong Green Standard Army in the Central Plain, Guanwen earned acclaim for strategic perception and administrative skill. Working alongside Zuo Zongtang and Li Hongzhang, he fought effectively against the Taiping forces and helped restore imperial stability, laying groundwork for the Tongzhi Restoration before his death in 1871.",
+    "suggested_text": "Guanwen of the Manchu Plain White Banner Wanggiya clan, styled Xiufeng and born in 1798, rose through late Qing military and civil service to become a Grand Secretary, Viceroy of Huguang, and acting Viceroy of Zhili. Amid the turmoil of the Taiping Rebellion, he was promoted from Tartar-General of Jingzhou to Viceroy of Huguang and Imperial Commissioner in 1855, taking over a shattered province.\n\nOver more than a decade in Huguang, Guanwen proved adept at smoothing Manchu–Han court politics, delegating military and fiscal administration to Hubei Governor Hu Linyi in a celebrated partnership that secured Hubei as the logistical base for Zeng Guofan’s Xiang Army. Rewarded with an earldom after the fall of Nanjing, he left Huguang in 1866, served as acting Viceroy of Zhili in 1867, and died in 1871.",
+    "reason": "Correct appointment as Viceroy of Huguang to 1855 (not 1856), remove exaggerated claim of commanding a 600,000-strong Green Standard Army, and highlight his decisive partnership with Hubei Governor Hu Linyi",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Guanwen",
+      "https://zh.wikipedia.org/wiki/%E5%AE%98%E6%96%87"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

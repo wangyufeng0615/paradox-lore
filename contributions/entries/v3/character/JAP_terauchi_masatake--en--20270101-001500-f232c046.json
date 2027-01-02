@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "f232c046-5850-4ab2-883a-e2a6cfc0d356",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "JAP_terauchi_masatake",
+    "lang": "en",
+    "entry_name": "Masatake Terauchi",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/en/v3/character/JAP_terauchi_masatake"
+  },
+  "change": {
+    "category": "correction",
+    "original_text": "Count Terauchi Masatake, born in 1852 to a Chōshū samurai and adopted into his mother’s Terauchi family, fought the Tokugawa in the Kiheitai militia during the Boshin War from 1867, notably at Hakodate. French-trained and once in Emperor Meiji’s guard, he rose steadily inside the new Imperial Japanese Army, undeterred when he lost his right hand at Tabaruzaka during the 1877 Satsuma Rebellion.\n\nA former attaché in France, he managed logistics in the First Sino-Japanese War, became the army’s first training inspector, and oversaw troops during the Boxer Rebellion. Named Army Minister in 1901, he held office through the Russo-Japanese War and chaired the South Manchurian Railway. Elevated to viscount in 1907, the marshal served as prime minister from 1916 to 1918, dying in 1919.",
+    "suggested_text": "Count Terauchi Masatake, born in 1852 to a Chōshū samurai family and adopted into his mother’s Terauchi house, fought against the Tokugawa in the Kiheitai during the Boshin War from 1868, including at Hakodate. Trained under French instructors and serving in the Imperial Guard, he rose steadily in the new Imperial Japanese Army even after a severe wound at Tabaruzaka during the 1877 Satsuma Rebellion left his right hand permanently disabled.\n\nA former military attaché in France, he directed wartime transport in the First Sino-Japanese War, became the army’s first Inspector General of Military Training, and oversaw operations during the Boxer Rebellion. Appointed Minister of the Army in March 1902, he held the post throughout the Russo-Japanese War and chaired the South Manchuria Railway organizing committee in 1906. Elevated to viscount in 1907, he served as the first Governor-General of Korea from 1910 to 1916, became a count and field marshal, served as prime minister from 1916 to 1918, and died in 1919.",
+    "reason": "Fix four factual errors: Boshin War began in 1868 (not 1867), his right hand was permanently disabled at Tabaruzaka, he became Army Minister in 1902 (not 1901), and he chaired the South Manchuria Railway organizing committee rather than serving as its president; add his tenure as first Governor-General of Korea",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Terauchi_Masatake",
+      "https://zh.wikipedia.org/wiki/%E5%AF%BA%E5%85%A7%E6%AD%A3%E6%AF%85"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}

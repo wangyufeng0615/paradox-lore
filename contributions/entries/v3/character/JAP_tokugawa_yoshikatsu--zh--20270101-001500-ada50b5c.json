@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "ada50b5c-bced-49fc-8fc0-a772e07c7373",
+  "created_at": "2027-01-01T00:15:00Z",
+  "entry": {
+    "game": "v3",
+    "kind": "character",
+    "entry_id": "JAP_tokugawa_yoshikatsu",
+    "lang": "zh",
+    "entry_name": "庆胜·德川",
+    "mod_id": "3845677160",
+    "mod_repo": "v3-descriptions-expanded",
+    "mod_version": "1.8.2",
+    "wiki_url": "https://lore.wangyufeng.org/zh/v3/character/JAP_tokugawa_yoshikatsu"
+  },
+  "change": {
+    "category": "translation",
+    "original_text": "德川庆胜1824年生于江户高须藩邸，系德川齐昭外甥、松平容保之兄。因前几任过继藩主疏于藩务，尾张士气低落；下级武士结金铁党，于1839年和1845年力荐他，1849年他入主名古屋城，任御三家之首尾张藩第十四代藩主。因与将军血缘较疏，他凭重臣共识推进节俭改革。\n\n见幕府向外国妥协，他于1858年抗议美日通商条约，与齐昭、松平庆永不召入江户城，反对大老井伊直弼。安政大狱随即降临，他遭软禁，改由弟茂长继位。蛰居期间他研习西方摄影，摄下名古屋城与广岛城；1870年至1880年再掌尾张家，立女婿义礼为嗣，1883年辞世。",
+    "suggested_text": "德川庆胜1824年生于江户高须藩邸，系德川齐昭外甥、松平容保之兄。因前几任过继藩主疏于藩务，尾张士气低落；下级武士结金铁党，于1839年和1845年力荐他，1849年他入主名古屋城，任御三家之首尾张藩第十四代藩主。因与将军血缘较疏，他凭重臣共识推进节俭改革。\n\n见幕府向外国妥协，他于1858年抗议美日通商条约，与齐昭、松平庆永不召入江户城，反对大老井伊直弼。安政大狱随即降临，他遭软禁，改由弟茂德继位。蛰居期间他研习西方摄影，摄下名古屋城与广岛城；1870年至1880年再掌尾张家，立女婿义礼为嗣，1883年辞世。",
+    "reason": "修正中文专名误译：将“弟茂长”更正为真实汉字名德川茂德（与同库词条JAP_tokugawa_yoshinori中“德川茂德”保持一致）",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E5%BE%B3%E5%B7%9D%E8%8C%82%E5%BE%B3",
+      "https://zh.wikipedia.org/wiki/%E5%BE%B7%E5%B7%9D%E6%85%B6%E5%8B%9D",
+      "https://en.wikipedia.org/wiki/Tokugawa_Yoshikatsu"
+    ]
+  },
+  "credit": {
+    "consent": true,
+    "display_name": "Schimotzki",
+    "platform": "github",
+    "profile_url": "https://github.com/Schimotzki"
+  },
+  "meta": {
+    "submitted_via": "ai-agent-pr"
+  }
+}
