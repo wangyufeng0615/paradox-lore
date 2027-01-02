@@ -42,7 +42,12 @@ const map = {
   image: readFileSync(join(dataDir, 'overview.webp')).toString('base64'),
 }
 
-h.update(template).update(startup).update(readFileSync(new URL('../worker/index.js', import.meta.url)))
+h.update(template)
+  .update(startup)
+  .update(readFileSync(new URL('../worker/index.js', import.meta.url)))
+  .update(readFileSync(new URL('../worker/cta-og-helpers.js', import.meta.url)))
+  .update(readFileSync(new URL('../worker/seo-helpers.js', import.meta.url)))
+  .update(readFileSync(new URL('../worker/community-page.js', import.meta.url)))
 const id = h.digest('hex').slice(0, 10)
 const tmp = join(DIST, `data-${dataId}`)
 renameSync(dataDir, tmp)
@@ -71,7 +76,7 @@ if (existsSync(searchDir)) {
       const kName = raw.kinds[r[1]]
       let ki = bucket.kindMap.get(kName)
       if (ki == null) { ki = bucket.kinds.length; bucket.kindMap.set(kName, ki); bucket.kinds.push(kName) }
-      bucket.rows.push(r[4] ? [ki, r[2], r[3], r[4]] : [ki, r[2], r[3]])
+      bucket.rows.push(r[5] ? [ki, r[2], r[3], r[4] || '', r[5]] : (r[4] ? [ki, r[2], r[3], r[4]] : [ki, r[2], r[3]]))
     }
     for (const [g, b] of byGame) {
       const dir = join(searchDir, g)
@@ -98,11 +103,17 @@ writeFileSync(join(DIST, '_headers'), `/*
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
   Cross-Origin-Resource-Policy: same-origin
+/avatars/*
+  Cache-Control: public, max-age=2592000, s-maxage=31536000
+  Cross-Origin-Resource-Policy: same-origin
 /data/*
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 /og.jpg
+  Cache-Control: public, max-age=2592000, s-maxage=31536000
+  Cross-Origin-Resource-Policy: cross-origin
+/og/*
   Cache-Control: public, max-age=2592000, s-maxage=31536000
   Cross-Origin-Resource-Policy: cross-origin
 /glyphs/*
@@ -235,10 +246,26 @@ if (existsSync(spotPath)) {
   }
 }
 
+const modDates = {}
+const clEntriesPath = new URL('../changelog/entries.json', import.meta.url)
+if (existsSync(clEntriesPath)) {
+  const clEntries = JSON.parse(readFileSync(clEntriesPath, 'utf8'))
+  for (const e of clEntries) {
+    const mid = String(e.mod || '')
+    const dt = String(e.date || '')
+    if (mid && /^\d{4}-\d{2}-\d{2}$/.test(dt) && (!modDates[mid] || dt > modDates[mid])) {
+      modDates[mid] = dt
+    }
+  }
+}
+const builtAt = Object.values(modDates).sort().pop() || new Date().toISOString().slice(0, 10)
+
 writeFileSync(
   new URL('../worker/build-info.js', import.meta.url),
   `// 由 scripts/finalize.mjs 生成，勿手改\nexport const BUILD = ${JSON.stringify({
     id, data: `/data/${dataId}`,
+    builtAt,
+    modDates,
     games: manifest.games,
     total: manifest.total,
     metaShards: manifest.metaShards,

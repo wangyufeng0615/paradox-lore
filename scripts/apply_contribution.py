@@ -12,7 +12,20 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT.parent
+
+
+def _resolve_mod_root(root: pathlib.Path) -> pathlib.Path:
+    cand = root.parent
+    for _ in range(3):
+        if (cand / "ck3-descriptions-expanded").is_dir() or (cand / "eu5-location-descriptions").is_dir():
+            return cand
+        if cand.parent == cand:
+            break
+        cand = cand.parent
+    return root.parent
+
+
+MOD_ROOT = _resolve_mod_root(ROOT)
 sys.path.insert(0, str(ROOT / "scripts"))
 import validate_contribution_pr as validator  # noqa: E402
 

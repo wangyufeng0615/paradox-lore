@@ -1,8 +1,8 @@
-"""更新日志：为全部 6 款 P 社 Mod 生成逐版本正文对比 HTML 与总索引。
+"""更新日志：为全部 10 款 P 社 Mod 生成逐版本正文对比 HTML 与总索引。
 
 支持：
   - 历史 EU5 发布库缓存（build/cache/release/<repo> 与 steam-3838927963）
-  - 全部 6 个本地单仓（~/personal/paradox-mods/<repo>）最新标签
+  - 全部 10 个本地单仓（~/personal/paradox-mods/<repo>）最新标签
 """
 import difflib
 import glob
@@ -15,11 +15,12 @@ from urllib.parse import quote
 
 import yaml
 
-from build_eu5_events import PILLAR_NAMESPACE
+import mod_sources
+from build_eu5_events import PILLAR_NAMESPACE as EU5_EVENT_PILLARS
 from i18n import GAMES, MODS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MOD_ROOT = os.path.dirname(ROOT)
+MOD_ROOT = mod_sources.MOD_ROOT
 RELEASE = os.path.join(ROOT, "build", "cache", "release")
 OUT = os.path.join(ROOT, "web", "public", "data", "changelog")
 OFFICIAL = os.path.join(MOD_ROOT, "eu5-location-descriptions", "context", "official_texts.yaml")
@@ -72,6 +73,40 @@ def unescape(v):
 
 CK3_BRACKET_RE = re.compile(r"\[([A-Za-z_][A-Za-z0-9_]*)\(\s*'([^']+)'\s*\)\.[A-Za-z0-9_]+\]")
 
+EU5_BRACKET_RE = re.compile(r"\[([^\[\]]+)\]")
+
+
+def _clean_eu5_event_text(raw, lang, names):
+    if not raw:
+        return ""
+    s = re.sub(r"#[A-Za-z0-9_]+\s*", "", str(raw)).replace("#!", "")
+
+    def repl(m):
+        tok = m.group(1).strip()
+        for rx, kind in (
+            (r"ShowCountryName(?:WithNoTooltip)?\(['\"]([^'\"]+)['\"]\)", "country"),
+            (r"ShowLocationName(?:WithNoTooltip)?\(['\"]([^'\"]+)['\"]\)", "location"),
+            (r"ShowCultureName(?:WithNoTooltip)?\(['\"]([^'\"]+)['\"]\)", "culture"),
+            (r"ShowReligionName(?:WithNoTooltip)?\(['\"]([^'\"]+)['\"]\)", "religion"),
+        ):
+            mm = re.match(rx, tok)
+            if mm:
+                eid = mm.group(1)
+                nm = (names or {}).get(("eu5", kind, eid))
+                if nm and (nm.get(lang) or nm.get("en")):
+                    return nm.get(lang) or nm.get("en")
+                return eid.replace("_", " ").title()
+        if "GetCountry" in tok:
+            return "本国" if lang == "zh" else "our realm"
+        if "GetCapital" in tok:
+            return "京师" if lang == "zh" else "the capital"
+        if "GetRuler" in tok or "character" in tok:
+            return "君主" if lang == "zh" else "the ruler"
+        return ""
+
+    return re.sub(r" {2,}", " ", EU5_BRACKET_RE.sub(repl, s)).strip()
+
+
 def _clean_ck3_event_text(raw, lang, names):
     if not raw:
         return ""
@@ -122,20 +157,22 @@ def snapshot(repo, ref, names=None):
                 file_pillar = doc.get("pillar")
                 for ev in doc.get("events") or []:
                     pillar = ev.get("pillar") or file_pillar
-                    ns = PILLAR_NAMESPACE.get(pillar)
+                    ns = EU5_EVENT_PILLARS.get(pillar)
                     if not ns or ev.get("numeric_id") is None:
                         continue
                     eid = f"{ns}.{ev['numeric_id']}"
-                    en_parts = [ev.get("desc_en") or "", ev.get("historical_info_en") or ""]
-                    zh_parts = [ev.get("desc_zh") or "", ev.get("historical_info_zh") or ""]
+                    en_parts = [(ev.get("desc_en") or "").strip(), (ev.get("historical_info_en") or "").strip()]
+                    zh_parts = [(ev.get("desc_zh") or "").strip(), (ev.get("historical_info_zh") or "").strip()]
                     for opt in ev.get("options") or []:
                         if opt.get("tooltip_en"):
-                            en_parts.append(opt["tooltip_en"])
+                            en_parts.append(str(opt["tooltip_en"]).strip())
                         if opt.get("tooltip_zh"):
-                            zh_parts.append(opt["tooltip_zh"])
+                            zh_parts.append(str(opt["tooltip_zh"]).strip())
+                    en_raw = "\n\n".join(x for x in en_parts if x)
+                    zh_raw = "\n\n".join(x for x in zh_parts if x)
                     rows[("event", eid)] = {
-                        "en": "\n\n".join(x for x in en_parts if x),
-                        "zh": "\n\n".join(x for x in zh_parts if x),
+                        "en": _clean_eu5_event_text(en_raw, "en", names or {}),
+                        "zh": _clean_eu5_event_text(zh_raw, "zh", names or {}),
                     }
         return rows
     if cfg.get("kind") == "fix":

@@ -3,10 +3,11 @@ import glob
 import os
 import re
 
+import mod_sources
 from i18n import CODE_TO_PDX, GAME_LANGS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODS = os.path.dirname(ROOT)
+MODS = mod_sources.MOD_ROOT
 GAMEFILES = os.path.join(MODS, "_gamefiles")
 
 LOC_ROOTS = {

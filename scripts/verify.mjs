@@ -130,12 +130,13 @@ const checks = [
       assert.equal(evList.status, 200, `eu5 event list ${lang}`)
       assert.ok(evList.text.includes(`/${lang}/eu5/event/`), `eu5 event list links in ${lang}`)
       assert.ok(evList.text.includes('class="steam-cta"') && evList.text.includes('https://steamcommunity.com/sharedfiles/filedetails/?id=3864936534'), `eu5 event list has Steam Workshop CTA in ${lang}`)
-      assert.ok(evList.text.includes('property="og:image" content="https://lore.wangyufeng.org/data/') && evList.text.includes('/art/') && evList.text.includes('name="twitter:card" content="summary_large_image"'), `eu5 event list has artwork OG/Twitter card in ${lang}`)
+      const evListOg = lang === 'zh' ? 'https://lore.wangyufeng.org/og/eu5-events-zh.jpg' : 'https://lore.wangyufeng.org/og/eu5-events-en.jpg'
+      assert.ok(evList.text.includes(`property="og:image" content="${evListOg}"`) && evList.text.includes('property="og:image:type" content="image/jpeg"') && evList.text.includes('name="twitter:card" content="summary_large_image"'), `eu5 event list has 1200x630 JPEG OG/Twitter card in ${lang}`)
       const evArt = await get(`/${lang}/eu5/event/mhe_figures.1116`)
       assert.equal(evArt.status, 200, `eu5 event mhe_figures.1116 ${lang}`)
       assert.ok(evArt.text.includes('class="steam-cta"') && evArt.text.includes('https://steamcommunity.com/sharedfiles/filedetails/?id=3864936534'), `eu5 event detail has Steam Workshop CTA in ${lang}`)
       assert.ok(evArt.text.includes('class="ev-art"') && evArt.text.includes('/art/xf_1116_delacroix_liberty.webp"'), `event artwork banner in ${lang}`)
-      assert.ok(evArt.text.includes('property="og:image" content="https://lore.wangyufeng.org/data/') && evArt.text.includes('property="og:image:type" content="image/webp"') && evArt.text.includes('name="twitter:card" content="summary_large_image"') && evArt.text.includes('rel="preload" as="image"'), `event og:image, twitter card & preload in ${lang}`)
+      assert.ok(evArt.text.includes(`property="og:image" content="${evListOg}"`) && evArt.text.includes('property="og:image:type" content="image/jpeg"') && evArt.text.includes('name="twitter:card" content="summary_large_image"') && evArt.text.includes('rel="preload" as="image"'), `event 1200x630 JPEG og:image, twitter card & artwork preload in ${lang}`)
       assert.ok(!(evArt.headers.get('permissions-policy') || '').includes('interest-cohort'), 'Permissions-Policy omits deprecated interest-cohort')
       assert.ok(evArt.text.includes('class="ev-hist"') && evArt.text.includes('class="ev-opts"'), `event hist & opts in ${lang}`)
       assert.ok(!evArt.text.includes('[ROOT.') && !evArt.text.includes('#color_'), `no raw script leak in event ${lang}`)
@@ -205,7 +206,8 @@ const checks = [
       assert.equal(ckEvList.status, 200, `ck3 event list ${lang}`)
       assert.ok(ckEvList.text.includes(`/${lang}/ck3/event/`), `ck3 event list links in ${lang}`)
       assert.ok(ckEvList.text.includes('class="steam-cta"') && ckEvList.text.includes('https://steamcommunity.com/sharedfiles/filedetails/?id=3865758641'), `ck3 event list Steam CTA in ${lang}`)
-      assert.ok(ckEvList.text.includes('property="og:image" content="https://lore.wangyufeng.org/data/') && ckEvList.text.includes('/art/ck3_') && ckEvList.text.includes('name="twitter:card" content="summary_large_image"'), `ck3 event list OG card in ${lang}`)
+      const ckEvOg = lang === 'zh' ? 'https://lore.wangyufeng.org/og/ck3-events-zh.jpg' : 'https://lore.wangyufeng.org/og/ck3-events-en.jpg'
+      assert.ok(ckEvList.text.includes(`property="og:image" content="${ckEvOg}"`) && ckEvList.text.includes('property="og:image:type" content="image/jpeg"') && ckEvList.text.includes('name="twitter:card" content="summary_large_image"'), `ck3 event list 1200x630 JPEG OG card in ${lang}`)
       const ckEv = await get(`/${lang}/ck3/event/ck3he_travel.0001`)
       assert.equal(ckEv.status, 200, `ck3 event ck3he_travel.0001 ${lang}`)
       assert.ok(ckEv.text.includes('class="steam-cta"') && ckEv.text.includes('https://steamcommunity.com/sharedfiles/filedetails/?id=3865758641'), `ck3 event Steam CTA in ${lang}`)
@@ -213,7 +215,7 @@ const checks = [
       assert.ok(ckEv.text.includes('class="ev-hist"') && ckEv.text.includes('class="ev-opts"') && ckEv.text.includes('class="ev-opt-flv"'), `ck3 event hist, opts & flavor in ${lang}`)
       assert.ok(!ckEv.text.includes('[GetTitleByKey') && !ckEv.text.includes('[GetCultureByKey'), `no raw CK3 script leak in event ${lang}`)
       assert.ok(ckEv.text.includes(`/${lang}/ck3/county/c_ile_de_france`), `ck3 event links c_ile_de_france in ${lang}`)
-      assert.ok(ckEv.text.includes('property="og:image" content="https://lore.wangyufeng.org/data/') && ckEv.text.includes('/art/ck3_m1_paris.webp"'), `ck3 event og:image in ${lang}`)
+      assert.ok(ckEv.text.includes(`property="og:image" content="${ckEvOg}"`) && ckEv.text.includes('/art/ck3_m1_paris.webp"'), `ck3 event 1200x630 JPEG og:image & artwork in ${lang}`)
     }
     const ckEvZh = await get('/zh/ck3/event/ck3he_travel.0001')
     const ckArtSrc = ckEvZh.text.match(/<figure class="ev-art"><img src="([^"]+)"/)?.[1]
@@ -418,7 +420,7 @@ const checks = [
     const hubEn = await get('/en/')
     assert.ok(/<title>[^<]*EU5[^<]*CK3[^<]*<\/title>/.test(hubEn.text), 'EN hub title includes game keywords')
     assert.ok(/<title>[^<]*欧陆风云5[^<]*<\/title>/.test(hub.text), 'ZH hub title includes game keywords')
-    assert.ok(/<title>Paris — History &amp; Lore \(EU5\) \| H2O Wiki<\/title>/.test(art.text), 'EN article title concise & high-CTR')
+    assert.ok(/<title>Paris - History &amp; Lore \(EU5\) \| H2O Wiki<\/title>/.test(art.text), 'EN article title concise & high-CTR')
     assert.ok(art.text.includes('"mainEntityOfPage"') && art.text.includes('"publisher"'), 'Article JSON-LD has mainEntityOfPage & publisher')
     assert.ok(art.text.includes('rel="nofollow" href="/en/eu5/map/'), 'Map view link carries rel=nofollow')
     const clKoIdx = await get('/ko/changelog')
