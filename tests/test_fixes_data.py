@@ -155,7 +155,7 @@ class TestFixesData(unittest.TestCase):
         by_id = {e["id"]: e for e in entries}
         self.assertIn("ck3-fixes-1.0.0", by_id)
         self.assertIn("eu5-fixes-1.0.0", by_id)
-        for eid in ("ck3-fixes-1.0.0", "eu5-fixes-1.0.0"):
+        for eid in ("ck3-fixes-1.0.0", "eu5-fixes-1.0.0", "ck3-fixes-1.1.0", "eu5-fixes-1.1.0"):
             for txt in self._iter_strings(by_id[eid]):
                 self.assertIsNone(EM_DASH_RE.search(txt), f"Em-dash in changelog {eid}: {txt}")
 

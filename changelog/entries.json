@@ -1,5 +1,39 @@
 [
  {
+  "id": "ck3-fixes-1.1.0",
+  "version": "1.1.0",
+  "date": "2027-01-02",
+  "mod": "3868481531",
+  "repo": "ck3-historical-relationships-fix",
+  "from": "v1.0.0",
+  "to": "v1.1.0",
+  "title": {
+   "zh": "兼容性减负与宋朝后妃及开局羁绊补完",
+   "en": "Compatibility slimdown, Song dynasty consort fixes, and 10 new bookmark ties"
+  },
+  "summary": {
+   "zh": "共维护 1,918 项历史修正，重点提升跨 Mod 兼容性并补齐东亚与三大剧本人物细节：将覆盖的原版人物历史文件由 89 个精简至 52 个（降幅 41.6%，清理 78 项开局后或低价值冗余项），并使与 Unofficial Patch 的文件重叠率由 9/9 降至 6/9；新增 22 项修正，含宋神宗与宋孝宗后妃谱系整理、1178 开局在世成肃皇后谢氏恢复、源大姬正名及 10 组跨三大剧本史实羁绊；优化萨伏依的贝尔塔 1066 成年婚龄及同日期多配偶脚本块拆分等 18 处细节，在 CK3 1.21.2 全三剧本实机验证实现零报错。",
+   "en": "Maintains 1,918 historical fixes with major cross-mod compatibility gains and targeted East Asia and bookmark additions: cuts modified vanilla character files from 89 to 52 (41.6% fewer, pruning 78 low-value or post-1178 items) and lowers Unofficial Patch overlap from 9/9 to 6/9; adds 22 new fixes covering Song Shenzong and Song Xiaozong consorts, restoring living 1178 Primary Empress Xie Chengsu, correcting Minamoto Ohime's name, and adding 10 researched ties across 867, 1066, and 1178; refines 18 existing items including same-date marriage splitting and Bertha of Savoy's 1066 marriage age, verified error-free on CK3 1.21.2 across all three bookmarks."
+  }
+ },
+ {
+  "id": "eu5-fixes-1.1.0",
+  "version": "1.1.0",
+  "date": "2027-01-02",
+  "mod": "3868481988",
+  "repo": "eu5-historical-relationships-fix",
+  "from": "v1.0.0",
+  "to": "v1.1.0",
+  "title": {
+   "zh": "事件兼容性减负与大元皇储、金帐可敦谱系补全",
+   "en": "Event compatibility slimdown, Yuan heir, and Golden Horde lineage fixes"
+  },
+  "summary": {
+   "zh": "共维护 447 项 1337 开局与历史事件修正，大幅精简事件覆盖面并补全欧亚关键血缘：精简移除 13 项低风险冗余事件补丁，将覆盖的原版事件文件由 21 个压缩至 12 个（减少 5.6 万余行脚本覆盖，覆盖 22 个事件）以显著降低与其他事件 Mod 的冲突；新增 4 项关键修正，含 1337 开局大元皇太子燕帖古思立为皇储、金帐汗国太都剌可敦关联为札尼别与迪尼别生母、马穆鲁克阿什伦可敦补齐 1310 年卒年；完善察必、答己、卜答失里、燕帖木儿等元朝人物维基数据关联、太都剌生年与奥托一世贵族阶层设定，在 EU5 1.4.10 五 Mod 同载实机验证中实现相对原版零新增报错。",
+   "en": "Maintains 447 fixes for the 1337 start and historical events with a major event-file slimdown and key Eurasian lineage additions: prunes 13 low-risk redundant event patches to cut modified vanilla event files from 21 down to 12 (removing 56,000+ lines of overwritten script while covering 22 events) for cleaner cross-mod compatibility; adds 4 new fixes setting Crown Prince El Tegüs as Yuan China's 1337 heir apparent, linking Consort Taydula as mother of Jani Beg and Tini Beg in the Golden Horde, and restoring Mamluk Ashlūn Khatun's 1310 death date; refines 7 character entries including Yuan court Wikidata QIDs, Taydula's birth year, and Otto I von Rietberg's noble estate, verified with zero added errors over vanilla on EU5 1.4.10."
+  }
+ },
+ {
   "id": "ck3-events-1.2.3",
   "version": "1.2.3",
   "date": "2027-01-02",

@@ -387,13 +387,263 @@ def officials():
     return out
 
 
+
+def _load_fix_yaml_map(repo, ref):
+    rdir = _repo_dir_for(repo, ref)
+    cfg = REPOS.get(repo) or {}
+    out = {}
+    if not rdir or cfg.get("kind") != "fix":
+        return out
+    for fspec in cfg["files"]:
+        paths = [p for p in git(rdir, "ls-tree", "-r", "--name-only", ref, fspec).split() if p.endswith((".yaml", ".yml"))]
+        for fp in paths:
+            doc = yaml.safe_load(git(rdir, "show", f"{ref}:{fp}"))
+            items = doc.get("fixes", []) if isinstance(doc, dict) else (doc if isinstance(doc, list) else [])
+            for it in items:
+                if isinstance(it, dict) and it.get("id"):
+                    out[str(it["id"])] = it
+    return out
+
+
+_REL_LABELS = {
+    "friend": ("挚友", "Friend"),
+    "best_friend": ("至交", "Best Friend"),
+    "rival": ("宿敌", "Rival"),
+    "nemesis": ("死敌", "Nemesis"),
+    "soulmate": ("灵魂伴侣", "Soulmate"),
+    "lover": ("恋人", "Lover"),
+    "guardian": ("监护人", "Guardian"),
+}
+
+
+def _fmt_fix_entity(eid, kind, game, prefix, lang, fix_data, names):
+    if not eid:
+        return "原版缺失" if lang == "zh" else "missing"
+    chars = (fix_data or {}).get("chars") or {}
+    dyns = (fix_data or {}).get("dyns") or {}
+    idx = 1 if lang == "zh" else 0
+    if kind == "c":
+        info = chars.get(eid)
+        if info:
+            lbl = html.escape(info[idx] or info[0] or eid, quote=False)
+            if info[2]:
+                return f'<a href="/{lang}/{prefix}character/{html.escape(eid, quote=True)}">{lbl}</a>'
+            return lbl
+        nm = names.get((game, "character", eid))
+        if nm:
+            lbl = html.escape(nm.get(lang) or nm.get("en") or eid, quote=False)
+            return f'<a href="/{lang}/{prefix}character/{html.escape(eid, quote=True)}">{lbl}</a>'
+    elif kind == "d":
+        info = dyns.get(eid)
+        raw_id = eid.split(":", 1)[1] if ":" in eid else eid
+        dkind = (info[3] if info and len(info) > 3 else None) or ("house" if eid.startswith("house:") else "dynasty")
+        nm = names.get((game, dkind, raw_id)) or names.get((game, "dynasty", raw_id))
+        if nm and (nm.get(lang) or nm.get("en")):
+            lbl = html.escape(nm.get(lang) or nm.get("en"), quote=False)
+            return f'<a href="/{lang}/{prefix}{dkind}/{html.escape(raw_id, quote=True)}">{lbl}</a>'
+        if info:
+            lbl = html.escape(info[idx] or info[0] or raw_id, quote=False)
+            if info[2]:
+                return f'<a href="/{lang}/{prefix}{dkind}/{html.escape(raw_id, quote=True)}">{lbl}</a>'
+            return lbl
+    elif kind == "g":
+        nm = names.get((game, "country", eid))
+        if nm and (nm.get(lang) or nm.get("en")):
+            lbl = html.escape(nm.get(lang) or nm.get("en"), quote=False)
+            return f'<a href="/{lang}/{prefix}country/{html.escape(eid, quote=True)}">{lbl}</a>'
+    return html.escape(str(eid), quote=False)
+
+
+def _fmt_fix_ops(item, game, prefix, lang, fix_data, names):
+    parts = []
+    zh = lang == "zh"
+    miss = "原版缺失" if zh else "missing"
+    cleared = "已移除" if zh else "cleared"
+    for op in item.get("ops") or []:
+        k = op.get("k")
+        if k in ("birth", "death"):
+            lbl = ("生年" if k == "birth" else "卒年") if zh else ("Birth" if k == "birth" else "Death")
+            b = html.escape(str(op.get("b") or miss), quote=False)
+            a = html.escape(str(op.get("a") or cleared), quote=False)
+            parts.append(f"{lbl}：<del>{b}</del> → <ins>{a}</ins>" if zh else f"{lbl}: <del>{b}</del> → <ins>{a}</ins>")
+        elif k in ("father", "mother"):
+            lbl = ("父亲" if k == "father" else "母亲") if zh else ("Father" if k == "father" else "Mother")
+            b = _fmt_fix_entity(op.get("b"), "c", game, prefix, lang, fix_data, names) if op.get("b") else miss
+            a = _fmt_fix_entity(op.get("a"), "c", game, prefix, lang, fix_data, names) if op.get("a") else cleared
+            parts.append(f"{lbl}：<del>{b}</del> → <ins>{a}</ins>" if zh else f"{lbl}: <del>{b}</del> → <ins>{a}</ins>")
+        elif k == "spouse_add":
+            sp = _fmt_fix_entity(op.get("c"), "c", game, prefix, lang, fix_data, names)
+            dt = f"（{html.escape(str(op['d']), quote=False)}）" if (op.get("d") and zh) else (f" ({html.escape(str(op['d']), quote=False)})" if op.get("d") else "")
+            parts.append(f"新增配偶：<ins>{sp}{dt}</ins>" if zh else f"Add spouse: <ins>{sp}{dt}</ins>")
+        elif k == "spouse_rm":
+            sp = _fmt_fix_entity(op.get("c"), "c", game, prefix, lang, fix_data, names)
+            parts.append(f"移除错配配偶：<del>{sp}</del>" if zh else f"Remove erroneous spouse: <del>{sp}</del>")
+        elif k == "spouse_date":
+            sp = _fmt_fix_entity(op.get("c"), "c", game, prefix, lang, fix_data, names)
+            b = html.escape(str(op.get("b") or miss), quote=False)
+            a = html.escape(str(op.get("a") or cleared), quote=False)
+            parts.append(f"与{sp}婚期：<del>{b}</del> → <ins>{a}</ins>" if zh else f"Marriage to {sp}: <del>{b}</del> → <ins>{a}</ins>")
+        elif k == "rel":
+            rl = _REL_LABELS.get(op.get("rel"), (op.get("rel") or "", op.get("rel") or ""))[0 if zh else 1]
+            other = _fmt_fix_entity(op.get("other"), "c", game, prefix, lang, fix_data, names)
+            bms = "/".join(str(x) for x in (op.get("bm") or []))
+            bm_tag = f"{bms} " if bms else ""
+            parts.append(f"<ins>{bm_tag}{html.escape(rl, quote=False)} ↔ {other}</ins>")
+        elif k == "name":
+            b = html.escape(str(op.get("b") or miss), quote=False)
+            a = html.escape(str(op.get("a") or ""), quote=False)
+            parts.append(f"姓名：<del>{b}</del> → <ins>{a}</ins>" if zh else f"Name: <del>{b}</del> → <ins>{a}</ins>")
+        elif k == "gender":
+            gmap = {"m": "男" if zh else "Male", "f": "女" if zh else "Female"}
+            b = gmap.get(op.get("b"), str(op.get("b") or ""))
+            a = gmap.get(op.get("a"), str(op.get("a") or ""))
+            parts.append(f"性别：<del>{b}</del> → <ins>{a}</ins>" if zh else f"Gender: <del>{b}</del> → <ins>{a}</ins>")
+        elif k in ("dynasty", "house"):
+            lbl = ("王朝" if k == "dynasty" else "宗族") if zh else ("Dynasty" if k == "dynasty" else "House")
+            b = _fmt_fix_entity(op.get("b"), "d", game, prefix, lang, fix_data, names) if op.get("b") else miss
+            a = _fmt_fix_entity(op.get("a"), "d", game, prefix, lang, fix_data, names) if op.get("a") else cleared
+            parts.append(f"{lbl}：<del>{b}</del> → <ins>{a}</ins>" if zh else f"{lbl}: <del>{b}</del> → <ins>{a}</ins>")
+        elif k in ("country", "event", "reform"):
+            bt = (op.get("b_txt") or {}).get(lang) or (op.get("b_txt") or {}).get("en") or ""
+            at = (op.get("a_txt") or {}).get(lang) or (op.get("a_txt") or {}).get("en") or ""
+            if bt or at:
+                parts.append(f"<del>{html.escape(bt, quote=False)}</del> → <ins>{html.escape(at, quote=False)}</ins>")
+        elif k == "add_char":
+            parts.append("<ins>补全缺失史实人物</ins>" if zh else "<ins>Added missing historical figure</ins>")
+        elif k == "merge":
+            into = _fmt_fix_entity(op.get("into"), "c", game, prefix, lang, fix_data, names)
+            parts.append(f"合并重复人物至 <ins>{into}</ins>" if zh else f"Merged duplicate into <ins>{into}</ins>")
+        elif k == "concubine_add":
+            sp = _fmt_fix_entity(op.get("c"), "c", game, prefix, lang, fix_data, names)
+            parts.append(f"新增妾室：<ins>{sp}</ins>" if zh else f"Add concubine: <ins>{sp}</ins>")
+    return ("；" if zh else "; ").join(parts)
+
+
+def _describe_fix_refinement(old_y, new_y, item, game, prefix, lang, fix_data, names):
+    zh = lang == "zh"
+    notes = []
+    oc = old_y.get("changes") if isinstance(old_y.get("changes"), dict) else {}
+    nc = new_y.get("changes") if isinstance(new_y.get("changes"), dict) else {}
+    oset = oc.get("set") if isinstance(oc.get("set"), dict) else {}
+    nset = nc.get("set") if isinstance(nc.get("set"), dict) else {}
+
+    if oset.get("birth") != nset.get("birth") and nset.get("birth"):
+        ob = html.escape(str(oset.get("birth") or ("原版" if zh else "vanilla")), quote=False)
+        nb = html.escape(str(nset.get("birth")), quote=False)
+        notes.append(f"出生日期调整：<del>{ob}</del> → <ins>{nb}</ins>" if zh else f"Birth date adjusted: <del>{ob}</del> → <ins>{nb}</ins>")
+    if oc.get("birth_date") != nc.get("birth_date") and nc.get("birth_date"):
+        ob = html.escape(str(oc.get("birth_date") or ""), quote=False)
+        nb = html.escape(str(nc.get("birth_date")), quote=False)
+        notes.append(f"出生日期调整：<del>{ob}</del> → <ins>{nb}</ins>" if zh else f"Birth date adjusted: <del>{ob}</del> → <ins>{nb}</ins>")
+    if oc.get("estate") != nc.get("estate") and nc.get("estate"):
+        est = "贵族阶层" if (nc.get("estate") == "nobles_estate" and zh) else ("Nobles estate" if nc.get("estate") == "nobles_estate" else html.escape(str(nc.get("estate")), quote=False))
+        notes.append(f"补设阶层归属：<ins>{est}</ins>" if zh else f"Assigned estate: <ins>{est}</ins>")
+    if old_y.get("wikidata_qid") != new_y.get("wikidata_qid") and new_y.get("wikidata_qid"):
+        oq = html.escape(str(old_y.get("wikidata_qid") or ""), quote=False)
+        nq = html.escape(str(new_y.get("wikidata_qid")), quote=False)
+        notes.append(f"修正维基数据关联：<del>{oq}</del> → <ins>{nq}</ins>" if zh else f"Corrected Wikidata QID: <del>{oq}</del> → <ins>{nq}</ins>")
+    if oc.get("strategy") == "file_patch" and nc.get("strategy") != "file_patch":
+        notes.append("改为轻量化单条覆写（不再整文件覆盖原版历史，提升跨 Mod 兼容性）" if zh else "Migrated to lightweight targeted override (avoids overwriting full vanilla file for better cross-mod compatibility)")
+    elif oset.get("death") and not nset.get("death"):
+        notes.append("精简与原版一致或非必要的卒年覆写，缩小对原版文件的影响面" if zh else "Trimmed redundant death-date override to minimize vanilla file footprint")
+    elif oc.get("remove_date_entries") != nc.get("remove_date_entries"):
+        notes.append("精简日期块移除逻辑，提升与其他历史 Mod 的兼容性" if zh else "Simplified marriage/date removal logic for cleaner cross-mod compatibility")
+
+    if not notes and item:
+        ops_str = _fmt_fix_ops(item, game, prefix, lang, fix_data, names)
+        if ops_str:
+            notes.append(ops_str)
+    if not notes:
+        notes.append("完善人物字段与脚本兼容性" if zh else "Refined character metadata and script compatibility")
+    return ("；" if zh else "; ").join(notes)
+
+
+def _render_fix_incremental(e, game, prefix, lang, fix_data, old_map, new_map, names):
+    zh = lang == "zh"
+    items_by_id = {it["id"]: it for it in (fix_data or {}).get("items", [])}
+    added_ids = [fid for fid in new_map if fid not in old_map]
+    changed_ids = [fid for fid in new_map if fid in old_map and new_map[fid] != old_map[fid]]
+    removed_ids = [fid for fid in old_map if fid not in new_map]
+
+    def target_title(fid, ydict):
+        it = items_by_id.get(fid)
+        if it:
+            tk = it.get("tk")
+            t = it.get("t")
+            if tk in ("c", "d", "g"):
+                return _fmt_fix_entity(t, tk, game, prefix, lang, fix_data, names)
+            if it.get("ops"):
+                t_obj = it["ops"][0].get("title")
+                if isinstance(t_obj, dict):
+                    return html.escape(t_obj.get(lang) or t_obj.get("en") or fid, quote=False)
+        t = str(ydict.get("target") or fid)
+        tt = ydict.get("target_type") or ""
+        if tt in ("character_patch", "character_add", "character_merge", "historical_relation"):
+            return _fmt_fix_entity(t, "c", game, prefix, lang, fix_data, names)
+        if tt == "country_fix":
+            return _fmt_fix_entity(t, "g", game, prefix, lang, fix_data, names)
+        if tt == "dynasty_add":
+            return _fmt_fix_entity(t, "d", game, prefix, lang, fix_data, names)
+        return html.escape(t, quote=False)
+
+    cta_lbl = "打开全部修复前后可视化对比" if zh else "Open visual before-and-after comparison"
+    blocks = [f'<section class="cl-item"><p><a class="btn-primary" href="/{lang}/{prefix}fixes">{html.escape(cta_lbl)} →</a></p></section>']
+
+    if added_ids:
+        lis = []
+        for fid in added_ids:
+            it = items_by_id.get(fid)
+            hdr = target_title(fid, new_map[fid])
+            detail = _fmt_fix_ops(it, game, prefix, lang, fix_data, names) if it else ""
+            lis.append(f"<li><strong>{hdr}</strong>{('<br>' + detail) if detail else ''}</li>")
+        h2 = f"新增修复（{len(added_ids)} 项）" if zh else f"Added Fixes ({len(added_ids)})"
+        blocks.append(f'<section class="cl-item"><h2>{html.escape(h2)}</h2><ul class="cl-fix-list">{"".join(lis)}</ul></section>')
+
+    if changed_ids:
+        lis = []
+        for fid in changed_ids:
+            it = items_by_id.get(fid)
+            hdr = target_title(fid, new_map[fid])
+            detail = _describe_fix_refinement(old_map[fid], new_map[fid], it, game, prefix, lang, fix_data, names)
+            lis.append(f"<li><strong>{hdr}</strong><br>{detail}</li>")
+        h2 = f"修订与兼容性优化（{len(changed_ids)} 项）" if zh else f"Refined Fixes ({len(changed_ids)})"
+        blocks.append(f'<section class="cl-item"><h2>{html.escape(h2)}</h2><ul class="cl-fix-list">{"".join(lis)}</ul></section>')
+
+    if removed_ids:
+        h2 = f"精简移除以提升兼容性（{len(removed_ids)} 项）" if zh else f"Pruned for Compatibility ({len(removed_ids)})"
+        intro = (
+            "为减少覆盖原版历史与事件文件的数量、降低与其他大型 Mod 的冲突，以下低风险或非开局时段冗余条目已在本次版本中清理："
+            if zh
+            else "Removed low-risk or non-bookmark redundant patches to cut modified vanilla files and improve cross-mod compatibility:"
+        )
+        sum_lbl = f"查看全部 {len(removed_ids)} 项精简条目" if zh else f"Show all {len(removed_ids)} pruned entries"
+        rlis = []
+        for fid in removed_ids:
+            yd = old_map[fid]
+            hdr = target_title(fid, yd)
+            rlis.append(f"<li>{hdr}</li>")
+        blocks.append(
+            f'<section class="cl-item"><h2>{html.escape(h2)}</h2><p>{html.escape(intro)}</p>'
+            f'<details><summary>{html.escape(sum_lbl)}</summary><ul class="cl-fix-list">{"".join(rlis)}</ul></details></section>'
+        )
+
+    return blocks, len(added_ids) + len(changed_ids) + len(removed_ids)
+
+
 def main():
     entries = json.load(open(os.path.join(ROOT, "changelog", "entries.json"), encoding="utf-8"))
     NAMES = load_all_names()
     ARTWORKS = load_event_artworks()
     official = officials()
-    spot_path = os.path.join(ROOT, "web", "public", "data", "fixes", "spotlights.json")
+    fixes_dir = os.path.join(ROOT, "web", "public", "data", "fixes")
+    spot_path = os.path.join(fixes_dir, "spotlights.json")
     fix_spotlights = json.load(open(spot_path, encoding="utf-8")) if os.path.exists(spot_path) else {}
+    fix_datasets = {}
+    for g in ("ck3", "eu5"):
+        fp = os.path.join(fixes_dir, f"{g}.json")
+        if os.path.exists(fp):
+            fix_datasets[g] = json.load(open(fp, encoding="utf-8"))
+    fix_yaml_cache = {}
     os.makedirs(OUT, exist_ok=True)
     for f in glob.glob(f"{OUT}/*"):
         os.remove(f)
@@ -405,10 +655,12 @@ def main():
         kind_order = GAMES[game]["kinds"]
         counts = {"zh": 0, "en": 0}
         bodies = {"zh": [], "en": []}
-        if not e.get("from") and MODS[e["mod"]].get("showcase") == "fixes":
+        if MODS[e["mod"]].get("showcase") == "fixes" and not e.get("from"):
             sp_game = fix_spotlights.get(game) or {}
             sp_items = sp_game.get("spotlights") or []
-            total_n = sp_game.get("total") or 0
+            if (e["repo"], e["to"]) not in fix_yaml_cache:
+                fix_yaml_cache[(e["repo"], e["to"])] = _load_fix_yaml_map(e["repo"], e["to"])
+            total_n = len(fix_yaml_cache[(e["repo"], e["to"])]) or (sp_game.get("total") or 0)
             for lang in ("zh", "en"):
                 cta_lbl = "打开全部修复前后可视化对比" if lang == "zh" else "Open visual before-and-after comparison"
                 head_lbl = f"全部 {total_n:,} 处修复精选" if (lang == "zh" and total_n) else (f"Featured highlights ({total_n:,} total fixes)" if total_n else ("精选修复对比" if lang == "zh" else "Featured highlights"))
@@ -427,6 +679,18 @@ def main():
                 )
                 bodies[lang].append(block)
                 counts[lang] = total_n
+        elif MODS[e["mod"]].get("showcase") == "fixes" and e.get("from"):
+            for ref in (e["from"], e["to"]):
+                if (e["repo"], ref) not in fix_yaml_cache:
+                    fix_yaml_cache[(e["repo"], ref)] = _load_fix_yaml_map(e["repo"], ref)
+            old_map = fix_yaml_cache[(e["repo"], e["from"])]
+            new_map = fix_yaml_cache[(e["repo"], e["to"])]
+            for lang in ("zh", "en"):
+                b_list, cnt = _render_fix_incremental(
+                    e, game, prefix, lang, fix_datasets.get(game), old_map, new_map, NAMES
+                )
+                bodies[lang].extend(b_list)
+                counts[lang] = cnt
         elif e.get("from"):
             for ref in (e["from"], e["to"]):
                 if (e["repo"], ref) not in cache:

@@ -2,8 +2,8 @@
 
 Outputs (under web/public/data/fixes/):
   - spotlights.json : SSR-ready summary counts + 12 curated visual Spotlights per game
-  - ck3.json        : Full searchable/filterable dataset for all 1,974 CK3 fixes
-  - eu5.json        : Full searchable/filterable dataset for all 456 EU5 fixes
+  - ck3.json        : Full searchable/filterable dataset for all CK3 fixes
+  - eu5.json        : Full searchable/filterable dataset for all EU5 fixes
 
 Usage:
   uv run python build/build_fixes.py
@@ -515,14 +515,8 @@ def _clean_ck3_name_str(s: str, lang: str) -> str:
 
 
 def _resolve_fix_source(repo: str) -> tuple[Path, str]:
-    """Read fix YAML from the live repo HEAD and version from project.json."""
-    rdir = Path(mod_sources.repo_dir(repo))
-    pjson = rdir / "project.json"
-    if pjson.is_file():
-        ver = str(json.loads(pjson.read_text(encoding="utf-8")).get("version") or mod_sources.version(repo))
-    else:
-        ver = mod_sources.version(repo)
-    return rdir, ver
+    """Read fix YAML from the latest published release tag via mod_sources."""
+    return Path(mod_sources.source_dir(repo)), mod_sources.version(repo)
 
 
 # =============================================================================

@@ -535,8 +535,12 @@ const checks = [
 
     const clCk3 = await get('/zh/changelog/ck3-fixes-1.0.0')
     const clEu5 = await get('/zh/changelog/eu5-fixes-1.0.0')
+    const clCk3v11 = await get('/zh/changelog/ck3-fixes-1.1.0')
+    const clEu5v11 = await get('/zh/changelog/eu5-fixes-1.1.0')
     assert.equal(clCk3.status, 200, 'CK3 fixes v1.0.0 changelog returns 200')
     assert.equal(clEu5.status, 200, 'EU5 fixes v1.0.0 changelog returns 200')
+    assert.equal(clCk3v11.status, 200, 'CK3 fixes v1.1.0 changelog returns 200')
+    assert.equal(clEu5v11.status, 200, 'EU5 fixes v1.1.0 changelog returns 200')
     assert.ok(clCk3.text.includes('/zh/ck3/fixes') && clEu5.text.includes('/zh/eu5/fixes'), 'Changelogs link to visual showcase')
   },
 ]
