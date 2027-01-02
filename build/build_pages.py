@@ -236,6 +236,7 @@ def main():
     hub_urls = []
     for lang in LANG_CODES:
         hub_urls.append(f"{SITE}/{lang}/")
+        hub_urls.append(f"{SITE}/{lang}/community")
         if lang in ("zh", "en"):
             hub_urls.append(f"{SITE}/{lang}/changelog")
         for g in ("eu5", "eu4", "ck3", "v3"):
@@ -319,6 +320,7 @@ def main():
 - Victoria 3: {SITE}/{{lang}}/v3/{{kind}}/{{id}}  ({len(v3_k)} kinds: {", ".join(v3_k)})
 - Category indexes (HTML & Markdown): {SITE}/{{lang}}/{{game}}/list/{{kind}} (append `.md` or send `Accept: text/markdown`)
 - Changelogs across all {mod_count} mods (HTML & Markdown): {SITE}/{{lang}}/changelog (or `{SITE}/{{lang}}/changelog.md`)
+- Community Contributors Honor Wall (HTML & Markdown, all 11 languages): {SITE}/{{lang}}/community (or `{SITE}/{{lang}}/community.md`)
 - **AI Agent & Markdown access (recommended)**: Append `.md` to any article, category index, or changelog URL, OR send `Accept: text/markdown` to any article, category index, changelog, game portal, or hub URL to receive clean, token-efficient Markdown directly (with CJK-aware `x-markdown-tokens` header, canonical URL, Wikidata links, event artwork URLs, and related links). AI crawlers and agents are explicitly welcomed.
 - Machine discovery: `{SITE}/.well-known/api-catalog` (RFC 9727 linkset), `{SITE}/sitemap.xml`, `{SITE}/robots.txt`
 

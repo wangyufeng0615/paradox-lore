@@ -47,6 +47,7 @@ h.update(template)
   .update(readFileSync(new URL('../worker/index.js', import.meta.url)))
   .update(readFileSync(new URL('../worker/cta-og-helpers.js', import.meta.url)))
   .update(readFileSync(new URL('../worker/seo-helpers.js', import.meta.url)))
+  .update(readFileSync(new URL('../worker/community-page.js', import.meta.url)))
 const id = h.digest('hex').slice(0, 10)
 const tmp = join(DIST, `data-${dataId}`)
 renameSync(dataDir, tmp)
@@ -101,6 +102,9 @@ writeFileSync(join(DIST, '_headers'), `/*
   Cross-Origin-Resource-Policy: same-origin
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Resource-Policy: same-origin
+/avatars/*
+  Cache-Control: public, max-age=2592000, s-maxage=31536000
   Cross-Origin-Resource-Policy: same-origin
 /data/*
   Cache-Control: public, max-age=31536000, immutable
