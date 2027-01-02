@@ -11,6 +11,7 @@ import json
 import os
 import re
 import subprocess
+from urllib.parse import quote
 
 import yaml
 
@@ -232,6 +233,62 @@ def load_all_names():
     return out
 
 
+
+def load_event_artworks():
+    """{(game, "event", id): {"art": stem, "plaque": {"en": ..., "zh": ...}}}"""
+    out = {}
+    data_dir = os.path.join(ROOT, "web", "public", "data")
+    art_dir = os.path.join(data_dir, "art")
+    for game in ("ck3", "eu5"):
+        m_dir = os.path.join(data_dir, "m", game, "event")
+        if not os.path.isdir(m_dir):
+            continue
+        for fp in glob.glob(os.path.join(m_dir, "*.json")):
+            shard = json.load(open(fp, encoding="utf-8"))
+            for key, meta in shard.items():
+                if not key.startswith("event:"):
+                    continue
+                stem = (meta.get("art") or "").strip()
+                if not stem or not os.path.isfile(os.path.join(art_dir, f"{stem}.webp")):
+                    continue
+                eid = key.split(":", 1)[1]
+                out[(game, "event", eid)] = {"art": stem, "plaque": {"en": "", "zh": ""}}
+        for lang in ("en", "zh"):
+            tx_dir = os.path.join(data_dir, "tx", game, lang, "event")
+            if not os.path.isdir(tx_dir):
+                continue
+            for fp in glob.glob(os.path.join(tx_dir, "*.json")):
+                shard = json.load(open(fp, encoding="utf-8"))
+                for key, tx in shard.items():
+                    if not key.startswith("event:") or not isinstance(tx, list) or len(tx) < 3:
+                        continue
+                    extra = tx[2]
+                    if not isinstance(extra, dict):
+                        continue
+                    eid = key.split(":", 1)[1]
+                    entry = out.get((game, "event", eid))
+                    if entry and extra.get("a"):
+                        entry["plaque"][lang] = str(extra["a"]).strip()
+    return out
+
+
+def render_artwork(art_info, lang, href, alt_fallback, eager=False):
+    if not art_info or not art_info.get("art"):
+        return ""
+    stem = quote(art_info["art"], safe="")
+    plaques = art_info.get("plaque") or {}
+    cap = plaques.get(lang) or plaques.get("en") or ""
+    alt = html.escape(cap or alt_fallback, quote=True)
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    img = (
+        f'<img src="__DATA__/art/{stem}.webp" width="800" height="320" '
+        f'alt="{alt}" {loading} decoding="async" />'
+    )
+    media = f'<a href="{html.escape(href, quote=True)}">{img}</a>' if href else img
+    figcap = f"<figcaption>{html.escape(cap, quote=False)}</figcaption>" if cap else ""
+    return f'<figure class="ev-art cl-art">{media}{figcap}</figure>'
+
+
 def officials():
     out = {}
     if os.path.exists(OFFICIAL):
@@ -251,6 +308,7 @@ def officials():
 def main():
     entries = json.load(open(os.path.join(ROOT, "changelog", "entries.json"), encoding="utf-8"))
     NAMES = load_all_names()
+    ARTWORKS = load_event_artworks()
     official = officials()
     os.makedirs(OUT, exist_ok=True)
     for f in glob.glob(f"{OUT}/*"):
@@ -283,11 +341,20 @@ def main():
                     paras = render(paragraphs(o[lang], n[lang], lang))
                     if not paras:
                         continue
-                    label = html.escape((nm or {}).get(lang) or (nm or {}).get("en") or i, quote=False)
-                    title = f'<a href="/{lang}/{prefix}{kind}/{html.escape(i)}">{label}</a>' if nm else label
+                    raw_label = (nm or {}).get(lang) or (nm or {}).get("en") or i
+                    label = html.escape(raw_label, quote=False)
+                    href = f"/{lang}/{prefix}{kind}/{i}" if nm else ""
+                    title = f'<a href="{html.escape(href, quote=True)}">{label}</a>' if href else label
+                    art_html = render_artwork(
+                        ARTWORKS.get((game, kind, i)),
+                        lang,
+                        href,
+                        raw_label,
+                        eager=(len(bodies[lang]) % PAGE) < 2,
+                    )
                     bodies[lang].append(
                         f'<section class="cl-item" id="{html.escape(anchor)}"><h2>{title}'
-                        f'<a class="cl-anchor" href="#{html.escape(anchor)}" aria-label="#">#</a></h2>{"".join(paras)}</section>'
+                        f'<a class="cl-anchor" href="#{html.escape(anchor)}" aria-label="#">#</a></h2>{art_html}{"".join(paras)}</section>'
                     )
                     counts[lang] += 1
         pages = {}

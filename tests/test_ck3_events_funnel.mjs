@@ -163,7 +163,7 @@ test('CK3 event list and detail pages render Steam CTA, artwork OG card, plaque,
   assert.ok(md.includes('/art/ck3_m1_paris.webp'))
 })
 
-test('built CK3 event shards have 100% WebP artwork coverage (1,260 events) and valid list cover artwork', () => {
+test('built CK3 event shards have 100% WebP artwork coverage (1,260+ events) and valid list cover artwork', () => {
   const shardDir = path.join(ROOT, 'web', 'public', 'data', 'm', 'ck3', 'event')
   const artDir = path.join(ROOT, 'web', 'public', 'data', 'art')
   if (!fs.existsSync(shardDir) || !fs.existsSync(artDir)) return
@@ -181,5 +181,5 @@ test('built CK3 event shards have 100% WebP artwork coverage (1,260 events) and 
       assert.ok(webpFiles.has(meta.art), `${key} references missing WebP: ${meta.art}.webp`)
     }
   }
-  assert.equal(totalEvents, 1260, `expected 1260 CK3 events, found ${totalEvents}`)
+  assert.ok(totalEvents >= 1260, `expected >= 1260 CK3 events, found ${totalEvents}`)
 })

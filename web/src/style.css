@@ -266,6 +266,9 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--line2);
 .changelog h2 { font-size: 19px; margin: 26px 0 6px; }
 .cl-item { scroll-margin-top: calc(var(--top) + 12px); }
 .cl-item p { font-family: var(--read); font-size: 15.5px; line-height: 1.75; margin: 0 0 8px; }
+.cl-art { margin: 10px 0 12px; }
+.cl-art > a { display: block; }
+.cl-art > a:hover img { filter: brightness(1.04); }
 .cl-anchor { margin-left: 8px; color: var(--line2); font-family: var(--sans); font-size: 15px; visibility: hidden; }
 .cl-item h2:hover .cl-anchor, .cl-item:target .cl-anchor { visibility: visible; }
 .cl-item:target h2 a:first-child { color: var(--accent); }

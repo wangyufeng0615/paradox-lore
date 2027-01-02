@@ -1100,7 +1100,7 @@ function changelogHtml(c, lang, page, body) {
     + `<span class="cl-meta">${esc(modName(c.mod, lang))} · v${esc(c.version)} · ${esc(c.date)}${cnt ? ` · ${esc(t.changes(cnt))}` : ''}</span>`
     + `<p class="cl-sum">${esc(pickPair(c.summary.en, c.summary.zh, lang))}</p>`
     + pager
-    + (body || `<p class="cl-empty">${esc(t.unchanged)}</p>`)
+    + (body ? body.replaceAll('__DATA__/', `${BUILD.data}/`) : `<p class="cl-empty">${esc(t.unchanged)}</p>`)
     + pager
     + `</article>`
 }

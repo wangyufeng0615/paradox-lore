@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
-from changelog import paragraphs, render
+from changelog import paragraphs, render, render_artwork
 
 
 class ChangelogParagraphsTests(unittest.TestCase):
@@ -58,6 +58,26 @@ class ChangelogParagraphsTests(unittest.TestCase):
         same = "One paragraph.\n\nTwo paragraphs."
         self.assertEqual(paragraphs(same, same, "en"), [])
         self.assertEqual(paragraphs("One   paragraph.\n\nTwo  paragraphs.", "One paragraph.\n\nTwo paragraphs.", "en"), [])
+
+    def test_render_artwork_includes_lazy_image_link_and_plaque(self):
+        art = {
+            "art": "ck3_v120_ch26_01",
+            "plaque": {"zh": "《克雷西战役》，约 1470 年", "en": "Battle of Crecy, c. 1470"},
+        }
+        out_lazy = render_artwork(art, "zh", "/zh/ck3/event/ck3he_v120_a.0001", "备选标题", eager=False)
+        self.assertIn('class="ev-art cl-art"', out_lazy)
+        self.assertIn('href="/zh/ck3/event/ck3he_v120_a.0001"', out_lazy)
+        self.assertIn('src="__DATA__/art/ck3_v120_ch26_01.webp"', out_lazy)
+        self.assertIn('loading="lazy"', out_lazy)
+        self.assertIn("<figcaption>《克雷西战役》，约 1470 年</figcaption>", out_lazy)
+
+        out_eager = render_artwork(art, "en", "/en/ck3/event/ck3he_v120_a.0001", "Fallback", eager=True)
+        self.assertIn('fetchpriority="high"', out_eager)
+        self.assertNotIn('loading="lazy"', out_eager)
+        self.assertIn("<figcaption>Battle of Crecy, c. 1470</figcaption>", out_eager)
+
+    def test_render_artwork_empty_when_missing(self):
+        self.assertEqual(render_artwork(None, "zh", "/zh/ck3/event/x", "X"), "")
 
 
 if __name__ == "__main__":
