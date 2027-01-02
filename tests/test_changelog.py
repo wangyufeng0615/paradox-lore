@@ -1,10 +1,13 @@
-"""Unit tests for build/changelog.py full-text diff rendering."""
+"""Unit tests for build/changelog.py, build/changelog_sync.py, and changelog/entries.json."""
+import json
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
-from changelog import paragraphs, render, render_artwork
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "build"))
+from changelog import REPOS, paragraphs, render, render_artwork
+from changelog_sync import _EN_DANGLING_END, _has_unclosed_comma_list, title_of
 
 
 class ChangelogParagraphsTests(unittest.TestCase):
@@ -78,6 +81,70 @@ class ChangelogParagraphsTests(unittest.TestCase):
 
     def test_render_artwork_empty_when_missing(self):
         self.assertEqual(render_artwork(None, "zh", "/zh/ck3/event/x", "X"), "")
+
+
+class ChangelogSyncAndDataTests(unittest.TestCase):
+    def test_eu5_more_historical_events_registered_and_synced(self):
+        self.assertIn("eu5-more-historical-events", REPOS)
+        self.assertEqual(REPOS["eu5-more-historical-events"]["game"], "eu5")
+        self.assertEqual(REPOS["eu5-more-historical-events"]["kind"], "event")
+
+        entries = json.loads((ROOT / "changelog" / "entries.json").read_text(encoding="utf-8"))
+        mhe = [e for e in entries if e.get("repo") == "eu5-more-historical-events"]
+        self.assertGreaterEqual(len(mhe), 11, f"Expected >= 11 EU5 event releases, found {len(mhe)}")
+        versions = {e["version"] for e in mhe}
+        for req_ver in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.3.1"):
+            self.assertIn(req_ver, versions)
+        for e in mhe:
+            self.assertEqual(e["mod"], "3864936534")
+            self.assertTrue(e["title"]["en"] and e["title"]["zh"])
+            self.assertTrue(e["summary"]["en"] and e["summary"]["zh"])
+            self.assertNotIn("—", e["title"]["en"])
+            self.assertNotIn("——", e["title"]["zh"])
+
+    def test_title_of_preserves_complete_english_phrases(self):
+        self.assertEqual(
+            title_of(
+                "Rewrote crossover and literary character descriptions in an immersive in-world medieval tone, removed out-of-world joke entries.",
+                "en",
+            ),
+            "Rewrote crossover and literary character descriptions",
+        )
+        self.assertEqual(
+            title_of(
+                "Added easter-egg and legendary entries across all 9 languages: Kingdom Come: Deliverance (Henry, Band of Bastards).",
+                "en",
+            ),
+            "Added easter-egg and legendary entries across all 9 languages",
+        )
+        self.assertEqual(
+            title_of(
+                "Applied US Midwest, Mountain West, Southwest, and Plains player feedback across all 11 official languages: relocated misplaced major cities.",
+                "en",
+            ),
+            "Applied US Midwest, Mountain West, Southwest, and Plains player feedback",
+        )
+        self.assertEqual(
+            title_of(
+                "House tooltips now show the dynasty's description for a dynasty's main house when that house has no entry of its own.",
+                "en",
+            ),
+            "House tooltips now show the dynasty's description for a dynasty's main house",
+        )
+
+    def test_zero_truncated_english_titles_in_entries_json(self):
+        entries = json.loads((ROOT / "changelog" / "entries.json").read_text(encoding="utf-8"))
+        # Allow valid standalone past-participle endings like "locations revised" and "and more"
+        dangling = _EN_DANGLING_END - {"revised", "more"}
+        for e in entries:
+            ten = (e["title"]["en"] or "").strip()
+            self.assertTrue(ten, f"Empty EN title on {e['id']}")
+            self.assertFalse(ten.endswith(("…", "...")), f"Ellipsis-truncated EN title on {e['id']}: {ten}")
+            last_word = ten.split()[-1].lower().strip(".,;:-")
+            self.assertNotIn(last_word, dangling, f"Dangling EN title end on {e['id']}: {ten}")
+            if ", " in ten and "&" not in ten:
+                self.assertFalse(_has_unclosed_comma_list(ten), f"Unclosed comma list in EN title on {e['id']}: {ten}")
+            self.assertFalse(ten.lower().startswith("version "), f"Raw version placeholder title on {e['id']}: {ten}")
 
 
 if __name__ == "__main__":
