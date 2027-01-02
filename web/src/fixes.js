@@ -90,7 +90,7 @@ function renderCharRef(val, data, nmMap, game, lang, ft) {
   if (val == null || val === '') return esc(ft.missing)
   if (typeof val === 'object') {
     if (val.broken) return `${esc(ft.brokenRef)} <span class="fix-row-id">(#${esc(val.broken)})</span>`
-    if (val.raw) return esc(String(val.raw))
+    if (val.raw) return esc(typeof val.raw === 'object' ? pickLoc(val.raw, lang) : String(val.raw))
   }
   return renderLink(charInfo(data, nmMap, game, String(val), lang))
 }
@@ -262,6 +262,7 @@ export async function mountFixesExplorer(slot, game, { lang = LANG } = {}) {
   let curReg = sp.get('reg') || ''
   let curBm = sp.get('bm') || ''
   let onlyBio = sp.get('bio') === '1'
+  let onlyAlive = game === 'ck3' && sp.get('alive') === '1'
   let query = sp.get('q') || ''
 
   const catCounts = new Map()
@@ -310,12 +311,17 @@ export async function mountFixesExplorer(slot, game, { lang = LANG } = {}) {
       + `</select>`
     : ''
 
+  const aliveBtnHtml = game === 'ck3'
+    ? `<button type="button" class="fix-bio-toggle${onlyAlive ? ' on' : ''}" id="fix-alive" aria-pressed="${onlyAlive ? 'true' : 'false'}">${esc(ft.aliveAtBm)}</button>`
+    : ''
+
   slot.innerHTML = `<div class="fix-explorer">`
     + `<div class="tfacets"><div class="fpills" role="group" aria-label="${esc(ft.allCats)}">${catPillsHtml}</div></div>`
     + `<div class="fix-bar">`
     + `<input class="t-q" id="fix-q" type="search" value="${esc(query)}" placeholder="${esc(ft.searchPh)}" autocomplete="off" spellcheck="false" />`
     + `<select class="fsel" id="fix-reg" aria-label="${esc(ft.allRegions)}">${regOptsHtml}</select>`
     + bmSelHtml
+    + aliveBtnHtml
     + `<button type="button" class="fix-bio-toggle${onlyBio ? ' on' : ''}" id="fix-bio" aria-pressed="${onlyBio ? 'true' : 'false'}">${esc(ft.onlyBio)}</button>`
     + `<span class="t-cnt" id="fix-cnt"></span>`
     + `</div>`
@@ -328,6 +334,7 @@ export async function mountFixesExplorer(slot, game, { lang = LANG } = {}) {
   const qInput = slot.querySelector('#fix-q')
   const regSel = slot.querySelector('#fix-reg')
   const bmSel = slot.querySelector('#fix-bm')
+  const aliveBtn = slot.querySelector('#fix-alive')
   const bioBtn = slot.querySelector('#fix-bio')
 
   let filtered = []
@@ -340,6 +347,7 @@ export async function mountFixesExplorer(slot, game, { lang = LANG } = {}) {
     setOrDel('cat', curCat)
     setOrDel('reg', curReg)
     setOrDel('bm', curBm)
+    setOrDel('alive', onlyAlive ? '1' : '')
     setOrDel('bio', onlyBio ? '1' : '')
     setOrDel('q', query.trim())
     const next = u.pathname + (u.searchParams.toString() ? `?${u.searchParams.toString()}` : '') + u.hash
@@ -395,6 +403,7 @@ export async function mountFixesExplorer(slot, game, { lang = LANG } = {}) {
       if (curCat && it.cat !== curCat) return false
       if (curReg && it.reg !== curReg) return false
       if (curBm && !(it.bm || []).map(String).includes(curBm)) return false
+      if (onlyAlive && !(Array.isArray(it.bm) && it.bm.length > 0)) return false
       if (onlyBio && !it.bio) return false
       for (const term of terms) if (!it._hay.includes(term)) return false
       return true
@@ -420,6 +429,12 @@ export async function mountFixesExplorer(slot, game, { lang = LANG } = {}) {
   })
   regSel?.addEventListener('change', () => { curReg = regSel.value; applyFilters() })
   bmSel?.addEventListener('change', () => { curBm = bmSel.value; applyFilters() })
+  aliveBtn?.addEventListener('click', () => {
+    onlyAlive = !onlyAlive
+    aliveBtn.classList.toggle('on', onlyAlive)
+    aliveBtn.setAttribute('aria-pressed', onlyAlive ? 'true' : 'false')
+    applyFilters()
+  })
   bioBtn?.addEventListener('click', () => {
     onlyBio = !onlyBio
     bioBtn.classList.toggle('on', onlyBio)

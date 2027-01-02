@@ -1,5 +1,131 @@
 [
  {
+  "id": "events-1.3.2",
+  "version": "1.3.2",
+  "date": "2027-01-02",
+  "mod": "3864936534",
+  "repo": "eu5-more-historical-events",
+  "from": "v1.3.1",
+  "to": "v1.3.2",
+  "title": {
+   "zh": "重写全 11 语种事件选项悬停提示为沉浸式历史语句",
+   "en": "Rewrote event option hover tooltips into immersive historical lines"
+  },
+  "summary": {
+   "zh": "重写全 11 语种事件选项悬停提示为沉浸式历史语句，移除所有出戏说明。",
+   "en": "Rewrote all event option hover tooltips across all 11 languages into immersive historical lines, removing out-of-character notes."
+  },
+  "auto": true
+ },
+ {
+  "id": "v3-1.9.1",
+  "version": "1.9.1",
+  "date": "2027-01-02",
+  "mod": "3845677160",
+  "repo": "v3-descriptions-expanded",
+  "from": "v1.9.0",
+  "to": "v1.9.1",
+  "title": {
+   "zh": "吸纳社区勘误",
+   "en": "Corrected 52 entries from community contributions and rewrote 5 literary bios"
+  },
+  "summary": {
+   "zh": "吸纳社区勘误，修订 52 条历史公司、人物、地域与城市的史实、年代与中文译名，并以十九世纪纪传笔法重写 5 位文学彩蛋人物传记（全 11 语）。",
+   "en": "Corrected historical facts, timelines, and Chinese translations for 52 companies, characters, states, and cities from community contributions, and rewrote 5 literary character biographies in period chronicle style across all 11 official languages."
+  },
+  "auto": true
+ },
+ {
+  "id": "ck3-events-1.2.2",
+  "version": "1.2.2",
+  "date": "2027-01-02",
+  "mod": "3865758641",
+  "repo": "ck3-historical-echoes",
+  "from": "v1.2.1",
+  "to": "v1.2.2",
+  "title": {
+   "zh": "修复全 9 种语言的古画展签截断问题",
+   "en": "Fixed museum artwork plaque truncation across all 9 languages"
+  },
+  "summary": {
+   "zh": "修复全 9 种语言的古画展签截断问题（支持多行显示与悬停完整查看），收紧史实注 1453 年时间线并清理出戏措辞。",
+   "en": "Fixed museum artwork plaque truncation across all 9 languages (multiline wrap and hover tooltip) and tightened 1453 historical note cutoffs and immersion wording."
+  },
+  "auto": true
+ },
+ {
+  "id": "ck3-1.24.2",
+  "version": "1.24.2",
+  "date": "2027-01-02",
+  "mod": "3846107142",
+  "repo": "ck3-descriptions-expanded",
+  "from": "v1.24.1",
+  "to": "v1.24.2",
+  "title": {
+   "zh": "润色残余传说人物、学者家族与纹章词条为纯沉浸中世…",
+   "en": "Polished legendary, scholar-house, and heraldic entries into medieval tone"
+  },
+  "summary": {
+   "zh": "润色残余传说人物、学者家族与纹章词条为纯沉浸中世纪语境，清除超年代措辞，并补全关联模组链接。",
+   "en": "Polished remaining legendary, scholar-house, and heraldic entries into an immersive medieval tone, removed post-1453 wording, and added companion mod links."
+  },
+  "auto": true
+ },
+ {
+  "id": "expanded-1.7.1",
+  "version": "1.7.1",
+  "date": "2027-01-02",
+  "mod": "3838927963",
+  "repo": "eu5-descriptions-expanded",
+  "from": "v1.7.0",
+  "to": "v1.7.1",
+  "title": {
+   "zh": "全 11 种官方语言润色修正多条文化、王朝与语言…",
+   "en": "Polished culture, dynasty, and language entries for era immersion"
+  },
+  "summary": {
+   "zh": "全 11 种官方语言润色修正多条文化、王朝与语言词条，清除出戏表述与超年代内容，并加入自动化沉浸感校验。",
+   "en": "Polished culture, dynasty, and language entries across all 11 languages to remove editorial phrasing and post-1837 anachronisms, and added automated immersion checks."
+  },
+  "auto": true
+ },
+ {
+  "id": "characters-1.5.1",
+  "version": "1.5.1",
+  "date": "2027-01-02",
+  "mod": "3833397845",
+  "repo": "eu5-character-descriptions",
+  "from": "v1.5.0",
+  "to": "v1.5.1",
+  "title": {
+   "zh": "修订全 11 种官方语言的加夫列尔·阿隆索·德·…",
+   "en": "Refined Gabriel Alonso de Herrera's biography and added immersion linting"
+  },
+  "summary": {
+   "zh": "修订全 11 种官方语言的加夫列尔·阿隆索·德·埃雷拉生平措辞以贴合历史时代，新增全 11 语自动化沉浸感校验规则，并更新创意工坊页面说明。",
+   "en": "Refined Gabriel Alonso de Herrera's biography across all 11 official languages to keep wording within the historical era, added automated immersion linting across all 11 languages, and refreshed Workshop descriptions."
+  },
+  "auto": true
+ },
+ {
+  "id": "tiles-1.5.13",
+  "version": "1.5.13",
+  "date": "2027-01-02",
+  "mod": "3830305546",
+  "repo": "eu5-location-descriptions",
+  "from": "v1.5.12",
+  "to": "v1.5.13",
+  "title": {
+   "zh": "修订全 11 种官方语言共 16 处地块介绍",
+   "en": "Refined 16 location entries across all 11 official languages"
+  },
+  "summary": {
+   "zh": "修订全 11 种官方语言共 16 处地块介绍（含彼尔姆、代奥米德海与拜尔恩格里斯等），清除 1837 年后时代错位与编辑口吻瑕疵，并新增自动化正文防泄漏校验。",
+   "en": "Refined 16 location entries across all 11 official languages (including Perm, Diomede Sea, and Beilngries) to remove post-1837 anachronisms and editorial phrasing, and added automated content-leak checks."
+  },
+  "auto": true
+ },
+ {
   "id": "v3-1.9.0",
   "version": "1.9.0",
   "date": "2027-01-02",

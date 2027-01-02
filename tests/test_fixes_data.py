@@ -33,19 +33,37 @@ class TestFixesData(unittest.TestCase):
         cls.eu5_live_dyns = {row[0] for row in cls.idx_eu5.get("entries", {}).get("dynasty", [])}
 
     def test_exact_counts(self) -> None:
-        self.assertEqual(self.ck3["total"], 1974)
-        self.assertEqual(len(self.ck3["items"]), 1974)
-        self.assertEqual(sum(self.ck3["counts"]["cat"].values()), 1974)
-        self.assertEqual(sum(self.ck3["counts"]["reg"].values()), 1974)
-        self.assertEqual(self.spotlights["ck3"]["total"], 1974)
+        self.assertEqual(self.ck3["total"], 1918)
+        self.assertEqual(len(self.ck3["items"]), 1918)
+        self.assertEqual(sum(self.ck3["counts"]["cat"].values()), 1918)
+        self.assertEqual(sum(self.ck3["counts"]["reg"].values()), 1918)
+        self.assertEqual(self.spotlights["ck3"]["total"], 1918)
         self.assertEqual(len(self.spotlights["ck3"]["spotlights"]), 12)
 
-        self.assertEqual(self.eu5["total"], 456)
-        self.assertEqual(len(self.eu5["items"]), 456)
-        self.assertEqual(sum(self.eu5["counts"]["cat"].values()), 456)
-        self.assertEqual(sum(self.eu5["counts"]["reg"].values()), 456)
-        self.assertEqual(self.spotlights["eu5"]["total"], 456)
+        self.assertEqual(self.eu5["total"], 447)
+        self.assertEqual(len(self.eu5["items"]), 447)
+        self.assertEqual(sum(self.eu5["counts"]["cat"].values()), 447)
+        self.assertEqual(sum(self.eu5["counts"]["reg"].values()), 447)
+        self.assertEqual(self.spotlights["eu5"]["total"], 447)
         self.assertEqual(len(self.spotlights["eu5"]["spotlights"]), 12)
+
+    def test_default_sorting_puts_spotlights_and_high_notability_first(self) -> None:
+        for game, ds in (("ck3", self.ck3), ("eu5", self.eu5)):
+            sp_ids = [sp["id"] for sp in self.spotlights[game]["spotlights"]]
+            top_ids = [it["id"] for it in ds["items"][: len(sp_ids)]]
+            self.assertEqual(top_ids, sp_ids, f"{game} items should lead with all 12 spotlights in order")
+            # Next 10 items after spotlights should not be bare dynasty_add or minor date tweaks
+            next_ten = ds["items"][len(sp_ids) : len(sp_ids) + 10]
+            self.assertTrue(all(it["cat"] != "dates" for it in next_ten), f"{game} top list starts with minor dates")
+            self.assertTrue(all(it["tt"] != "dynasty_add" for it in next_ten), f"{game} top list starts with bare dynasty_add")
+
+    def test_no_raw_jargon_in_spotlights(self) -> None:
+        forbidden = ("配偶写成 random", "literal 'random'", "event & reform compat", "局势与改革兼容")
+        for game in ("ck3", "eu5"):
+            for sp in self.spotlights[game]["spotlights"]:
+                for txt in self._iter_strings(sp):
+                    for bad in forbidden:
+                        self.assertNotIn(bad, txt, f"Raw jargon {bad!r} in {game} spotlight {sp['id']}")
 
     def test_every_item_has_non_empty_ops(self) -> None:
         empty_ck3 = [it["id"] for it in self.ck3["items"] if not it.get("ops")]

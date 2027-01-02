@@ -1068,7 +1068,43 @@ html[lang="fr"], html[lang="de"], html[lang="es"], html[lang="pt-BR"], html[lang
 }
 .fix-card-name a.wl:hover { text-decoration-color: var(--link); }
 .fix-years { font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--faint); font-variant-numeric: tabular-nums; margin-left: 4px; }
-.fix-side-refs { font-size: 12px; opacity: 0.9; }
+.fix-card-headline {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.4;
+  margin-top: -4px;
+}
+.fix-card-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: -2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.fix-rel-k {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.fix-rel-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.fix-rel-chip a.wl {
+  color: var(--link);
+  text-decoration: none;
+}
+.fix-rel-chip a.wl:hover { text-decoration: underline; }
 .fix-card-meta {
   flex: none;
   display: inline-flex;

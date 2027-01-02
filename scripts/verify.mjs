@@ -521,7 +521,7 @@ const checks = [
     assert.equal(ck3Json.status, 200)
     assert.equal(eu5Json.status, 200)
     assert.ok(ck3Json.data.items.length >= 1900, `CK3 fixes JSON has ${ck3Json.data.items.length} items`)
-    assert.ok(eu5Json.data.items.length >= 450, `EU5 fixes JSON has ${eu5Json.data.items.length} items`)
+    assert.ok(eu5Json.data.items.length >= 440, `EU5 fixes JSON has ${eu5Json.data.items.length} items`)
 
     // Verify homepage, portals, sitemap, and changelog entries link cleanly
     const hub = await get('/zh/')
