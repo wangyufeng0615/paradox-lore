@@ -30,7 +30,7 @@ test('fixesPath, modPrimaryPath, and modCount route showcase mods cleanly', () =
   assert.equal(modCount(EU5_FIXES_MOD_ID, null, buildFixes), 456)
 })
 
-test('all 11 UI languages have localized FIX_UI copy with zero em-dashes and zero emoji', () => {
+test('all 11 UI languages have localized FIX_UI copy with zero em-dashes, zero emoji, and accurate companion titles', () => {
   const EM_DASH_RE = /——|—|--/
   const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u
   for (const lang of LANG_CODES) {
@@ -41,9 +41,23 @@ test('all 11 UI languages have localized FIX_UI copy with zero em-dashes and zer
       assert.ok(!EM_DASH_RE.test(v), `FIX_UI.${lang}.${k} contains em-dash: ${v}`)
       assert.ok(!EMOJI_RE.test(v), `FIX_UI.${lang}.${k} contains emoji: ${v}`)
     }
+    assert.ok(!ft.pairTitleCk3.includes('Descriptions Expanded'), `FIX_UI.${lang}.pairTitleCk3 hardcodes internal repo name`)
+    assert.ok(!ft.pairDescCk3.includes('30,000+ historical biographies'), `FIX_UI.${lang}.pairDescCk3 overstates character bios`)
+    assert.ok(FIX_UI[lang].pairDescCk3, `missing localized FIX_UI.${lang}.pairDescCk3`)
+    assert.ok(FIX_UI[lang].pairBtnCk3, `missing localized FIX_UI.${lang}.pairBtnCk3`)
+    assert.ok(FIX_UI[lang].pairDescEu5, `missing localized FIX_UI.${lang}.pairDescEu5`)
+    assert.ok(FIX_UI[lang].pairBtnEu5, `missing localized FIX_UI.${lang}.pairBtnEu5`)
+    assert.ok(FIX_UI[lang].aliveAtBm, `missing localized FIX_UI.${lang}.aliveAtBm`)
+    assert.ok(FIX_UI[lang].related, `missing localized FIX_UI.${lang}.related`)
     assert.ok(MODS[CK3_FIXES_MOD_ID][lang], `missing CK3 fixes mod name for ${lang}`)
     assert.ok(MODS[EU5_FIXES_MOD_ID][lang], `missing EU5 fixes mod name for ${lang}`)
   }
+  assert.ok(FIX_UI.zh.pairTitleEu5.includes('所有历史人物的描述'))
+  assert.ok(FIX_UI.zh.pairDescEu5.includes('所有历史人物的描述'))
+  assert.ok(!FIX_UI.zh.pairTitleEu5.includes('所有历史人物介绍'))
+  assert.ok(!FIX_UI.zh.pairDescEu5.includes('所有历史人物介绍'))
+  assert.ok(FIX_UI.en.pairDescCk3.includes('30,000+ historical entries (16,000+ character bios)'))
+  assert.ok(FIX_UI.zh.pairDescCk3.includes('3 万+ 条历史词条（含 1.6 万+ 人物生平）'))
   for (const dict of [FIX_CATS, FIX_REGIONS, FIX_RELS, FIX_FIELDS]) {
     for (const [k, vals] of Object.entries(dict)) {
       for (const [l, v] of Object.entries(vals)) {

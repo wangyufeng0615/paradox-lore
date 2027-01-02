@@ -1014,25 +1014,27 @@ function renderSpotRef(ref, game, lang) {
 function linkifySideText(side, game, lang, subjectId = null) {
   const raw = pickFixText(side?.text, lang)
   const refs = side?.refs?.length ? side.refs : (side?.ref ? [side.ref] : [])
-  if (!refs.length) return esc(raw)
+  if (!refs.length) return { html: esc(raw), related: [] }
   let htmlOut = esc(raw)
-  const extraLinks = []
+  const related = []
   for (const r of refs) {
     const nm = pickFixText(r.n, lang)
     const linkHtml = renderSpotRef(r, game, lang)
     if (!nm || !r.bio) continue
     const escNm = esc(nm)
     const baseNm = esc(nm.replace(/\s*[（(].*$/, '').trim())
+    const shortNm = baseNm.includes('·') ? baseNm.split('·').pop().trim() : ''
     if (htmlOut.includes(escNm)) {
       htmlOut = htmlOut.replace(escNm, linkHtml)
     } else if (baseNm && baseNm.length >= 2 && htmlOut.includes(baseNm)) {
       htmlOut = htmlOut.replace(baseNm, `<a class="wl" href="${entryPath(lang, game, r.kind || 'character', r.id)}">${baseNm}</a>`)
+    } else if (shortNm && shortNm.length >= 2 && htmlOut.includes(shortNm)) {
+      htmlOut = htmlOut.replace(shortNm, `<a class="wl" href="${entryPath(lang, game, r.kind || 'character', r.id)}">${shortNm}</a>`)
     } else if (r.id !== subjectId) {
-      extraLinks.push(linkHtml)
+      related.push({ key: `${r.kind || 'character'}:${r.id}`, html: linkHtml })
     }
   }
-  if (extraLinks.length) htmlOut += ` <span class="fix-side-refs">(${extraLinks.join(' · ')})</span>`
-  return htmlOut
+  return { html: htmlOut, related }
 }
 
 function combineSideLabel(prefix, lbl) {
@@ -1052,9 +1054,12 @@ function renderSpotlightCardHtml(sp, game, lang, ft) {
   const subjId = sp.subject?.id || null
   const subjHtml = sp.subject ? renderSpotRef(sp.subject, game, lang) : ''
   const years = sp.subject?.years ? ` <span class="fix-years">${esc(sp.subject.years)}</span>` : ''
-  const cardHead = subjHtml ? `${subjHtml}${years}` : esc(pickFixText(sp.title, lang))
+  const titleText = pickFixText(sp.title, lang)
+  const cardHead = subjHtml ? `${subjHtml}${years}` : esc(titleText)
+  const headlineHtml = (subjHtml && titleText) ? `<div class="fix-card-headline">${esc(titleText)}</div>` : ''
 
   let bodyHtml = ''
+  const relatedMap = new Map()
   if (sp.viz === 'relation' && sp.after?.refs?.length >= 2) {
     const [refA, refB] = sp.after.refs
     const relLbl = pickFixText(sp.after?.label, lang) || tag
@@ -1068,16 +1073,25 @@ function renderSpotlightCardHtml(sp, game, lang, ft) {
   } else {
     const beforeLbl = combineSideLabel(ft.vanilla, pickFixText(sp.before?.label, lang))
     const afterLbl = combineSideLabel(ft.fixed, pickFixText(sp.after?.label, lang))
+    const bSide = linkifySideText(sp.before, game, lang, subjId)
+    const aSide = linkifySideText(sp.after, game, lang, subjId)
+    for (const r of [...bSide.related, ...aSide.related]) {
+      if (!relatedMap.has(r.key)) relatedMap.set(r.key, r.html)
+    }
     bodyHtml = `<div class="fix-diff">`
-      + `<div class="fix-box before"><span class="fix-box-k">${esc(beforeLbl)}</span><span class="fix-box-v">${linkifySideText(sp.before, game, lang, subjId)}</span></div>`
+      + `<div class="fix-box before"><span class="fix-box-k">${esc(beforeLbl)}</span><span class="fix-box-v">${bSide.html}</span></div>`
       + `<div class="fix-arrow" aria-hidden="true">→</div>`
-      + `<div class="fix-box after"><span class="fix-box-k">${esc(afterLbl)}</span><span class="fix-box-v">${linkifySideText(sp.after, game, lang, subjId)}</span></div>`
+      + `<div class="fix-box after"><span class="fix-box-k">${esc(afterLbl)}</span><span class="fix-box-v">${aSide.html}</span></div>`
       + `</div>`
   }
 
+  const relatedHtml = relatedMap.size
+    ? `<div class="fix-card-related"><span class="fix-rel-k">${esc(ft.related)}</span>${[...relatedMap.values()].map((h) => `<span class="fix-rel-chip">${h}</span>`).join('')}</div>`
+    : ''
+
   return `<section class="fix-card"><div class="fix-card-top"><div class="fix-card-name">${cardHead}</div>`
     + `<div class="fix-card-meta">${metaBits ? `<span>${esc(metaBits)}</span>` : ''}<span class="fix-tag">${esc(tag)}</span></div>`
-    + `</div>${bodyHtml}</section>`
+    + `</div>${headlineHtml}${bodyHtml}${relatedHtml}</section>`
 }
 
 function fixesPairingHtml(game, lang, ft) {

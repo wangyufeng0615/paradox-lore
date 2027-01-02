@@ -973,7 +973,7 @@ def build_ck3(live_ck3_idx: dict) -> tuple[dict, dict]:
             "subject": _c_ref("hcrf_han_princess_taiping"),
             "title": {"en": "Princess Taiping Was Missing From Tang History", "zh": "原版唐朝历史漏掉太平公主"},
             "before": {"label": {"en": "Status", "zh": "状态"}, "text": {"en": "Missing from character history", "zh": "原版历史人物库中缺失"}},
-            "after": {"label": {"en": "Added", "zh": "已补全"}, "text": {"en": "Daughter of Tang Gaozong & Wu Zetian (665-713)", "zh": "唐高宗与武则天幼女（665-713），嫁武攸暨"}, "refs": [_c_ref("han_538", "Tang Gaozong", "唐高宗李治"), _c_ref("han_518", "Wu Zetian", "武则天")]},
+            "after": {"label": {"en": "Added", "zh": "已补全"}, "text": {"en": "Daughter of Tang Gaozong & Wu Zetian (665-713)", "zh": "唐高宗与武则天幼女（665-713），嫁武攸暨"}, "refs": [_c_ref("han_538", "Tang Gaozong", "唐高宗"), _c_ref("han_518", "Wu Zetian", "武则天")]},
         },
         {
             "id": "ck3_ea_han_dup_shunzong",
@@ -1032,8 +1032,8 @@ def build_ck3(live_ck3_idx: dict) -> tuple[dict, dict]:
             "tag": {"en": "Impossible Age", "zh": "父女倒挂"},
             "subject": _c_ref("93262"),
             "title": {"en": "Queen 10 Years Older Than Her Own Father", "zh": "女王比自己的原版生父还大 10 岁"},
-            "before": {"label": {"en": "Father", "zh": "父亲"}, "text": {"en": "Muzaffar al-Din (b. 1250; daughter b. 1240)", "zh": "木偰非儿丁（1250 生，女儿却 1240 生）"}, "ref": _c_ref("93261")},
-            "after": {"label": {"en": "Restored", "zh": "修正后"}, "text": {"en": "Born 1208, wed Qutb al-Din, stepmother of Muzaffar al-Din", "zh": "生于 1208 年，嫁忽都不丁，实为木偰非儿丁之继母"}, "ref": _c_ref("93259")},
+            "before": {"label": {"en": "Father", "zh": "父亲"}, "text": {"en": "Muzaffar al-Din (b. 1250; daughter b. 1240)", "zh": "木偰非儿丁（1250 生，女儿却 1240 生）"}, "ref": _c_ref("93261", "Muzaffar al-Din", "木偰非儿丁")},
+            "after": {"label": {"en": "Restored", "zh": "修正后"}, "text": {"en": "Born 1208, wed Qutb al-Din, stepmother of Muzaffar al-Din", "zh": "生于 1208 年，嫁忽都不丁，实为木偰非儿丁之继母"}, "ref": _c_ref("93259", "Qutb al-Din", "忽都不丁")},
         },
         {
             "id": "india_189104_vijayaditya_vii_father",
@@ -1096,6 +1096,29 @@ def build_ck3(live_ck3_idx: dict) -> tuple[dict, dict]:
             "after": {"label": {"en": "Merged", "zh": "合并结果"}, "text": {"en": "Merged into 1 unified noblewoman with all marriages and children", "zh": "合并为唯一人物，全部婚姻与子女统一归位"}, "ref": _c_ref("127009")},
         },
     ]
+
+    spotlight_rank = {sp["id"]: idx for idx, sp in enumerate(spotlights)}
+    ck3_cat_rank = {
+        "merges": 0,
+        "parents": 1,
+        "spouses": 2,
+        "gender": 2,
+        "relations": 3,
+        "dynasty": 4,
+        "dates": 7,
+    }
+    items.sort(
+        key=lambda it: (
+            0 if it["id"] in spotlight_rank else 1,
+            spotlight_rank.get(it["id"], 999),
+            1 if it["cat"] == "dates" else 0,
+            0 if it["bio"] else 1,
+            0 if it["bm"] else 1,
+            ck3_cat_rank.get(it["cat"], 5),
+            0 if len(it["ops"]) >= 2 else 1,
+            it["id"],
+        )
+    )
 
     summary = {
         "version": ver,
@@ -1361,7 +1384,7 @@ def build_eu5(live_eu5_idx: dict) -> tuple[dict, dict]:
                 for sid in (ch.get("remove_spouses") or []):
                     sid_s = str(sid)
                     if sid_s == "random":
-                        ops.append({"k": "spouse_rm", "c": {"raw": "random"}})
+                        ops.append({"k": "spouse_rm", "c": {"raw": {"en": "Invalid random spouse", "zh": "错配的随机配偶"}}})
                     else:
                         resolve_char(sid_s)
                         linked_chars.add(sid_s)
@@ -1513,7 +1536,7 @@ def build_eu5(live_eu5_idx: dict) -> tuple[dict, dict]:
             "subject": _c_ref("chg_timur_lame_borjigin"),
             "title": {"en": "Timur Restored From Genghisid Borjigin to Barlas Clan", "zh": "帖木儿从孛儿只斤黄金家族归位巴鲁剌思氏"},
             "before": {"label": {"en": "Dynasty", "zh": "王朝"}, "text": {"en": "Borjigin (Genghisid); mother missing", "zh": "孛儿只斤（成吉思汗黄金家族）；母亲缺失"}, "ref": _d_ref("borjigin_dynasty")},
-            "after": {"label": {"en": "Dynasty", "zh": "王朝"}, "text": {"en": "Barlas Clan (9 generations + full event & reform compat); mother Tekina Khatun", "zh": "巴鲁剌思氏（含九代先祖及局势与改革兼容）；母亲铁吉娜可敦"}, "ref": _d_ref("barlas_dynasty")},
+            "after": {"label": {"en": "Dynasty", "zh": "王朝"}, "text": {"en": "Barlas Clan (9 generations and historical succession preserved); mother Tekina Khatun", "zh": "巴鲁剌思氏（含九代先祖，保留史实传承）；母亲铁吉娜可敦"}, "ref": _d_ref("barlas_dynasty")},
         },
         {
             "id": "ibit_cas_beatrix_hohenstaufen_spouse",
@@ -1583,9 +1606,9 @@ def build_eu5(live_eu5_idx: dict) -> tuple[dict, dict]:
             "bm": [1337],
             "tag": {"en": "Missing Clan", "zh": "补全家族"},
             "subject": _c_ref("yua_gi"),
-            "title": {"en": "Empress Gi & Yuan Noble Clans Restored From Lowborn", "zh": "奇皇后及元廷五大名门脱离平民身份"},
+            "title": {"en": "Empress Gi & Yuan Noble Clans Restored From Lowborn", "zh": "奇皇后及元廷名门脱离平民身份"},
             "before": {"label": {"en": "Dynasty", "zh": "家族"}, "text": {"en": "Lowborn (no dynasty)", "zh": "平民（无家族归属）"}},
-            "after": {"label": {"en": "Dynasty", "zh": "家族"}, "text": {"en": "Haengju Gi Clan (alongside Qongirat, Merkid, Qypchaq & Saionji)", "zh": "幸州奇氏（同步补全弘吉剌、蔑儿乞、钦察与西园寺氏）"}, "ref": _d_ref("haengju_gi_dynasty")},
+            "after": {"label": {"en": "Dynasty", "zh": "家族"}, "text": {"en": "Haengju Gi Clan (alongside Qongirat, Merkid & Qypchaq)", "zh": "幸州奇氏（同步补全弘吉剌、蔑儿乞与钦察氏）"}, "ref": _d_ref("haengju_gi_dynasty")},
         },
         {
             "id": "jap_kusunoki_masatsura_birth_1326",
@@ -1596,8 +1619,8 @@ def build_eu5(live_eu5_idx: dict) -> tuple[dict, dict]:
             "tag": {"en": "Date & Regency", "zh": "年龄与摄政"},
             "subject": _c_ref("jap_kusunoki_masatsura"),
             "title": {"en": "Kusunoki Masatsura Born When Father Was 11", "zh": "楠木正行出生时其父楠木正成才 11 岁"},
-            "before": {"label": {"en": "Vanilla", "zh": "原版状态"}, "text": {"en": "Born 1305 (father b. 1294), married to literal 'random', child-ruler error", "zh": "1305 年生（父 1294 生）、配偶写成 random，且开局幼主无摄政"}, "ref": _c_ref("jap_kusunoki_masashige")},
-            "after": {"label": {"en": "Fixed", "zh": "修复后"}, "text": {"en": "Born 1326, invalid spouse removed, mother Hisako added as 1337 regent", "zh": "修正为 1326 年生，移除异常配偶，增补生母久子任开局摄政"}, "refs": [_g_ref("KSN"), _c_ref("jap_kusunoki_hisako")]},
+            "before": {"label": {"en": "Vanilla", "zh": "原版状态"}, "text": {"en": "Born 1305 (father Kusunoki Masashige b. 1294), assigned an invalid random spouse, child-ruler error", "zh": "1305 年生（父楠木正成 1294 生）、错配了随机配偶，且开局幼主无摄政"}, "ref": _c_ref("jap_kusunoki_masashige", "Kusunoki Masashige", "楠木正成")},
+            "after": {"label": {"en": "Fixed", "zh": "修复后"}, "text": {"en": "Born 1326, invalid spouse removed, mother Hisako added as 1337 regent", "zh": "修正为 1326 年生，移除异常配偶，增补生母久子任开局摄政"}, "refs": [_g_ref("KSN"), _c_ref("jap_kusunoki_hisako", "Hisako", "久子")]},
         },
         {
             "id": "event_ira_45_46_qajar_founders",
@@ -1648,6 +1671,30 @@ def build_eu5(live_eu5_idx: dict) -> tuple[dict, dict]:
             "after": {"label": {"en": "Death", "zh": "逝世"}, "text": {"en": "1320.1.1 (aligned with historical reign end)", "zh": "修正为 1320.1.1（与统治结束年份一致）"}},
         },
     ]
+
+    spotlight_rank = {sp["id"]: idx for idx, sp in enumerate(spotlights)}
+    eu5_cat_rank = {
+        "events": 0,
+        "rulers": 1,
+        "merges": 2,
+        "parents": 3,
+        "spouses": 3,
+        "gender": 3,
+        "dynasty": 4,
+        "dates": 7,
+    }
+    items.sort(
+        key=lambda it: (
+            0 if it["id"] in spotlight_rank else 1,
+            spotlight_rank.get(it["id"], 999),
+            1 if it["tt"] == "dynasty_add" else 0,
+            1 if it["cat"] == "dates" else 0,
+            0 if it["bio"] else 1,
+            eu5_cat_rank.get(it["cat"], 5),
+            0 if len(it["ops"]) >= 2 else 1,
+            it["id"],
+        )
+    )
 
     summary = {
         "version": ver,
