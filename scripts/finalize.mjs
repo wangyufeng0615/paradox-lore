@@ -42,7 +42,10 @@ const map = {
   image: readFileSync(join(dataDir, 'overview.webp')).toString('base64'),
 }
 
-h.update(template).update(startup).update(readFileSync(new URL('../worker/index.js', import.meta.url)))
+h.update(template)
+  .update(startup)
+  .update(readFileSync(new URL('../worker/index.js', import.meta.url)))
+  .update(readFileSync(new URL('../worker/cta-og-helpers.js', import.meta.url)))
 const id = h.digest('hex').slice(0, 10)
 const tmp = join(DIST, `data-${dataId}`)
 renameSync(dataDir, tmp)
@@ -103,6 +106,9 @@ writeFileSync(join(DIST, '_headers'), `/*
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 /og.jpg
+  Cache-Control: public, max-age=2592000, s-maxage=31536000
+  Cross-Origin-Resource-Policy: cross-origin
+/og/*
   Cache-Control: public, max-age=2592000, s-maxage=31536000
   Cross-Origin-Resource-Policy: cross-origin
 /glyphs/*

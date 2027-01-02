@@ -115,12 +115,14 @@ test('all 11 UI languages provide concise Steam subscribe CTA copy', () => {
   }
 })
 
-test('EU5 event list page renders localized Steam Workshop CTA and artwork OG/Twitter Card', async () => {
+test('EU5 event list page renders localized Steam Workshop CTA and 1200x630 JPEG event OG/Twitter Card', async () => {
   globalThis.caches = { default: { match: async () => undefined, put: async () => {} } }
   const env = makeMockEnv()
-  const expectedArtUrl = `https://lore.wangyufeng.org${BUILD.data}/art/${encodeURIComponent(eu5EventCoverStem())}.webp`
 
-  for (const [lang, expectedLabel] of [['en', 'Subscribe on Steam'], ['zh', 'Steam 订阅 Mod']]) {
+  for (const [lang, expectedLabel, expectedOgUrl] of [
+    ['en', 'Subscribe on Steam', 'https://lore.wangyufeng.org/og/eu5-events-en.jpg'],
+    ['zh', 'Steam 订阅 Mod', 'https://lore.wangyufeng.org/og/eu5-events-zh.jpg'],
+  ]) {
     const res = await worker.fetch(new Request(`https://lore.wangyufeng.org/${lang}/eu5/list/event`), env, { waitUntil() {} })
     assert.equal(res.status, 200)
     const body = await res.text()
@@ -130,15 +132,15 @@ test('EU5 event list page renders localized Steam Workshop CTA and artwork OG/Tw
     assert.ok(body.includes(`class="steam-cta" href="${EU5_EVENT_WORKSHOP_URL}"`), `missing Steam CTA link in ${lang}`)
     assert.ok(body.includes(`<span>${expectedLabel}</span>`), `missing localized Steam CTA label in ${lang}`)
 
-    // Open Graph & Twitter Card tags pointing to representative museum artwork (not generic /og.jpg)
-    assert.ok(body.includes(`<meta property="og:image" content="${expectedArtUrl}" />`), `missing artwork og:image in ${lang}`)
-    assert.ok(body.includes('<meta property="og:image:type" content="image/webp" />'), `missing og:image:type in ${lang}`)
-    assert.ok(body.includes('<meta property="og:image:width" content="800" />'), `missing og:image:width in ${lang}`)
-    assert.ok(body.includes('<meta property="og:image:height" content="320" />'), `missing og:image:height in ${lang}`)
+    // Open Graph & Twitter Card tags pointing to 1200x630 JPEG EU5 events social card (WeChat/QQ/Discord/X compatible)
+    assert.ok(body.includes(`<meta property="og:image" content="${expectedOgUrl}" />`), `missing event card og:image in ${lang}`)
+    assert.ok(body.includes('<meta property="og:image:type" content="image/jpeg" />'), `missing og:image:type in ${lang}`)
+    assert.ok(body.includes('<meta property="og:image:width" content="1200" />'), `missing og:image:width in ${lang}`)
+    assert.ok(body.includes('<meta property="og:image:height" content="630" />'), `missing og:image:height in ${lang}`)
     assert.ok(body.includes('<meta name="twitter:card" content="summary_large_image" />'), `missing twitter:card in ${lang}`)
-    assert.ok(body.includes(`<meta name="twitter:image" content="${expectedArtUrl}" />`), `missing twitter:image in ${lang}`)
+    assert.ok(body.includes(`<meta name="twitter:image" content="${expectedOgUrl}" />`), `missing twitter:image in ${lang}`)
     assert.ok(body.includes('<meta name="twitter:image:alt" content="'), `missing twitter:image:alt in ${lang}`)
-    assert.ok(body.includes(`"image":"${expectedArtUrl}"`), `missing JSON-LD CollectionPage image in ${lang}`)
+    assert.ok(body.includes(`"image":"${expectedOgUrl}"`), `missing JSON-LD CollectionPage image in ${lang}`)
 
     // Fragment soft navigation also includes the Steam CTA header
     const frag = await worker.fetch(new Request(`https://lore.wangyufeng.org/${lang}/eu5/list/event?frag=1`), env, { waitUntil() {} })
@@ -149,14 +151,14 @@ test('EU5 event list page renders localized Steam Workshop CTA and artwork OG/Tw
   }
 })
 
-test('EU5 single event page renders localized Steam Workshop CTA and event-specific WebP OG/Twitter Card', async () => {
+test('EU5 single event page renders localized Steam Workshop CTA, 1200x630 JPEG OG Card, and WebP artwork preload', async () => {
   globalThis.caches = { default: { match: async () => undefined, put: async () => {} } }
   const env = makeMockEnv()
   const expectedArtUrl = `https://lore.wangyufeng.org${BUILD.data}/art/xf_1116_delacroix_liberty.webp`
 
-  for (const [lang, expectedLabel, expectedAlt] of [
-    ['en', 'Subscribe on Steam', 'Artwork: Liberty Leading the People, Eugène Delacroix, 1830'],
-    ['zh', 'Steam 订阅 Mod', '画作：《自由引导人民》，欧仁·德拉克洛瓦（1830）'],
+  for (const [lang, expectedLabel, expectedOgUrl] of [
+    ['en', 'Subscribe on Steam', 'https://lore.wangyufeng.org/og/eu5-events-en.jpg'],
+    ['zh', 'Steam 订阅 Mod', 'https://lore.wangyufeng.org/og/eu5-events-zh.jpg'],
   ]) {
     const res = await worker.fetch(new Request(`https://lore.wangyufeng.org/${lang}/eu5/event/mhe_figures.1116`), env, { waitUntil() {} })
     assert.equal(res.status, 200)
@@ -166,39 +168,43 @@ test('EU5 single event page renders localized Steam Workshop CTA and event-speci
     assert.ok(body.includes(`class="steam-cta" href="${EU5_EVENT_WORKSHOP_URL}"`), `missing Steam CTA link on event page (${lang})`)
     assert.ok(body.includes(`<span>${expectedLabel}</span>`), `missing localized Steam CTA label on event page (${lang})`)
 
-    // Open Graph & Twitter Card tags pointing to this event's real museum painting
+    // Open Graph & Twitter Card tags pointing to 1200x630 JPEG event social card, while JSON-LD & preload keep unique WebP painting
     assert.ok(body.includes(`<meta property="og:title" content="`), `missing og:title (${lang})`)
     assert.ok(body.includes(`<meta property="og:description" content="`), `missing og:description (${lang})`)
-    assert.ok(body.includes(`<meta property="og:image" content="${expectedArtUrl}" />`), `missing event og:image (${lang})`)
-    assert.ok(body.includes('<meta property="og:image:type" content="image/webp" />'), `missing event og:image:type (${lang})`)
-    assert.ok(body.includes(`<meta property="og:image:alt" content="${expectedAlt}" />`), `missing event og:image:alt (${lang})`)
+    assert.ok(body.includes(`<meta property="og:image" content="${expectedOgUrl}" />`), `missing event og:image (${lang})`)
+    assert.ok(body.includes('<meta property="og:image:type" content="image/jpeg" />'), `missing event og:image:type (${lang})`)
+    assert.ok(body.includes('<meta property="og:image:width" content="1200" />'), `missing event og:image:width (${lang})`)
+    assert.ok(body.includes('<meta property="og:image:height" content="630" />'), `missing event og:image:height (${lang})`)
     assert.ok(body.includes('<meta name="twitter:card" content="summary_large_image" />'), `missing event twitter:card (${lang})`)
-    assert.ok(body.includes(`<meta name="twitter:image" content="${expectedArtUrl}" />`), `missing event twitter:image (${lang})`)
-    assert.ok(body.includes(`<meta name="twitter:image:alt" content="${expectedAlt}" />`), `missing event twitter:image:alt (${lang})`)
+    assert.ok(body.includes(`<meta name="twitter:image" content="${expectedOgUrl}" />`), `missing event twitter:image (${lang})`)
+    assert.ok(body.includes(expectedArtUrl), `JSON-LD missing event museum artwork URL (${lang})`)
     assert.ok(body.includes(`<link rel="preload" as="image" href="${BUILD.data}/art/xf_1116_delacroix_liberty.webp" fetchpriority="high" />`), `missing artwork preload (${lang})`)
   }
 })
 
-test('non-event EU5 list and detail pages stay unaffected without event Steam CTA or event cover OG image', async () => {
+test('non-event EU5 list and detail pages link to their own Workshop mod CTA and EU5 game OG card', async () => {
   globalThis.caches = { default: { match: async () => undefined, put: async () => {} } }
   const env = makeMockEnv()
+  const EU5_TILE_WORKSHOP_URL = 'https://steamcommunity.com/sharedfiles/filedetails/?id=3830305546'
 
   const locList = await worker.fetch(new Request('https://lore.wangyufeng.org/en/eu5/list/location'), env, { waitUntil() {} })
   assert.equal(locList.status, 200)
   const listHtml = await locList.text()
-  assert.ok(!listHtml.includes('class="steam-cta"'))
-  assert.ok(listHtml.includes('<meta property="og:image" content="https://lore.wangyufeng.org/og.jpg" />'))
+  assert.ok(listHtml.includes(`class="steam-cta" href="${EU5_TILE_WORKSHOP_URL}"`))
+  assert.ok(!listHtml.includes(`class="steam-cta" href="${EU5_EVENT_WORKSHOP_URL}"`))
+  assert.ok(listHtml.includes('<meta property="og:image" content="https://lore.wangyufeng.org/og/eu5-en.jpg" />'))
   assert.ok(listHtml.includes('<meta property="og:image:type" content="image/jpeg" />'))
 
   const locPage = await worker.fetch(new Request('https://lore.wangyufeng.org/en/eu5/location/paris'), env, { waitUntil() {} })
   assert.equal(locPage.status, 200)
   const pageHtml = await locPage.text()
-  assert.ok(!pageHtml.includes('class="steam-cta"'))
-  assert.ok(pageHtml.includes('<meta property="og:image" content="https://lore.wangyufeng.org/og.jpg" />'))
+  assert.ok(pageHtml.includes(`class="steam-cta" href="${EU5_TILE_WORKSHOP_URL}"`))
+  assert.ok(!pageHtml.includes(`class="steam-cta" href="${EU5_EVENT_WORKSHOP_URL}"`))
+  assert.ok(pageHtml.includes('<meta property="og:image" content="https://lore.wangyufeng.org/og/eu5-en.jpg" />'))
 
-  // Helper fallbacks
-  assert.equal(listOgImage('eu5', 'location', 'en'), null)
-  assert.equal(eventOgImage({ meta: {}, name: 'No Art Event' }, 'eu5', 'event', 'en')?.url, `https://lore.wangyufeng.org${eu5EventArtRel(eu5EventCoverStem())}`)
+  // Helper checks
+  assert.equal(listOgImage('eu5', 'location', 'en')?.url, 'https://lore.wangyufeng.org/og/eu5-en.jpg')
+  assert.equal(eventOgImage({ meta: {}, name: 'No Art Event' }, 'eu5', 'event', 'en')?.url, 'https://lore.wangyufeng.org/og/eu5-events-en.jpg')
 })
 
 test('built EU5 event shards have 100% WebP artwork coverage and valid list cover artwork', () => {

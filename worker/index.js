@@ -12,12 +12,23 @@ import { pickCoordinates, pickLocation } from './map-pick.js'
 import { LOC_POS_SHARDS } from '../web/src/map-data.js'
 import { handleSuggestionsApi } from './suggestions.js'
 import {
-  SITE, CK3_EVENTS_MOD_ID, CK3_FIXES_MOD_ID, EU5_FIXES_MOD_ID, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
+  FIXES_MOD_IDS, STEAM_ICON,
+  steamWorkshopUrl, modFor, resolveEntryModId, steamSubscribeCtaHtml,
+  ogLangBucket, ogCardImage, siteOgImage, gameOgImage, fixesOgImage,
+  eventCardOgImage, entryOgImage, listPageOgImage, changelogOgImage,
+} from './cta-og-helpers.js'
+import {
+  SITE, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
   ui, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName, gameKinds, modKinds,
   esc, fnv, bucketOf, entryKey, entryPath, gameHomePath, listPath, fixesPath, modPrimaryPath, modCount, effectiveLang,
   fixUi, fixCatLabel, fixRegLabel, fixRelLabel,
   renderRichText, stripLinks, markdownLinks, paras,
 } from '../web/src/shared.js'
+
+export {
+  steamWorkshopUrl, modFor, resolveEntryModId, ogLangBucket, ogCardImage,
+  siteOgImage, gameOgImage, fixesOgImage, entryOgImage, listPageOgImage, changelogOgImage,
+}
 
 const ID_RE = /^[A-Za-z0-9_.-]{1,120}$/
 const CL_ID_RE = /^[a-z0-9.-]{1,80}$/
@@ -28,23 +39,9 @@ const SEARCH_RE = /^search\/(?:(eu5|eu4|ck3|v3)\/)?([a-z]{2})\.json$/
 const NAMES_RE = /^names\/(eu5|ck3|v3)\/([a-z]{2})\.json$/
 const TBL_RE = /^tbl\/(eu5|eu4|ck3|v3)\/([a-z_]+)\.json$/
 const FIXES_RE = /^fixes\/(ck3|eu5)\.json$/
-const FIXES_MOD_IDS = { ck3: CK3_FIXES_MOD_ID, eu5: EU5_FIXES_MOD_ID }
 const EU5_KINDS = new Set(gameKinds('eu5', BUILD.games))
-const EU5_EVENTS_MOD_ID = '3864936534'
-const EVENT_MOD_IDS = { eu5: EU5_EVENTS_MOD_ID, ck3: CK3_EVENTS_MOD_ID }
 const DEFAULT_EU5_EVENT_COVER = 'xf_1116_delacroix_liberty'
 const DEFAULT_CK3_EVENT_COVER = 'ck3_m8_b1066_anglo_norman_embroidery'
-const STEAM_ICON = '<svg class="cta-ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M11.98 2a10 10 0 0 0-9.95 9.1l5.35 2.21a2.84 2.84 0 0 1 1.6-.49l2.4-3.48v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.42 2.44a2.84 2.84 0 0 1-5.65.43L2.2 14.37A10 10 0 1 0 11.98 2Zm-3.6 15.05-1.22-.5a2.14 2.14 0 0 0 3.93-1.15 2.14 2.14 0 0 0-2.14-2.14c-.3 0-.59.06-.86.18l1.26.52a1.57 1.57 0 1 1-1.2 2.9l.23.19Zm6.79-5.23a2.53 2.53 0 1 0 0-5.06 2.53 2.53 0 0 0 0 5.06Zm0-.63a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></svg>'
-
-export function steamWorkshopUrl(modId) {
-  return `https://steamcommunity.com/sharedfiles/filedetails/?id=${modId}`
-}
-
-function steamSubscribeCtaHtml(modId, lang) {
-  const t = ui(lang)
-  const label = t.subscribeSteam || t.workshop
-  return `<a class="steam-cta" href="${steamWorkshopUrl(modId)}" target="_blank" rel="noopener">${STEAM_ICON}<span>${esc(label)}</span><span class="cta-ext" aria-hidden="true">↗</span></a>`
-}
 
 export function eu5EventCoverStem() {
   return BUILD.eu5EventCover || DEFAULT_EU5_EVENT_COVER
@@ -67,33 +64,11 @@ export function eu5EventArtRel(artStem) {
 export const eventArtRel = eu5EventArtRel
 
 export function eventOgImage(entry, game, kind, lang) {
-  if (kind !== 'event') return null
-  const stem = entry?.meta?.art || eventCoverStem(game)
-  const rel = eu5EventArtRel(stem)
-  if (!rel) return null
-  return {
-    url: `${SITE}${rel}`,
-    rel,
-    width: 800,
-    height: 320,
-    type: 'image/webp',
-    alt: entry?.evExtra?.a || entry?.name || kindLabel('event', lang),
-  }
+  return eventCardOgImage(entry, game, kind, lang)
 }
 
 export function listOgImage(game, kind, lang) {
-  if (kind !== 'event') return null
-  const stem = eventCoverStem(game)
-  const rel = eu5EventArtRel(stem)
-  if (!rel) return null
-  return {
-    url: `${SITE}${rel}`,
-    rel,
-    width: 800,
-    height: 320,
-    type: 'image/webp',
-    alt: `${kindLabel(kind, lang)} — ${gameName(game, lang)}`,
-  }
+  return listPageOgImage(game, kind, lang)
 }
 
 const AUTHOR = { '@type': 'Person', name: 'H2O (Wang Yufeng)', url: 'https://wangyufeng.org/' }
@@ -440,11 +415,12 @@ function headTags({ lang, title, desc, path, game = null, ld = null, md = null, 
   const altLangs = altOverride || (game ? GAME_LANGS[game] : LANG_CODES)
   const alts = isNoindex ? '' : altLangs.map((l) => `<link rel="alternate" hreflang="${LANG_MAP[l].bcp47}" href="${SITE}/${l}${rest}" />`).join('')
   const xdef = isNoindex ? '' : `<link rel="alternate" hreflang="x-default" href="${SITE}/en${rest}" />`
-  const imgUrl = ogImage?.url || `${SITE}/og.jpg`
+  const fallbackOg = siteOgImage(lang)
+  const imgUrl = ogImage?.url || fallbackOg.url
   const imgType = ogImage?.type || (imgUrl.endsWith('.webp') ? 'image/webp' : 'image/jpeg')
   const imgW = ogImage?.width || 1200
   const imgH = ogImage?.height || 630
-  const imgAlt = ogImage?.alt || t.site
+  const imgAlt = ogImage?.alt || fallbackOg.alt
   const og = [
     `<meta name="description" content="${esc(desc)}" />`,
     `<link rel="canonical" href="${canonical}" />`,
@@ -586,9 +562,9 @@ function articleHtml(entry, game, kind, id, lang) {
     ? `<h2>${esc(t.sources)}</h2><ol class="src">${srcList.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.title !== x.host ? ` <span class="src-host">${esc(x.host)}</span>` : ''}</li>`).join('')}</ol>`
     : ''
 
-  const modId = meta.mod
+  const modId = resolveEntryModId(entry, game, kind)
   const mTitle = modName(modId, lang)
-  const wsUrl = `https://steamcommunity.com/sharedfiles/filedetails/?id=${modId}`
+  const wsUrl = steamWorkshopUrl(modId)
   const collLink = game === 'eu5'
     ? ` · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${GAMES.eu5.collection}" target="_blank" rel="noopener">${esc(t.collection)}</a>`
     : ''
@@ -610,11 +586,11 @@ function articleHtml(entry, game, kind, id, lang) {
     + `</aside>`
     + `<script type="application/json" id="entry-edit-data">${editMetaJson}</script>`
   const foot = `<footer class="art-foot">${esc(t.from)}${colon(lang)}<strong>${esc(mTitle)}</strong> · <a href="${wsUrl}" target="_blank" rel="noopener">${esc(t.workshop)}</a>${collLink}</footer>`
-  const eventSteamCta = (kind === 'event' && EVENT_MOD_IDS[game]) ? steamSubscribeCtaHtml(modId || EVENT_MOD_IDS[game], lang) : ''
+  const entrySteamCta = modId ? steamSubscribeCtaHtml(modId, lang, { title: mTitle }) : ''
   const headBar = `<div class="art-head">`
     + `<div class="art-title"><h1>${esc(name)}</h1>${sub}</div>`
     + `<div class="art-act">`
-    + eventSteamCta
+    + entrySteamCta
     + `<button type="button" class="edit-cta" data-open-edit>${penIcon}<span>${esc(t.editEntryBtn)}</span></button>`
     + `<button type="button" class="share-btn" data-copy-link title="${esc(t.editCopyLink)}" aria-label="${esc(t.editCopyLink)}">${linkIcon}</button>`
     + `</div></div>`
@@ -704,6 +680,9 @@ function articleJsonLd(entry, game, kind, id, lang, url, desc) {
   const { meta, name } = entry
   const info = LANG_MAP[lang] || LANG_MAP.en
   const gHome = `${SITE}${gameHomePath(lang, game)}`
+  const ogCard = entryOgImage(entry, game, kind, lang)
+  const artRel = kind === 'event' ? eventArtRel(meta?.art || eventCoverStem(game)) : null
+  const schemaImage = artRel ? [`${SITE}${artRel}`, ogCard.url] : ogCard.url
   const crumbs = [
     { '@type': 'ListItem', position: 1, name: gameName(game, lang), item: gHome },
     { '@type': 'ListItem', position: 2, name: kindLabel(kind, lang), item: `${SITE}${listPath(lang, game, kind)}` },
@@ -715,7 +694,7 @@ function articleJsonLd(entry, game, kind, id, lang, url, desc) {
       {
         '@type': 'Article', headline: name, description: desc, url, inLanguage: info.bcp47,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: eventOgImage(entry, game, kind, lang)?.url || `${SITE}/og.jpg`, author: AUTHOR, publisher: PUBLISHER,
+        image: schemaImage, author: AUTHOR, publisher: PUBLISHER,
         about: meta.wd
           ? [GAME_SCHEMA[game], { '@type': 'Thing', name, sameAs: `https://www.wikidata.org/wiki/${meta.wd}` }]
           : GAME_SCHEMA[game],
@@ -737,7 +716,7 @@ function portalJsonLd(game, lang, title, desc, total) {
     '@graph': [
       {
         '@type': 'CollectionPage', name: title, description: desc, url: gHome, inLanguage: info.bcp47,
-        image: `${SITE}/og.jpg`, author: AUTHOR, about: GAME_SCHEMA[game],
+        image: gameOgImage(game, lang).url, author: AUTHOR, about: GAME_SCHEMA[game],
         isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: ui(lang).site, url: `${SITE}/${lang}/` },
         mainEntity: { '@type': 'ItemList', numberOfItems: total },
         sameAs: `https://steamcommunity.com/sharedfiles/filedetails/?id=${modId}`,
@@ -762,7 +741,7 @@ function listJsonLd(game, kind, lang, title, desc, total, path, imageUrl = null)
     '@graph': [
       {
         '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: info.bcp47,
-        image: imageUrl || `${SITE}/og.jpg`,
+        image: imageUrl || listPageOgImage(game, kind, lang).url,
         author: AUTHOR, about: GAME_SCHEMA[game],
         isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: ui(lang).site, url: `${SITE}/${lang}/` },
         mainEntity: { '@type': 'ItemList', numberOfItems: total },
@@ -786,6 +765,7 @@ function changelogJsonLd(lang, title, desc, total) {
     '@graph': [
       {
         '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: info.bcp47,
+        image: changelogOgImage(null, lang).url,
         author: AUTHOR, publisher: PUBLISHER,
         isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: ui(lang).site, url: `${SITE}/${lang}/` },
         mainEntity: { '@type': 'ItemList', numberOfItems: total },
@@ -1163,7 +1143,7 @@ function fixesJsonLd(game, lang, title, desc, total, path) {
     '@graph': [
       {
         '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: info.bcp47,
-        image: `${SITE}/og.jpg`, author: AUTHOR, publisher: PUBLISHER, about: GAME_SCHEMA[game],
+        image: fixesOgImage(game, lang).url, author: AUTHOR, publisher: PUBLISHER, about: GAME_SCHEMA[game],
         isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: ui(lang).site, url: `${SITE}/${lang}/` },
         mainEntity: { '@type': 'ItemList', numberOfItems: total },
         sameAs: steamWorkshopUrl(FIXES_MOD_IDS[game]),
@@ -1285,10 +1265,15 @@ function changelogHtml(c, lang, page, body) {
     if (page < totalPages) links.push(`<a href="${mk(page + 1)}">${esc(t.next)}</a>`)
     pager = `<nav class="cl-pager" aria-label="${esc(t.pages)}">${links.join('')}</nav>`
   }
+  const clModId = c.mod ? String(c.mod) : ''
+  const clSteamCta = clModId ? steamSubscribeCtaHtml(clModId, lang, { title: modName(clModId, lang) }) : ''
   return `<article class="article changelog">`
     + `<nav class="crumbs"><a href="/${lang}/">${esc(t.home)}</a><a href="/${lang}/changelog">${esc(t.changelog)}</a><span>${esc(c.version)}</span></nav>`
-    + `<h1>${esc(pickPair(c.title.en, c.title.zh, lang))}</h1>`
-    + `<span class="cl-meta">${esc(modName(c.mod, lang))} · v${esc(c.version)} · ${esc(c.date)}${cnt ? ` · ${esc(t.changes(cnt))}` : ''}</span>`
+    + `<div class="cl-head">`
+    + `<div class="cl-title"><h1>${esc(pickPair(c.title.en, c.title.zh, lang))}</h1>`
+    + `<span class="cl-meta">${esc(modName(c.mod, lang))} · v${esc(c.version)} · ${esc(c.date)}${cnt ? ` · ${esc(t.changes(cnt))}` : ''}</span></div>`
+    + clSteamCta
+    + `</div>`
     + `<p class="cl-sum">${esc(pickPair(c.summary.en, c.summary.zh, lang))}</p>`
     + pager
     + (body ? body.replaceAll('__DATA__/', `${BUILD.data}/`) : `<p class="cl-empty">${esc(t.unchanged)}</p>`)
@@ -1581,7 +1566,7 @@ async function handle(req, env, ctx) {
       const desc = t.siteDesc
       return html(fill(tpl, {
         lang, game: '', path: `/${lang}/`, title,
-        head: headTags({ lang, title, desc, path: `/${lang}/`, ld: homeJsonLd(lang, desc), ogType: 'website' }),
+        head: headTags({ lang, title, desc, path: `/${lang}/`, ld: homeJsonLd(lang, desc), ogType: 'website', ogImage: siteOgImage(lang) }),
         page,
       }), 200, { lang, varyAccept: true })
     }, { variant: asMd ? 'md' : '', varyAccept: !isFrag })
@@ -1617,6 +1602,7 @@ async function handle(req, env, ctx) {
             ld: clSupported ? changelogJsonLd(lang, title, t.changelogDesc, list.length) : null,
             md: `/${lang}/changelog.md`,
             ogType: 'website',
+            ogImage: changelogOgImage(null, lang),
           }), page,
         }), 200, { lang, varyAccept: true, extraLinks: [`</${lang}/changelog.md>; rel="alternate"; type="text/markdown"`] })
       }
@@ -1633,7 +1619,10 @@ async function handle(req, env, ctx) {
       const clCanon = `/${clLang}/changelog/${c.id}${pageNum > 1 ? `/${pageNum}` : ''}`
       return html(fill(tpl, {
         lang, game: c.game || 'eu5', activeSection: 'changelog', path, title,
-        head: headTags({ lang, title, desc: summary(pickPair(c.summary.en, c.summary.zh, lang)), path, noindex: true, canonicalPath: clCanon }), page,
+        head: headTags({
+          lang, title, desc: summary(pickPair(c.summary.en, c.summary.zh, lang)), path,
+          noindex: true, canonicalPath: clCanon, ogImage: changelogOgImage(c, lang),
+        }), page,
       }), 200, { lang })
     }, { variant: asMd ? 'md' : '', varyAccept: parts.length === 1 && !isFrag })
   }
@@ -1669,6 +1658,7 @@ async function handle(req, env, ctx) {
           noindex: sub[0] === 'map',
           ld: sub[0] === 'map' ? null : portalJsonLd('eu5', lang, t.homeTitle, desc, BUILD.games.eu5.total),
           ogType: 'website',
+          ogImage: gameOgImage('eu5', lang),
         }),
         page,
       }), 200, { lang, varyAccept: sub.length === 0 })
@@ -1695,6 +1685,7 @@ async function handle(req, env, ctx) {
         head: headTags({
           lang, game, title, desc, path: gameHomePath(lang, game),
           ld: portalJsonLd(game, lang, pTitle, desc, total), ogType: 'website',
+          ogImage: gameOgImage(game, lang),
         }), page,
       }), 200, { lang, varyAccept: true })
     }, { variant: asMd ? 'md' : '', varyAccept: !isFrag })
@@ -1725,6 +1716,7 @@ async function handle(req, env, ctx) {
           ld: fixesJsonLd(game, lang, title, desc, total, path),
           md: mdUrl,
           ogType: 'website',
+          ogImage: fixesOgImage(game, lang),
         }),
         page,
       }), 200, { lang, varyAccept: true, extraLinks: [`<${mdUrl}>; rel="alternate"; type="text/markdown"`] })
@@ -1757,8 +1749,9 @@ async function handle(req, env, ctx) {
           .filter((k) => BUILD.games[game].counts[k])
           .map((k) => k === kind ? `<strong>${esc(kindLabel(k, lang))}</strong>` : `<a href="${listPath(lang, game, k)}">${esc(kindLabel(k, lang))}</a>`)
           .join('')
-        const headingRow = (kind === 'event' && EVENT_MOD_IDS[game])
-          ? `<div class="list-head"><h1>${esc(kName)} <span class="cnt-h">${cnt}</span></h1>${steamSubscribeCtaHtml(EVENT_MOD_IDS[game], lang)}</div>`
+        const listModId = modFor(game, kind)
+        const headingRow = listModId
+          ? `<div class="list-head"><h1>${esc(kName)} <span class="cnt-h">${cnt}</span></h1>${steamSubscribeCtaHtml(listModId, lang, { title: modName(listModId, lang) })}</div>`
           : `<h1>${esc(kName)} <span class="cnt-h">${cnt}</span></h1>`
         const header = `<nav class="crumbs"><a href="${gameHomePath(lang, game)}">${esc(gName)}</a><span>${esc(t.list)}</span></nav>`
           + headingRow
@@ -1823,7 +1816,7 @@ async function handle(req, env, ctx) {
       if (isFrag) return fragJson({ title, game, activeSection: '', html: page })
       const desc = summary(paras(entry.text)[0] || paras(entry.evExtra?.h)[0] || entry.name)
       const fullUrl = `${SITE}${entryPath(lang, game, kind, id)}`
-      const ogImage = eventOgImage(entry, game, kind, lang)
+      const ogImage = entryOgImage(entry, game, kind, lang)
       const artRel = (kind === 'event' && entry.meta?.art) ? eu5EventArtRel(entry.meta.art) : null
       const tpl = await shell(env, origin)
       return html(fill(tpl, {
