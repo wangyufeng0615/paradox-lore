@@ -25,7 +25,7 @@ const env = {
 http.createServer(async (req, res) => {
   const url = `http://localhost:${PORT}${req.url}`
   const p = new URL(url).pathname
-  let r = (req.method === 'GET' && !LANG_PATH.test(p) && p !== '/' && !p.startsWith('/_api/') && !p.endsWith('.br') && !p.endsWith('.gz') && !p.includes('/tiles') && !p.includes('/search/') && !p.includes('/names/') && !p.includes('/tbl/')) ? await file(p) : null
+  let r = (req.method === 'GET' && !LANG_PATH.test(p) && p !== '/' && !p.startsWith('/_api/') && !p.endsWith('.br') && !p.endsWith('.gz') && !p.includes('/tiles') && !p.includes('/search/') && !p.includes('/names/') && !p.includes('/tbl/') && !p.includes('/fixes/')) ? await file(p) : null
   if (!r) {
     const chunks = []
     if (req.method !== 'GET' && req.method !== 'HEAD') {

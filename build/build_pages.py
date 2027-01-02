@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from html import escape as esc
 
-from i18n import CK3_EVENTS_MOD_ID, GAME_LANGS, GAMES, LANG_CODES, MODS, resolve_game_kinds
+from i18n import CK3_EVENTS_MOD_ID, CK3_FIXES_MOD_ID, EU5_FIXES_MOD_ID, GAME_LANGS, GAMES, LANG_CODES, MODS, resolve_game_kinds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "web", "public")
@@ -247,6 +247,8 @@ def main():
             for k in active_kinds(g):
                 if manifest["games"][g]["counts"].get(k):
                     hub_urls.append(f"{SITE}/{lang}/{pref}list/{k}")
+            if g in ("ck3", "eu5") and os.path.exists(os.path.join(DATA, "fixes", f"{g}.json")):
+                hub_urls.append(f"{SITE}/{lang}/{pref}fixes")
     write_urlset("home.xml", hub_urls)
 
     # 每个 (game, lang) 生成 1–3 个分块 sitemap（仅生成该游戏真正支持的语种，杜绝重复内容）
@@ -338,6 +340,8 @@ Every entry welcomes factual fixes, expansions, and translation improvements —
 - EU5 Historical Events Index (EN / ZH): {SITE}/en/eu5/list/event , {SITE}/zh/eu5/list/event
 - CK3 Portal (EN / ZH): {SITE}/en/ck3/ , {SITE}/zh/ck3/
 - CK3 Historical Events Index (EN / ZH): {SITE}/en/ck3/list/event , {SITE}/zh/ck3/list/event
+- CK3 Historical Relationships Fix Visual Diff Showcase (EN / ZH, `.md` supported): {SITE}/en/ck3/fixes , {SITE}/zh/ck3/fixes
+- EU5 Historical Relationships Fix Visual Diff Showcase (EN / ZH, `.md` supported): {SITE}/en/eu5/fixes , {SITE}/zh/eu5/fixes
 - EU4 Portal (EN / ZH): {SITE}/en/eu4/ , {SITE}/zh/eu4/
 - Victoria 3 Portal (EN / ZH): {SITE}/en/v3/ , {SITE}/zh/v3/
 - Sample Articles (append `.md` for Markdown): {SITE}/en/eu5/location/paris , {SITE}/en/eu5/event/mhe_figures.1116 , {SITE}/en/ck3/county/c_roma , {SITE}/en/ck3/event/ck3he_travel.0001 , {SITE}/en/eu4/province/183 , {SITE}/en/v3/state/STATE_SVEALAND
@@ -349,9 +353,11 @@ Every entry welcomes factual fixes, expansions, and translation improvements —
 - EU5 Descriptions for Every Historical Character: https://steamcommunity.com/sharedfiles/filedetails/?id=3833397845
 - EU5 Descriptions Expanded: https://steamcommunity.com/sharedfiles/filedetails/?id=3838927963
 - EU5 More Historical Events: https://steamcommunity.com/sharedfiles/filedetails/?id=3864936534
+- EU5 Historical Relationships Fix: https://steamcommunity.com/sharedfiles/filedetails/?id={EU5_FIXES_MOD_ID}
 - EU4 Province & Great Project Descriptions: https://steamcommunity.com/sharedfiles/filedetails/?id=3833082096
 - CK3 Descriptions Expanded: https://steamcommunity.com/sharedfiles/filedetails/?id=3846107142
 - CK3 More Historical Events: https://steamcommunity.com/sharedfiles/filedetails/?id={CK3_EVENTS_MOD_ID}
+- CK3 Historical Relationships Fix: https://steamcommunity.com/sharedfiles/filedetails/?id={CK3_FIXES_MOD_ID}
 - Victoria 3 Descriptions Expanded: https://steamcommunity.com/sharedfiles/filedetails/?id=3845677160
 - Author: https://wangyufeng.org/
 """,

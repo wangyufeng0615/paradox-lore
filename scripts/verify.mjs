@@ -466,6 +466,70 @@ const checks = [
     })
     assert.equal(badCredit.status, 400, 'Missing credit display name rejected with 400')
   },
+  // 12. CK3 & EU5 历史人物关系修正可视化对比页（/{lang}/{ck3|eu5}/fixes）、.md、frag、数据与更新日志回归
+  async () => {
+    const ck3Zh = await get('/zh/ck3/fixes')
+    assert.equal(ck3Zh.status, 200, 'ZH CK3 fixes returns 200')
+    assert.ok(ck3Zh.text.includes('data-fixes-game="ck3"'), 'ZH CK3 fixes mounts explorer')
+    assert.ok(ck3Zh.text.includes('3868481531'), 'CK3 fixes includes Steam Workshop CTA 3868481531')
+    assert.ok(ck3Zh.text.includes('3846107142') && ck3Zh.text.includes('/zh/ck3/list/character'), 'CK3 fixes highlights companion CK3 Descriptions mod')
+    assert.ok(ck3Zh.text.includes('fix-spotlights') && ck3Zh.text.includes('fix-card'), 'CK3 fixes SSR renders visual spotlights')
+
+    const eu5Zh = await get('/zh/eu5/fixes')
+    assert.equal(eu5Zh.status, 200, 'ZH EU5 fixes returns 200')
+    assert.ok(eu5Zh.text.includes('data-fixes-game="eu5"'), 'ZH EU5 fixes mounts explorer')
+    assert.ok(eu5Zh.text.includes('3868481988'), 'EU5 fixes includes Steam Workshop CTA 3868481988')
+    assert.ok(eu5Zh.text.includes('3833397845') && eu5Zh.text.includes('/zh/eu5/list/character'), 'EU5 fixes highlights companion EU5 Character Descriptions mod')
+    assert.ok(eu5Zh.text.includes('fix-spotlights') && eu5Zh.text.includes('fix-card'), 'EU5 fixes SSR renders visual spotlights')
+
+    const ck3En = await get('/en/ck3/fixes')
+    const eu5En = await get('/en/eu5/fixes')
+    const ck3Ja = await get('/ja/ck3/fixes')
+    const eu5Tr = await get('/tr/eu5/fixes')
+    assert.equal(ck3En.status, 200)
+    assert.equal(eu5En.status, 200)
+    assert.equal(ck3Ja.status, 200)
+    assert.equal(eu5Tr.status, 200)
+
+    const ck3Pt = await get('/pt/ck3/fixes')
+    assert.equal(ck3Pt.status, 200)
+    assert.ok(ck3Pt.text.includes('noindex, follow'), 'Unsupported CK3 lang falls back with noindex')
+
+    const ck3Md = await get('/en/ck3/fixes.md')
+    const eu5Md = await get('/zh/eu5/fixes.md')
+    assert.equal(ck3Md.status, 200)
+    assert.equal(eu5Md.status, 200)
+    assert.ok(ck3Md.text.includes('3868481531') && eu5Md.text.includes('3868481988'), 'Markdown exports include Workshop links')
+
+    const frag = await request('/zh/ck3/fixes?frag=1', {}, 'json')
+    assert.equal(frag.status, 200)
+    assert.ok(frag.data.html.includes('data-fixes-game="ck3"'), 'frag=1 returns fixes HTML')
+
+    const dataPrefix = ck3Zh.text.match(/data-data="([^"]+)"/)?.[1]
+    assert.ok(dataPrefix, 'fixes page exposes data-data prefix')
+    const ck3Json = await request(`${dataPrefix}/fixes/ck3.json`, {}, 'json')
+    const eu5Json = await request(`${dataPrefix}/fixes/eu5.json`, {}, 'json')
+    assert.equal(ck3Json.status, 200)
+    assert.equal(eu5Json.status, 200)
+    assert.ok(ck3Json.data.items.length >= 1900, `CK3 fixes JSON has ${ck3Json.data.items.length} items`)
+    assert.ok(eu5Json.data.items.length >= 450, `EU5 fixes JSON has ${eu5Json.data.items.length} items`)
+
+    // Verify homepage, portals, sitemap, and changelog entries link cleanly
+    const hub = await get('/zh/')
+    assert.ok(hub.text.includes('/zh/ck3/fixes') && hub.text.includes('/zh/eu5/fixes'), 'Hub homepage links to CK3 & EU5 fixes')
+    const ck3Portal = await get('/zh/ck3/')
+    assert.ok(ck3Portal.text.includes('/zh/ck3/fixes') && ck3Portal.text.includes('3868481531'), 'CK3 portal links to fixes')
+    const eu5Portal = await get('/zh/eu5/')
+    assert.ok(eu5Portal.text.includes('/zh/eu5/fixes') && eu5Portal.text.includes('3868481988'), 'EU5 home links to fixes')
+    const homeSm = await get('/sitemaps/home.xml')
+    assert.ok(homeSm.text.includes('/zh/ck3/fixes</loc>') && homeSm.text.includes('/en/eu5/fixes</loc>'), 'home.xml includes /fixes routes')
+
+    const clCk3 = await get('/zh/changelog/ck3-fixes-1.0.0')
+    const clEu5 = await get('/zh/changelog/eu5-fixes-1.0.0')
+    assert.equal(clCk3.status, 200, 'CK3 fixes v1.0.0 changelog returns 200')
+    assert.equal(clEu5.status, 200, 'EU5 fixes v1.0.0 changelog returns 200')
+    assert.ok(clCk3.text.includes('/zh/ck3/fixes') && clEu5.text.includes('/zh/eu5/fixes'), 'Changelogs link to visual showcase')
+  },
 ]
 
 let ok = 0

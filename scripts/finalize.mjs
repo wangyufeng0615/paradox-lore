@@ -160,8 +160,8 @@ for (const name of PACK) {
 let sRaw = 0, sBr = 0, sCnt = 0
 for (const f of walk(dataPath)) {
   const rel = f.slice(dataPath.length + 1)
-  if ((rel.startsWith('search/') || rel.startsWith('names/') || rel.startsWith('tbl/')) && rel.endsWith('.json')) {
-    const q = rel.startsWith('tbl/') ? 10 : 9
+  if ((rel.startsWith('search/') || rel.startsWith('names/') || rel.startsWith('tbl/') || (rel.startsWith('fixes/') && rel !== 'fixes/spotlights.json')) && rel.endsWith('.json')) {
+    const q = (rel.startsWith('tbl/') || rel.startsWith('fixes/')) ? 11 : 9
     const [r, b] = packAbsFile(f, q, true)
     sRaw += r; sBr += b; sCnt++
   }
@@ -220,6 +220,21 @@ if (existsSync(artDir)) {
   ck3EventCover = ck3Pref || (ck3Arts[0] ? ck3Arts[0].slice(0, -5) : null)
 }
 
+const fixesMeta = {}
+const spotPath = join(dataPath, 'fixes', 'spotlights.json')
+if (existsSync(spotPath)) {
+  const sp = JSON.parse(readFileSync(spotPath, 'utf8'))
+  for (const g of ['ck3', 'eu5']) {
+    if (sp?.[g]) {
+      fixesMeta[g] = {
+        total: sp[g].total || 0,
+        bioLinked: sp[g].bio_fixes ?? sp[g].bio_linked ?? 0,
+        version: sp[g].version || '1.0.0',
+      }
+    }
+  }
+}
+
 writeFileSync(
   new URL('../worker/build-info.js', import.meta.url),
   `// 由 scripts/finalize.mjs 生成，勿手改\nexport const BUILD = ${JSON.stringify({
@@ -231,6 +246,7 @@ writeFileSync(
     kinds: manifest.games.eu5.counts,
     eu5EventCover,
     ck3EventCover,
+    fixes: fixesMeta,
     packed: PACK,
     map,
   }, null, 2)}\n`,

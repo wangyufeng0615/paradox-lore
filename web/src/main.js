@@ -1145,6 +1145,8 @@ function schedulePrefetch(e) {
     if (!pageCache.has(path)) void fetchFrag(path, 'low')
     const m = path.match(/^\/[a-z]{2}\/(eu5|eu4|ck3|v3)\/list\/([a-z_]+)$/)
     if (m) void loadTableShard(m[1], m[2])
+    const fm = path.match(/^\/[a-z]{2}\/(ck3|eu5)\/fixes$/)
+    if (fm) void import('./fixes.js').then((mod) => mod.prefetchFixes(fm[1])).catch(() => {})
     if (path === `/${LANG}/eu5/` || path.startsWith(`/${LANG}/eu5/map/`)) {
       void warmEu5Map().catch(() => {})
     }
@@ -1164,6 +1166,11 @@ if (initPageEl && location.pathname.startsWith(`/${LANG}/`) && !$('#slot-map', i
   if ($('article.hub[data-list-game]', initPageEl)) {
     const clone = initPageEl.cloneNode(true)
     const cloneSlot = $('#table-slot', clone)
+    if (cloneSlot) cloneSlot.innerHTML = skeletonHtml()
+    initHtml = clone.innerHTML
+  } else if ($('article.fixes-page[data-fixes-game]', initPageEl)) {
+    const clone = initPageEl.cloneNode(true)
+    const cloneSlot = $('#fixes-explorer', clone)
     if (cloneSlot) cloneSlot.innerHTML = skeletonHtml()
     initHtml = clone.innerHTML
   }
@@ -1232,6 +1239,11 @@ document.addEventListener('click', (e) => {
 function initCurrentPage(restoreState = null) {
   if ($('#slot-map')) void initEu5Map()
   if ($('article.hub[data-list-game]')) void initTable(document, restoreState?.tableState || null)
+  const fixEl = $('article.fixes-page[data-fixes-game]')
+  if (fixEl) {
+    const slot = $('#fixes-explorer', fixEl)
+    if (slot) void import('./fixes.js').then((mod) => mod.mountFixesExplorer(slot, fixEl.dataset.fixesGame, { lang: LANG }))
+  }
   if ($('#entry-edit-data')) {
     if (location.hash === '#edit') void openEditFromPage('')
     else if (location.hash === '#edit-agent') void openEditFromPage('agent')

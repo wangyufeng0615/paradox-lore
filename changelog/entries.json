@@ -1,5 +1,39 @@
 [
  {
+  "id": "eu5-fixes-1.0.0",
+  "version": "1.0.0",
+  "date": "2027-01-02",
+  "mod": "3868481988",
+  "repo": "eu5-historical-relationships-fix",
+  "from": null,
+  "to": "v1.0.0",
+  "title": {
+   "zh": "首次发布：456 项 1337 剧本历史人物关系与事件修正",
+   "en": "Initial release: 456 fixes to 1337 historical relationships and events"
+  },
+  "summary": {
+   "zh": "涵盖全球 14 个地区的 456 项修正：修复 1337 开局人物的亲子错配、错婚乱伦、性别标反、生卒年矛盾与重复幽灵人物，补全帖木儿巴鲁剌思氏及元朝与日本共 6 个历史家族和 22 位关键人物，替换 7 处开局已故君主或补设历史摄政，并修复 30 个历史事件与 1 项政体改革的脚本缺陷。",
+   "en": "456 fixes across 14 regions for the 1337 start: corrects parent-child mix-ups, impossible marriages, reversed genders, broken dates, and duplicate characters; adds 6 historical clans (including Timur's Barlas dynasty and Yuan/Japanese noble houses) and 22 missing figures; replaces dead 1337 rulers or sets historical regencies in 7 countries; and patches 30 historical events plus 1 government reform."
+  }
+ },
+ {
+  "id": "ck3-fixes-1.0.0",
+  "version": "1.0.0",
+  "date": "2027-01-02",
+  "mod": "3868481531",
+  "repo": "ck3-historical-relationships-fix",
+  "from": null,
+  "to": "v1.0.0",
+  "title": {
+   "zh": "首次发布：1,974 项全图历史人物关系修正与 351 组开局羁绊",
+   "en": "Initial release: 1,974 global relationship fixes and 351 bookmark ties"
+  },
+  "summary": {
+   "zh": "覆盖全地图 13 个地区共 1,974 项历史修正：修复原版史实人物的父母错配、漏连配偶与跨代乱婚、性别标错、生卒年冲突与失效引用，合并 65 组重复历史人物（含唐顺宗、安茹的阿代拉伊斯等），补全太平公主等 8 位缺失史实人物，并在 867、1066、1178 三大剧本新增 351 组经史料考证的挚友、宿敌、灵魂伴侣与监护关系。",
+   "en": "1,974 historical fixes across 13 regions: corrects wrong or missing parents, impossible marriages, reversed genders, date contradictions, and broken references; merges 65 duplicate historical characters (including Tang Emperor Shunzong and Adelaide-Blanche of Anjou); adds 8 missing figures including Princess Taiping; and introduces 351 researched friend, rival, soulmate, and guardian ties across the 867, 1066, and 1178 bookmarks."
+  }
+ },
+ {
   "id": "ck3-1.24.0",
   "version": "1.24.0",
   "date": "2027-01-02",

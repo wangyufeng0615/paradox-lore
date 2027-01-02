@@ -1,6 +1,8 @@
-"""四款 P 社游戏、8 款 Mod 与 11 种官方语言的统一元数据。"""
+"""四款 P 社游戏、10 款 Mod 与 11 种官方语言的统一元数据。"""
 
 CK3_EVENTS_MOD_ID = "3865758641"
+CK3_FIXES_MOD_ID = "3868481531"
+EU5_FIXES_MOD_ID = "3868481988"
 
 LANGS = [
     ("zh", "simp_chinese", "简体中文", "zh-Hans"),
@@ -46,7 +48,7 @@ GAMES = {
             "ja": "Europa Universalis V", "ko": "Europa Universalis V",
         },
         "collection": "3838947253",
-        "mods": ["3830305546", "3833397845", "3838927963", "3864936534"],
+        "mods": ["3830305546", "3833397845", "3838927963", "3864936534", EU5_FIXES_MOD_ID],
         "kinds": [
             "location", "character", "event", "country", "dynasty", "culture", "culture_group",
             "language", "language_family", "religion", "religion_group",
@@ -74,7 +76,7 @@ GAMES = {
             "pl": "Crusader Kings III", "ru": "Crusader Kings III", "tr": "Crusader Kings III",
             "ja": "Crusader Kings III", "ko": "Crusader Kings III",
         },
-        "mods": ["3846107142", CK3_EVENTS_MOD_ID],
+        "mods": ["3846107142", CK3_EVENTS_MOD_ID, CK3_FIXES_MOD_ID],
         "kinds": [
             "hegemony", "event", "empire", "titular_empire", "kingdom", "titular_kingdom", "duchy", "titular_duchy",
             "county", "barony", "character", "dynasty", "house", "culture", "heritage", "language",
@@ -193,6 +195,11 @@ MODS = {
         "zh": "EU5 更多历史事件", "en": "EU5 More Historical Events",
         "kinds": ["event"],
     },
+    EU5_FIXES_MOD_ID: {
+        "game": "eu5", "repo": "eu5-historical-relationships-fix", "version": "1.0.0",
+        "zh": "EU5 历史人物关系修正", "en": "EU5 Historical Relationships Fix",
+        "kinds": [], "showcase": "fixes",
+    },
     "3833082096": {
         "game": "eu4", "repo": "eu4-province-descriptions", "version": "1.3.2",
         "zh": "EU4 每省历史与奇观介绍", "en": "EU4 Province & Great Project Descriptions",
@@ -207,6 +214,11 @@ MODS = {
         "game": "ck3", "repo": "ck3-historical-echoes", "version": "1.0.0",
         "zh": "CK3 更多历史事件", "en": "CK3 More Historical Events",
         "kinds": ["event"],
+    },
+    CK3_FIXES_MOD_ID: {
+        "game": "ck3", "repo": "ck3-historical-relationships-fix", "version": "1.0.0",
+        "zh": "CK3 历史人物关系修正", "en": "CK3 Historical Relationships Fix",
+        "kinds": [], "showcase": "fixes",
     },
     "3845677160": {
         "game": "v3", "repo": "v3-descriptions-expanded", "version": "1.3.0",

@@ -31,6 +31,8 @@ READ_PATHS = {
     "eu4-province-descriptions": ["content", "data"],
     "ck3-descriptions-expanded": ["data", "translations"],
     "ck3-historical-echoes": ["data"],
+    "ck3-historical-relationships-fix": ["data", "workshop"],
+    "eu5-historical-relationships-fix": ["data", "workshop"],
     "v3-descriptions-expanded": ["data", "translations"],
 }
 FLAT_DIST = {"ck3-descriptions-expanded", "v3-descriptions-expanded"}

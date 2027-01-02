@@ -32,6 +32,8 @@ REPOS = {
     "eu4-province-descriptions": {"game": "eu4", "kind": "province", "files": ["data/entries.jsonl", "data/wonders.jsonl"], "en": "en", "zh": "zh"},
     "ck3-descriptions-expanded": {"game": "ck3", "kind": None, "files": ["data/entries.jsonl"], "en": "en", "zh": "zh"},
     "ck3-historical-echoes": {"game": "ck3", "kind": "event", "files": ["data/events/"], "en": "en", "zh": "zh"},
+    "ck3-historical-relationships-fix": {"game": "ck3", "kind": "fix", "files": ["data/fixes/"], "en": "en", "zh": "zh"},
+    "eu5-historical-relationships-fix": {"game": "eu5", "kind": "fix", "files": ["data/fixes/"], "en": "en", "zh": "zh"},
     "v3-descriptions-expanded": {"game": "v3", "kind": None, "files": ["data/entries.jsonl"], "en": "en", "zh": "zh"},
 }
 PREFIX = {"lde_ctry_": "country", "lde_cult_": "culture", "lde_dyn_": "dynasty"}
@@ -107,7 +109,22 @@ def snapshot(repo, ref, names=None):
     rdir = _repo_dir_for(repo, ref)
     if not rdir:
         return rows
-    cfg = REPOS[repo]
+    cfg = REPOS.get(repo)
+    if not cfg:
+        return rows
+    if cfg.get("kind") == "fix":
+        for fspec in cfg["files"]:
+            paths = [p for p in git(rdir, "ls-tree", "-r", "--name-only", ref, fspec).split() if p.endswith((".yaml", ".yml"))]
+            for fp in paths:
+                doc = yaml.safe_load(git(rdir, "show", f"{ref}:{fp}"))
+                items = doc.get("fixes", []) if isinstance(doc, dict) else (doc if isinstance(doc, list) else [])
+                for it in items:
+                    if not isinstance(it, dict) or not it.get("id"):
+                        continue
+                    fid = str(it["id"])
+                    note = str(it.get("note") or it.get("summary") or "").strip()
+                    rows[("fix", fid)] = {"en": note, "zh": note}
+        return rows
     for fspec in cfg["files"]:
         paths = [p for p in git(rdir, "ls-tree", "-r", "--name-only", ref, fspec).split() if p.endswith(".jsonl") and not os.path.basename(p).startswith("probe")]
         for p in paths:
@@ -310,6 +327,8 @@ def main():
     NAMES = load_all_names()
     ARTWORKS = load_event_artworks()
     official = officials()
+    spot_path = os.path.join(ROOT, "web", "public", "data", "fixes", "spotlights.json")
+    fix_spotlights = json.load(open(spot_path, encoding="utf-8")) if os.path.exists(spot_path) else {}
     os.makedirs(OUT, exist_ok=True)
     for f in glob.glob(f"{OUT}/*"):
         os.remove(f)
@@ -321,7 +340,29 @@ def main():
         kind_order = GAMES[game]["kinds"]
         counts = {"zh": 0, "en": 0}
         bodies = {"zh": [], "en": []}
-        if e.get("from"):
+        if not e.get("from") and MODS[e["mod"]].get("showcase") == "fixes":
+            sp_game = fix_spotlights.get(game) or {}
+            sp_items = sp_game.get("spotlights") or []
+            total_n = sp_game.get("total") or 0
+            for lang in ("zh", "en"):
+                cta_lbl = "打开全部修复前后可视化对比" if lang == "zh" else "Open visual before-and-after comparison"
+                head_lbl = f"全部 {total_n:,} 处修复精选" if (lang == "zh" and total_n) else (f"Featured highlights ({total_n:,} total fixes)" if total_n else ("精选修复对比" if lang == "zh" else "Featured highlights"))
+                lis = []
+                for sp in sp_items:
+                    hl = (sp.get("title") or {}).get(lang) or (sp.get("title") or {}).get("en") or ""
+                    bf = ((sp.get("before") or {}).get("text") or {}).get(lang) or ((sp.get("before") or {}).get("text") or {}).get("en") or ""
+                    af = ((sp.get("after") or {}).get("text") or {}).get(lang) or ((sp.get("after") or {}).get("text") or {}).get("en") or ""
+                    if hl:
+                        lis.append(f'<li><strong>{html.escape(hl)}</strong><br><del>{html.escape(bf)}</del> → <ins>{html.escape(af)}</ins></li>')
+                block = (
+                    f'<section class="cl-item">'
+                    f'<p><a class="btn-primary" href="/{lang}/{prefix}fixes">{html.escape(cta_lbl)} →</a></p>'
+                    + (f'<h2>{html.escape(head_lbl)}</h2><ul class="cl-fix-list">{"".join(lis)}</ul>' if lis else "")
+                    + '</section>'
+                )
+                bodies[lang].append(block)
+                counts[lang] = total_n
+        elif e.get("from"):
             for ref in (e["from"], e["to"]):
                 if (e["repo"], ref) not in cache:
                     cache[(e["repo"], ref)] = snapshot(e["repo"], ref, NAMES)

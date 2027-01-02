@@ -21,6 +21,7 @@ ID_PREFIX = {
     "eu5-location-descriptions": "tiles", "eu5-character-descriptions": "characters",
     "eu5-descriptions-expanded": "expanded", "eu5-more-historical-events": "events", "eu4-province-descriptions": "eu4",
     "ck3-descriptions-expanded": "ck3", "ck3-historical-echoes": "ck3-events", "v3-descriptions-expanded": "v3",
+    "ck3-historical-relationships-fix": "ck3-fixes", "eu5-historical-relationships-fix": "eu5-fixes",
 }
 # 工坊更新历史所在文件（按优先级）
 SOURCES = ["workshop/changenotes.{l}.txt", "workshop/description.{l}.txt", "tools/workshop.py", "tools/workshop_release.py"]

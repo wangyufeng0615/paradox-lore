@@ -38,8 +38,10 @@ ALERT_STATE = STATE_DIR / 'lore_sync_alert.json'
 LIVE = 'https://lore.wangyufeng.org'
 REPOS = {  # steam id -> 仓库（与 build/i18n.py 的 MODS 一致）
     '3830305546': 'eu5-location-descriptions', '3833397845': 'eu5-character-descriptions',
-    '3838927963': 'eu5-descriptions-expanded', '3864936534': 'eu5-more-historical-events', '3833082096': 'eu4-province-descriptions',
-    '3846107142': 'ck3-descriptions-expanded', '3865758641': 'ck3-historical-echoes', '3845677160': 'v3-descriptions-expanded',
+    '3838927963': 'eu5-descriptions-expanded', '3864936534': 'eu5-more-historical-events', '3868481988': 'eu5-historical-relationships-fix',
+    '3833082096': 'eu4-province-descriptions',
+    '3846107142': 'ck3-descriptions-expanded', '3865758641': 'ck3-historical-echoes', '3868481531': 'ck3-historical-relationships-fix',
+    '3845677160': 'v3-descriptions-expanded',
 }
 os.environ['PATH'] = os.pathsep.join(['/opt/homebrew/bin', '/usr/local/bin', str(Path.home() / '.local/bin'), os.environ.get('PATH', '')])
 if not os.environ.get('CLOUDFLARE_API_TOKEN') and CF_TOKEN.exists():
@@ -149,6 +151,7 @@ def sync(force: bool) -> int:
     run('uv', 'run', 'python', 'build/changelog_sync.py')
     run('uv', 'run', 'python', 'build/community.py')
     run('uv', 'run', 'python', 'build/build_data.py')
+    run('uv', 'run', 'python', 'build/build_fixes.py')
     run('uv', 'run', 'python', 'build/build_tables.py')
     run('uv', 'run', 'python', 'build/changelog.py')
     run('uv', 'run', 'python', 'build/build_pages.py')

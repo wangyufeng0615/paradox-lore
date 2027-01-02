@@ -12,9 +12,10 @@ import { pickCoordinates, pickLocation } from './map-pick.js'
 import { LOC_POS_SHARDS } from '../web/src/map-data.js'
 import { handleSuggestionsApi } from './suggestions.js'
 import {
-  SITE, CK3_EVENTS_MOD_ID, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
+  SITE, CK3_EVENTS_MOD_ID, CK3_FIXES_MOD_ID, EU5_FIXES_MOD_ID, LANGS, LANG_CODES, LANG_SET, LANG_MAP, GAME_LANGS, GAME_LIST, GAMES, MODS,
   ui, kindLabel, fieldLabel, relLabel, gameName, gameShort, modName, gameKinds, modKinds,
-  esc, fnv, bucketOf, entryKey, entryPath, gameHomePath, listPath, effectiveLang,
+  esc, fnv, bucketOf, entryKey, entryPath, gameHomePath, listPath, fixesPath, modPrimaryPath, modCount, effectiveLang,
+  fixUi, fixCatLabel, fixRegLabel, fixRelLabel,
   renderRichText, stripLinks, markdownLinks, paras,
 } from '../web/src/shared.js'
 
@@ -26,6 +27,8 @@ const GLYPH_RE = /^\/glyphs\/[A-Za-z0-9% _-]+\/\d+-\d+\.pbf$/
 const SEARCH_RE = /^search\/(?:(eu5|eu4|ck3|v3)\/)?([a-z]{2})\.json$/
 const NAMES_RE = /^names\/(eu5|ck3|v3)\/([a-z]{2})\.json$/
 const TBL_RE = /^tbl\/(eu5|eu4|ck3|v3)\/([a-z_]+)\.json$/
+const FIXES_RE = /^fixes\/(ck3|eu5)\.json$/
+const FIXES_MOD_IDS = { ck3: CK3_FIXES_MOD_ID, eu5: EU5_FIXES_MOD_ID }
 const EU5_KINDS = new Set(gameKinds('eu5', BUILD.games))
 const EU5_EVENTS_MOD_ID = '3864936534'
 const EVENT_MOD_IDS = { eu5: EU5_EVENTS_MOD_ID, ck3: CK3_EVENTS_MOD_ID }
@@ -326,7 +329,7 @@ async function fetchJson(env, origin, rel) {
   const r = await env.ASSETS.fetch(new Request(`${origin}${BUILD.data}/${rel}`))
   if (!r.ok) return null
   const data = await r.json()
-  if (rel.startsWith('m/') || rel.startsWith('tx/') || rel.startsWith('portal/')) {
+  if (rel.startsWith('m/') || rel.startsWith('tx/') || rel.startsWith('portal/') || rel.startsWith('fixes/')) {
     SHARD_LRU.set(rel, data)
     if (SHARD_LRU.size > MAX_SHARD_LRU) SHARD_LRU.delete(SHARD_LRU.keys().next().value)
   }
@@ -866,9 +869,9 @@ function hubHomeHtml(lang) {
     const listUrl = listPath(lang, gid, g.defaultKind)
     const primaryLabel = gid === 'eu5' ? (t.openMap || t.map) : (t.openPortal || t.browseAll)
     const modRows = g.mods.map((mid) => {
-      const mk = modKinds(mid, BUILD.games)
-      const cnt = mk.reduce((a, k) => a + (info.counts[k] || 0), 0)
-      return `<li><a href="${listPath(lang, gid, mk[0])}">${esc(modName(mid, lang))}</a>`
+      const cnt = modCount(mid, BUILD.games, BUILD.fixes)
+      const href = modPrimaryPath(lang, gid, mid, BUILD.games)
+      return `<li><a href="${href}">${esc(modName(mid, lang))}</a>`
         + `<span class="gc-r"><span class="gc-n">${cnt.toLocaleString()}</span> · `
         + `<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${mid}" target="_blank" rel="noopener">${esc(t.workshop)}</a></span></li>`
     }).join('')
@@ -901,10 +904,11 @@ function eu5HomeHtml(lang) {
   const t = ui(lang)
   const g = BUILD.games.eu5
   const modCards = GAMES.eu5.mods.map((mid) => {
-    const mk = modKinds(mid, BUILD.games)
-    const cnt = mk.reduce((a, k) => a + (g.counts[k] || 0), 0)
+    const cnt = modCount(mid, BUILD.games, BUILD.fixes)
+    const href = modPrimaryPath(lang, 'eu5', mid, BUILD.games)
+    const lbl = MODS[mid]?.showcase === 'fixes' ? fixUi(lang).browseFixes : t.list
     return `<div class="modcard"><div class="mc-h"><strong>${esc(modName(mid, lang))}</strong><span class="mc-n">${cnt.toLocaleString()}</span></div>`
-      + `<div class="mc-links"><a href="${listPath(lang, 'eu5', mk[0])}">${esc(t.list)}</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${mid}" target="_blank" rel="noopener">${esc(t.workshop)}</a></div></div>`
+      + `<div class="mc-links"><a href="${href}">${esc(lbl)}</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=${mid}" target="_blank" rel="noopener">${esc(t.workshop)}</a></div></div>`
   }).join('')
   const otherGames = GAME_LIST.filter((x) => x !== 'eu5').map((gid) => {
     const cnt = BUILD.games[gid].total
@@ -964,13 +968,15 @@ function portalHtml(game, portalData, lang) {
       })()
     : gMods.map((mid) => {
         const m = MODS[mid]
+        const isFix = m?.showcase === 'fixes'
         const mk = modKinds(mid, BUILD.games)
         const firstKind = mk[0] || GAMES[game].defaultKind
-        const btnLabel = mk.length === 1 ? kindLabel(firstKind, lang) : t.list
+        const btnHref = isFix ? fixesPath(lang, game) : listPath(lang, game, firstKind)
+        const btnLabel = isFix ? fixUi(lang).browseFixes : (mk.length === 1 ? kindLabel(firstKind, lang) : t.list)
         return `<div class="pm-item">`
           + `<div class="pm-name">${esc(modName(mid, lang))} <span class="ver">v${esc(m.ver)}</span></div>`
           + `<div class="pm-act"><a class="btn-primary" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${mid}" target="_blank" rel="noopener">${esc(t.workshop)} ↗</a> `
-          + `<a class="btn" href="${listPath(lang, game, firstKind)}">${esc(btnLabel)}</a></div>`
+          + `<a class="btn" href="${btnHref}">${esc(btnLabel)}</a></div>`
           + `</div>`
       }).join('')
 
@@ -984,8 +990,193 @@ function portalHtml(game, portalData, lang) {
     + `</div></div>`
     + (isFallback ? fallbackBannerHtml(game, lang) : '')
     + contribStripHtml(lang)
-    + `<div class="pgrid">${cards}</div>`
+    + `<div class="pgrid">${(game === 'ck3' && BUILD.fixes?.ck3?.total ? `<section class="pcard pcard-fixes"><header><h2><a href="${fixesPath(lang, 'ck3')}">${esc(fixUi(lang).title)}</a></h2><span class="cnt">${BUILD.fixes.ck3.total.toLocaleString()}</span></header><div class="pmore"><a href="${fixesPath(lang, 'ck3')}">${esc(fixUi(lang).browseFixes)} →</a></div></section>` : '')}${cards}</div>`
     + `</article>`
+}
+
+function pickFixText(obj, lang) {
+  if (obj == null) return ''
+  if (typeof obj === 'string') return obj
+  return obj[lang] || (lang === 'zh' ? obj.zh : obj.en) || obj.en || obj.zh || ''
+}
+
+function renderSpotRef(ref, game, lang) {
+  if (!ref) return ''
+  const name = pickFixText(ref.n || ref, lang) || ref.id || ''
+  if (!name) return ''
+  if (ref.bio && ref.id) {
+    const kind = ref.kind || 'character'
+    return `<a class="wl" href="${entryPath(lang, game, kind, ref.id)}">${esc(name)}</a>`
+  }
+  return esc(name)
+}
+
+function linkifySideText(side, game, lang, subjectId = null) {
+  const raw = pickFixText(side?.text, lang)
+  const refs = side?.refs?.length ? side.refs : (side?.ref ? [side.ref] : [])
+  if (!refs.length) return esc(raw)
+  let htmlOut = esc(raw)
+  const extraLinks = []
+  for (const r of refs) {
+    const nm = pickFixText(r.n, lang)
+    const linkHtml = renderSpotRef(r, game, lang)
+    if (!nm || !r.bio) continue
+    const escNm = esc(nm)
+    const baseNm = esc(nm.replace(/\s*[（(].*$/, '').trim())
+    if (htmlOut.includes(escNm)) {
+      htmlOut = htmlOut.replace(escNm, linkHtml)
+    } else if (baseNm && baseNm.length >= 2 && htmlOut.includes(baseNm)) {
+      htmlOut = htmlOut.replace(baseNm, `<a class="wl" href="${entryPath(lang, game, r.kind || 'character', r.id)}">${baseNm}</a>`)
+    } else if (r.id !== subjectId) {
+      extraLinks.push(linkHtml)
+    }
+  }
+  if (extraLinks.length) htmlOut += ` <span class="fix-side-refs">(${extraLinks.join(' · ')})</span>`
+  return htmlOut
+}
+
+function combineSideLabel(prefix, lbl) {
+  if (!lbl) return prefix
+  const p = String(prefix || '').trim()
+  const l = String(lbl || '').trim()
+  if (!p) return l
+  if (l.toLowerCase().startsWith(p.toLowerCase())) return l
+  return `${p} · ${l}`
+}
+
+function renderSpotlightCardHtml(sp, game, lang, ft) {
+  const tag = pickFixText(sp.tag, lang) || fixCatLabel(sp.cat, lang)
+  const reg = sp.reg ? fixRegLabel(sp.reg, lang) : ''
+  const bm = Array.isArray(sp.bm) && sp.bm.length ? sp.bm.join('/') : ''
+  const metaBits = [reg, bm].filter(Boolean).join(' · ')
+  const subjId = sp.subject?.id || null
+  const subjHtml = sp.subject ? renderSpotRef(sp.subject, game, lang) : ''
+  const years = sp.subject?.years ? ` <span class="fix-years">${esc(sp.subject.years)}</span>` : ''
+  const cardHead = subjHtml ? `${subjHtml}${years}` : esc(pickFixText(sp.title, lang))
+
+  let bodyHtml = ''
+  if (sp.viz === 'relation' && sp.after?.refs?.length >= 2) {
+    const [refA, refB] = sp.after.refs
+    const relLbl = pickFixText(sp.after?.label, lang) || tag
+    const relBm = bm ? ` · ${bm}` : ''
+    const relCls = /rival|nemesis|宿敌|死敌/i.test(relLbl) ? 'hostile' : 'warm'
+    bodyHtml = `<div class="fix-rel-bar">`
+      + `<span class="fix-rel-node">${renderSpotRef(refA, game, lang)}</span>`
+      + `<span class="fix-rel-mid ${relCls}">${esc(relLbl)}${esc(relBm)}</span>`
+      + `<span class="fix-rel-node">${renderSpotRef(refB, game, lang)}</span>`
+      + `</div>`
+  } else {
+    const beforeLbl = combineSideLabel(ft.vanilla, pickFixText(sp.before?.label, lang))
+    const afterLbl = combineSideLabel(ft.fixed, pickFixText(sp.after?.label, lang))
+    bodyHtml = `<div class="fix-diff">`
+      + `<div class="fix-box before"><span class="fix-box-k">${esc(beforeLbl)}</span><span class="fix-box-v">${linkifySideText(sp.before, game, lang, subjId)}</span></div>`
+      + `<div class="fix-arrow" aria-hidden="true">→</div>`
+      + `<div class="fix-box after"><span class="fix-box-k">${esc(afterLbl)}</span><span class="fix-box-v">${linkifySideText(sp.after, game, lang, subjId)}</span></div>`
+      + `</div>`
+  }
+
+  return `<section class="fix-card"><div class="fix-card-top"><div class="fix-card-name">${cardHead}</div>`
+    + `<div class="fix-card-meta">${metaBits ? `<span>${esc(metaBits)}</span>` : ''}<span class="fix-tag">${esc(tag)}</span></div>`
+    + `</div>${bodyHtml}</section>`
+}
+
+function fixesPairingHtml(game, lang, ft) {
+  const t = ui(lang)
+  if (game === 'ck3') {
+    const pairModId = '3846107142'
+    return `<aside class="fix-pair" role="note">`
+      + `<div class="fix-pair-body">`
+      + `<div class="fix-pair-title">${esc(ft.pairTitleCk3)}</div>`
+      + `<p>${esc(ft.pairDescCk3)}</p>`
+      + `</div>`
+      + `<div class="fix-pair-act">`
+      + `<a class="fix-pair-btn primary" href="${steamWorkshopUrl(pairModId)}" target="_blank" rel="noopener">${STEAM_ICON}<span>${esc(t.subscribeSteam || t.workshop)}</span></a>`
+      + `<a class="fix-pair-btn" href="${listPath(lang, 'ck3', 'character')}">${esc(ft.pairBtnCk3)} →</a>`
+      + `</div></aside>`
+  }
+  const pairModId = '3833397845'
+  const collId = GAMES.eu5.collection
+  return `<aside class="fix-pair" role="note">`
+    + `<div class="fix-pair-body">`
+    + `<div class="fix-pair-title">${esc(ft.pairTitleEu5)}</div>`
+    + `<p>${esc(ft.pairDescEu5)}</p>`
+    + `</div>`
+    + `<div class="fix-pair-act">`
+    + `<a class="fix-pair-btn primary" href="${steamWorkshopUrl(pairModId)}" target="_blank" rel="noopener">${STEAM_ICON}<span>${esc(t.subscribeSteam || t.workshop)}</span></a>`
+    + `<a class="fix-pair-btn" href="${listPath(lang, 'eu5', 'character')}">${esc(ft.pairBtnEu5)} →</a>`
+    + `<a class="fix-pair-sub" href="${steamWorkshopUrl(collId)}" target="_blank" rel="noopener">${esc(ft.pairCollEu5)} ↗</a>`
+    + `</div></aside>`
+}
+
+function fixesPageHtml(game, spotGame, lang, isFrag = false) {
+  const t = ui(lang)
+  const ft = fixUi(lang)
+  const modId = FIXES_MOD_IDS[game]
+  const total = spotGame?.total || BUILD.fixes?.[game]?.total || 0
+  const eff = effectiveLang(game, lang)
+  const gName = gameName(game, lang)
+  const cards = (spotGame?.spotlights || []).map((sp) => renderSpotlightCardHtml(sp, game, lang, ft)).join('')
+
+  return `<article class="article fixes-page" data-fixes-game="${game}">`
+    + `<nav class="crumbs"><a href="${gameHomePath(lang, game)}">${esc(gName)}</a><span>${esc(ft.title)}</span></nav>`
+    + `<div class="list-head"><h1>${esc(ft.title)} <span class="cnt-h">${total.toLocaleString('en-US')}</span></h1>${steamSubscribeCtaHtml(modId, lang)}</div>`
+    + (eff !== lang ? fallbackBannerHtml(game, lang) : '')
+    + fixesPairingHtml(game, lang, ft)
+    + (cards ? `<div class="fix-sec-h"><h2>${esc(ft.spotlightTitle)}</h2></div><div class="fix-spotlights">${cards}</div>` : '')
+    + `<div class="fix-sec-h"><h2>${esc(ft.explorerTitle)}</h2></div>`
+    + `<div id="fixes-explorer">${tableSkeletonHtml()}</div>`
+    + `</article>`
+}
+
+function fixesMarkdown(game, spotGame, lang) {
+  const ft = fixUi(lang)
+  const modId = FIXES_MOD_IDS[game]
+  const total = spotGame?.total || BUILD.fixes?.[game]?.total || 0
+  const gName = gameName(game, lang)
+  const canon = `${SITE}${fixesPath(lang, game)}`
+  const lines = [
+    `# ${ft.title} (${gName})`,
+    '',
+    `- **Canonical**: ${canon}`,
+    `- **Total fixes**: ${total.toLocaleString('en-US')}`,
+    `- **Steam Workshop**: ${steamWorkshopUrl(modId)}`,
+    `- **Recommended Companion**: ${game === 'ck3' ? steamWorkshopUrl('3846107142') : steamWorkshopUrl('3833397845')}`,
+    '',
+    `## ${ft.spotlightTitle}`,
+    '',
+  ]
+  for (const sp of spotGame?.spotlights || []) {
+    const title = pickFixText(sp.title, lang)
+    const bf = pickFixText(sp.before?.text, lang)
+    const af = pickFixText(sp.after?.text, lang)
+    lines.push(`- **${title}**: ${ft.vanilla}: ${bf} -> ${ft.fixed}: ${af}`)
+  }
+  return lines.join('\n')
+}
+
+function fixesJsonLd(game, lang, title, desc, total, path) {
+  const info = LANG_MAP[lang] || LANG_MAP.en
+  const gHome = `${SITE}${gameHomePath(lang, game)}`
+  const url = `${SITE}${path}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: info.bcp47,
+        image: `${SITE}/og.jpg`, author: AUTHOR, publisher: PUBLISHER, about: GAME_SCHEMA[game],
+        isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: ui(lang).site, url: `${SITE}/${lang}/` },
+        mainEntity: { '@type': 'ItemList', numberOfItems: total },
+        sameAs: steamWorkshopUrl(FIXES_MOD_IDS[game]),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: gameName(game, lang), item: gHome },
+          { '@type': 'ListItem', position: 2, name: fixUi(lang).title, item: url },
+        ],
+      },
+    ],
+  }
 }
 
 function decodeHtmlEntities(s) {
@@ -1287,7 +1478,7 @@ async function handle(req, env, ctx) {
     if (BUILD.packed.includes(rel)) {
       return packedAsset(req, env, origin, `${BUILD.data}/${rel}`, 'application/json; charset=utf-8', { immutable: isCurrentData })
     }
-    if (SEARCH_RE.test(rel) || NAMES_RE.test(rel) || TBL_RE.test(rel)) {
+    if (SEARCH_RE.test(rel) || NAMES_RE.test(rel) || TBL_RE.test(rel) || FIXES_RE.test(rel)) {
       return packedAsset(req, env, origin, `${BUILD.data}/${rel}`, 'application/json; charset=utf-8', { brOnly: true, immutable: isCurrentData })
     }
     if (TILE_OV_RE.test(rel)) {
@@ -1509,6 +1700,37 @@ async function handle(req, env, ctx) {
     }, { variant: asMd ? 'md' : '', varyAccept: !isFrag })
   }
 
+  // 6b-2. 历史人物关系修正可视化对比页（/{lang}/{ck3|eu5}/fixes 与 .md）
+  if ((game === 'ck3' || game === 'eu5') && sub.length === 1 && (sub[0] === 'fixes' || sub[0] === 'fixes.md')) {
+    const isMdExt = sub[0] === 'fixes.md'
+    const asMd = isMdExt || (!isFrag && wantsMarkdown(req))
+    return respond(req, env, ctx, async () => {
+      const spots = await fetchJson(env, origin, 'fixes/spotlights.json')
+      const spotGame = spots?.[game]
+      if (!spotGame && !BUILD.fixes?.[game]?.total) return notFound(env, origin, lang, isFrag)
+      if (asMd) return markdownResponse(fixesMarkdown(game, spotGame, lang), lang, fixesPath(lang, game))
+      const ft = fixUi(lang)
+      const gName = gameName(game, lang)
+      const total = spotGame?.total || BUILD.fixes?.[game]?.total || 0
+      const title = `${ft.title} (${gameShort(game, lang)}) | ${t.site}`
+      const page = fixesPageHtml(game, spotGame, lang, isFrag)
+      if (isFrag) return fragJson({ title, game, activeSection: 'list', html: page })
+      const desc = ft.pageDesc(gName, total)
+      const mdUrl = `${fixesPath(lang, game)}.md`
+      const tpl = await shell(env, origin)
+      return html(fill(tpl, {
+        lang, game, activeSection: 'list', path, title,
+        head: headTags({
+          lang, game, title, desc, path,
+          ld: fixesJsonLd(game, lang, title, desc, total, path),
+          md: mdUrl,
+          ogType: 'website',
+        }),
+        page,
+      }), 200, { lang, varyAccept: true, extraLinks: [`<${mdUrl}>; rel="alternate"; type="text/markdown"`] })
+    }, { variant: asMd && !isMdExt ? 'md' : '', allowFrag: !isMdExt, varyAccept: !isMdExt && !isFrag })
+  }
+
   const activeGameKinds = gameKinds(game, BUILD.games)
 
   // 6c. 索引列表页（支持 .md 与 Accept: text/markdown）
@@ -1541,7 +1763,7 @@ async function handle(req, env, ctx) {
         const header = `<nav class="crumbs"><a href="${gameHomePath(lang, game)}">${esc(gName)}</a><span>${esc(t.list)}</span></nav>`
           + headingRow
           + (eff !== lang ? fallbackBannerHtml(game, lang) : '')
-          + `<nav class="hub-kinds">${kindTabs}</nav>`
+          + `<nav class="hub-kinds">${kindTabs}${(game === 'ck3' || game === 'eu5') && BUILD.fixes?.[game]?.total ? `<a class="kind-fixes" href="${fixesPath(lang, game)}">${esc(fixUi(lang).tab)} (${BUILD.fixes[game].total.toLocaleString('en-US')})</a>` : ''}</nav>`
         if (isFrag) {
           const page = `<article class="article hub" data-list-game="${game}" data-list-kind="${kind}">${header}<div id="table-slot">${tableSkeletonHtml()}</div></article>`
           return fragJson({ title, game, activeSection: 'list', html: page })

@@ -3,6 +3,8 @@ import MOD_VERSIONS from './mod-versions.js'
 
 export const SITE = 'https://lore.wangyufeng.org'
 export const CK3_EVENTS_MOD_ID = '3865758641'
+export const CK3_FIXES_MOD_ID = '3868481531'
+export const EU5_FIXES_MOD_ID = '3868481988'
 
 export const LANGS = [
   { code: 'zh', native: '简体中文', bcp47: 'zh-Hans', locale: 'zh_CN' },
@@ -36,7 +38,7 @@ export const GAMES = {
     id: 'eu5', prefix: 'eu5/', short: { zh: 'EU5', en: 'EU5' },
     name: { zh: '欧陆风云 5', en: 'Europa Universalis V', ja: 'Europa Universalis V', ko: '유로파 유니버설리스 V' },
     collection: '3838947253',
-    mods: ['3830305546', '3833397845', '3838927963', '3864936534'],
+    mods: ['3830305546', '3833397845', '3838927963', '3864936534', EU5_FIXES_MOD_ID],
     defaultKind: 'location',
     kinds: ['location', 'character', 'event', 'country', 'dynasty', 'culture', 'culture_group', 'language', 'language_family',
       'religion', 'religion_group', 'religious_school', 'religious_aspect', 'god', 'holy_site', 'chivalric_order'],
@@ -51,7 +53,7 @@ export const GAMES = {
   ck3: {
     id: 'ck3', prefix: 'ck3/', short: { zh: 'CK3', en: 'CK3' },
     name: { zh: '十字军之王 3', en: 'Crusader Kings III', ja: 'Crusader Kings III', ko: '크루세이더 킹즈 III' },
-    mods: ['3846107142', CK3_EVENTS_MOD_ID],
+    mods: ['3846107142', CK3_EVENTS_MOD_ID, CK3_FIXES_MOD_ID],
     defaultKind: 'county',
     kinds: ['hegemony', 'event', 'empire', 'titular_empire', 'kingdom', 'titular_kingdom', 'duchy', 'titular_duchy', 'county', 'barony',
       'character', 'dynasty', 'house', 'culture', 'heritage', 'language', 'holy_site', 'project'],
@@ -73,9 +75,19 @@ export const MODS = {
     kinds: ['country', 'dynasty', 'culture', 'culture_group', 'language', 'language_family', 'religion', 'religion_group',
       'religious_school', 'religious_aspect', 'god', 'holy_site', 'chivalric_order'] },
   3864936534: { game: 'eu5', repo: 'eu5-more-historical-events', ver: '1.0.0', zh: 'EU5 更多历史事件', en: 'EU5 More Historical Events', kinds: ['event'] },
+  3868481988: { game: 'eu5', repo: 'eu5-historical-relationships-fix', ver: '1.0.0', showcase: 'fixes', kinds: [],
+    zh: 'EU5 历史人物关系修正', en: 'EU5 Historical Relationships Fix', fr: 'EU5 Correction des relations historiques',
+    de: 'EU5 Korrektur historischer Beziehungen', es: 'EU5 Corrección de relaciones históricas', pt: 'EU5 Correção de Relações Históricas',
+    pl: 'EU5 Poprawka relacji historycznych', ru: 'EU5 Исправление исторических связей', tr: 'EU5 Tarihsel İlişkiler Düzeltmesi',
+    ja: 'EU5 歴史的人物関係の修正', ko: 'EU5 역사적 인물 관계 수정' },
   3833082096: { game: 'eu4', repo: 'eu4-province-descriptions', ver: '1.3.2', zh: 'EU4 每省历史与奇观介绍', en: 'EU4 Province & Great Project Descriptions', kinds: ['province', 'wonder'] },
   3846107142: { game: 'ck3', repo: 'ck3-descriptions-expanded', ver: '1.4.1', zh: 'CK3 更多词条描述', en: 'CK3 Descriptions Expanded', kinds: GAMES.ck3.kinds.filter((k) => k !== 'event') },
   3865758641: { game: 'ck3', repo: 'ck3-historical-echoes', ver: '1.0.0', zh: 'CK3 更多历史事件', en: 'CK3 More Historical Events', kinds: ['event'] },
+  3868481531: { game: 'ck3', repo: 'ck3-historical-relationships-fix', ver: '1.0.0', showcase: 'fixes', kinds: [],
+    zh: 'CK3 历史人物关系修正', en: 'CK3 Historical Relationships Fix', fr: 'CK3 Correction des relations historiques',
+    de: 'CK3 Korrektur historischer Beziehungen', es: 'CK3 Corrección de relaciones históricas', pt: 'CK3 Correção de Relações Históricas',
+    pl: 'CK3 Poprawka relacji historycznych', ru: 'CK3 Исправление исторических связей', tr: 'CK3 Tarihsel İlişkiler Düzeltmesi',
+    ja: 'CK3 歴史的人物関係の修正', ko: 'CK3 역사적 인물 관계 수정' },
   3845677160: { game: 'v3', repo: 'v3-descriptions-expanded', ver: '1.3.0', zh: '维多利亚 3 更多词条描述', en: 'Victoria 3 Descriptions Expanded', kinds: GAMES.v3.kinds },
 }
 // 版本号由 build/build_data.py 按各仓库最新发布标签生成，覆盖上面的占位值
@@ -800,3 +812,246 @@ export function markdownLinks(text, lang, game) {
 export function paras(text) {
   return String(text || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
 }
+export function fixesPath(lang, game) {
+  const pref = GAMES[game]?.prefix || ''
+  return `/${lang}/${pref}fixes`
+}
+
+export function modPrimaryPath(lang, game, mid, buildGames = null) {
+  if (MODS[mid]?.showcase === 'fixes') return fixesPath(lang, game)
+  const mk = modKinds(mid, buildGames)
+  return listPath(lang, game, mk[0] || GAMES[game].defaultKind)
+}
+
+export function modCount(mid, buildGames = null, buildFixes = null) {
+  const m = MODS[mid]
+  if (!m) return 0
+  if (m.showcase === 'fixes') return buildFixes?.[m.game]?.total || 0
+  const info = buildGames?.[m.game]
+  if (!info?.counts) return 0
+  return modKinds(mid, buildGames).reduce((a, k) => a + (info.counts[k] || 0), 0)
+}
+
+export const FIX_UI = {
+  zh: {
+    title: '历史人物关系修正',
+    tab: '关系修正对比',
+    browseFixes: '查看修复对比',
+    vanilla: '原版',
+    fixed: '修复后',
+    allCats: '全部类型',
+    allRegions: '全部地区',
+    allBookmarks: '全部剧本',
+    onlyBio: '有百科人物页',
+    searchPh: '搜索人物名、家族、地区或修复内容…',
+    bioLink: '人物百科',
+    source: '史料参考',
+    spotlightTitle: '精选修复前后对比',
+    explorerTitle: '全部修复清单',
+    noMatch: '没有符合条件的修复条目',
+    loadError: '数据载入失败，点击重试',
+    brokenRef: '失效引用',
+    missing: '原版缺失',
+    cleared: '已清除',
+    removed: '已移除',
+    added: '新增',
+    mergedInto: '合并至',
+    dupCopies: '重复建档',
+    male: '男',
+    female: '女',
+    pairTitleCk3: '强烈推荐搭配订阅：CK3 更多词条描述',
+    pairDescCk3: '本 Mod 修复错乱的家谱与人物关系，搭配《CK3 更多词条描述》可在游戏内直接查看 3 万+ 条历史介绍，下方带下划线的人物均可直达人物百科页。',
+    pairBtnCk3: '浏览 16,050 位 CK3 人物百科',
+    pairTitleEu5: '强烈推荐搭配订阅：EU5 所有历史人物介绍',
+    pairDescEu5: '本 Mod 修复 1337 开局家谱、王朝与事件错误，搭配《EU5 所有历史人物介绍》可查看 8,000+ 位历史人物生平，下方带下划线的人物均可直达人物百科页。',
+    pairBtnEu5: '浏览 8,215 位 EU5 人物百科',
+    pairCollEu5: 'EU5 历史沉浸合集',
+    pageDesc: (game, n) => `${game} 历史人物关系修正 Mod 全部 ${n.toLocaleString()} 处修复前后可视化对比：家谱父母、配偶、性别、生卒年、重复合并与历史关系。`,
+  },
+  en: {
+    title: 'Historical Relationships Fix',
+    tab: 'Relationship Fixes',
+    browseFixes: 'Visual Diff',
+    vanilla: 'Vanilla',
+    fixed: 'Fixed',
+    allCats: 'All types',
+    allRegions: 'All regions',
+    allBookmarks: 'All start dates',
+    onlyBio: 'Has wiki bio',
+    searchPh: 'Search characters, dynasties, regions, or fix details…',
+    bioLink: 'Wiki bio',
+    source: 'Source',
+    spotlightTitle: 'Spotlight Before & After',
+    explorerTitle: 'All Fixes',
+    noMatch: 'No matching fixes',
+    loadError: 'Failed to load fixes. Click to retry.',
+    brokenRef: 'Broken Reference',
+    missing: 'Missing',
+    cleared: 'Cleared',
+    removed: 'Removed',
+    added: 'Added',
+    mergedInto: 'Merged into',
+    dupCopies: 'Duplicate copies',
+    male: 'Male',
+    female: 'Female',
+    pairTitleCk3: 'Strongly Recommended Together: CK3 Descriptions for Everything',
+    pairDescCk3: 'This mod fixes broken family trees and historical ties. Pair it with Descriptions for Everything for 30,000+ historical biographies in game. Underlined names below link directly to their wiki bios.',
+    pairBtnCk3: 'Browse 16,050 CK3 Character Bios',
+    pairTitleEu5: 'Strongly Recommended Together: EU5 Descriptions for Every Historical Character',
+    pairDescEu5: 'This mod fixes 1337 family trees, dynasties, rulers, and events. Pair it with Descriptions for Every Historical Character for 8,000+ biographies in game. Underlined names below link directly to their wiki bios.',
+    pairBtnEu5: 'Browse 8,215 EU5 Character Bios',
+    pairCollEu5: 'EU5 Historical Immersion Collection',
+    pageDesc: (game, n) => `Visual before-and-after comparison of all ${n.toLocaleString()} fixes in ${game} Historical Relationships Fix: parents, spouses, genders, dates, duplicates, and historical ties.`,
+  },
+  fr: {
+    title: 'Correction des relations historiques', tab: 'Corrections', browseFixes: 'Voir les corrections',
+    vanilla: 'Jeu de base', fixed: 'Corrigé', allCats: 'Tous les types', allRegions: 'Toutes les régions', allBookmarks: 'Toutes les dates',
+    onlyBio: 'Avec fiche bio', searchPh: 'Rechercher un personnage, une dynastie ou une région…',
+    spotlightTitle: 'Exemples avant / après', explorerTitle: 'Toutes les corrections', noMatch: 'Aucun résultat',
+    pairTitleCk3: 'Fortement recommandé ensemble : CK3 Descriptions Expanded',
+    pairTitleEu5: 'Fortement recommandé ensemble : EU5 Descriptions des personnages historiques',
+  },
+  de: {
+    title: 'Korrektur historischer Beziehungen', tab: 'Korrekturen', browseFixes: 'Änderungen ansehen',
+    vanilla: 'Original', fixed: 'Korrigiert', allCats: 'Alle Arten', allRegions: 'Alle Regionen', allBookmarks: 'Alle Startdaten',
+    onlyBio: 'Mit Wiki-Bio', searchPh: 'Charaktere, Dynastien oder Regionen suchen…',
+    spotlightTitle: 'Vorher-Nachher-Highlights', explorerTitle: 'Alle Korrekturen', noMatch: 'Keine Treffer',
+    pairTitleCk3: 'Stark zusammen empfohlen: CK3 Descriptions Expanded',
+    pairTitleEu5: 'Stark zusammen empfohlen: EU5 Beschreibungen historischer Charaktere',
+  },
+  es: {
+    title: 'Corrección de relaciones históricas', tab: 'Correcciones', browseFixes: 'Ver correcciones',
+    vanilla: 'Base', fixed: 'Corregido', allCats: 'Todos los tipos', allRegions: 'Todas las regiones', allBookmarks: 'Todas las fechas',
+    onlyBio: 'Con biografía', searchPh: 'Buscar personajes, dinastías o regiones…',
+    spotlightTitle: 'Comparaciones destacadas', explorerTitle: 'Todas las correcciones', noMatch: 'Sin resultados',
+    pairTitleCk3: 'Muy recomendado junto con: CK3 Descriptions Expanded',
+    pairTitleEu5: 'Muy recomendado junto con: EU5 Descripciones de personajes históricos',
+  },
+  pt: {
+    title: 'Correção de Relações Históricas', tab: 'Correções', browseFixes: 'Ver correções',
+    vanilla: 'Original', fixed: 'Corrigido', allCats: 'Todos os tipos', allRegions: 'Todas as regiões', allBookmarks: 'Todas as datas',
+    onlyBio: 'Com biografia', searchPh: 'Pesquisar personagens, dinastias ou regiões…',
+    spotlightTitle: 'Destaques Antes e Depois', explorerTitle: 'Todas as correções', noMatch: 'Nenhum resultado',
+    pairTitleCk3: 'Altamente recomendado junto: CK3 Descriptions Expanded',
+    pairTitleEu5: 'Altamente recomendado junto: EU5 Descrições de Personagens Históricos',
+  },
+  pl: {
+    title: 'Poprawka relacji historycznych', tab: 'Poprawki', browseFixes: 'Zobacz poprawki',
+    vanilla: 'Podstawka', fixed: 'Poprawione', allCats: 'Wszystkie typy', allRegions: 'Wszystkie regiony', allBookmarks: 'Wszystkie daty',
+    onlyBio: 'Z biografią', searchPh: 'Szukaj postaci, dynastii lub regionów…',
+    spotlightTitle: 'Wybrane porównania', explorerTitle: 'Wszystkie poprawki', noMatch: 'Brak wyników',
+    pairTitleCk3: 'Zdecydowanie polecane razem: CK3 Descriptions Expanded',
+    pairTitleEu5: 'Zdecydowanie polecane razem: EU5 Opisy postaci historycznych',
+  },
+  ru: {
+    title: 'Исправление исторических связей', tab: 'Исправления', browseFixes: 'Сравнение',
+    vanilla: 'Оригинал', fixed: 'Исправлено', allCats: 'Все типы', allRegions: 'Все регионы', allBookmarks: 'Все даты',
+    onlyBio: 'Есть биография', searchPh: 'Поиск персонажей, династий или регионов…',
+    spotlightTitle: 'Ключевые примеры до и после', explorerTitle: 'Все исправления', noMatch: 'Ничего не найдено',
+    pairTitleCk3: 'Рекомендуется вместе: CK3 Descriptions Expanded',
+    pairTitleEu5: 'Рекомендуется вместе: EU5 Описания исторических персонажей',
+  },
+  tr: {
+    title: 'Tarihsel İlişkiler Düzeltmesi', tab: 'Düzeltmeler', browseFixes: 'Karşılaştırma',
+    vanilla: 'Orijinal', fixed: 'Düzeltildi', allCats: 'Tüm türler', allRegions: 'Tüm bölgeler', allBookmarks: 'Tüm tarihler',
+    onlyBio: 'Biyografili', searchPh: 'Karakter, hanedan veya bölge ara…',
+    spotlightTitle: 'Öne Çıkan Öncesi ve Sonrası', explorerTitle: 'Tüm Düzeltmeler', noMatch: 'Sonuç yok',
+    pairTitleCk3: 'Birlikte şiddetle önerilir: CK3 Descriptions Expanded',
+    pairTitleEu5: 'Birlikte şiddetle önerilir: EU5 Tarihsel Karakter Açıklamaları',
+  },
+  ja: {
+    title: '歴史的人物関係の修正', tab: '関係修正の比較', browseFixes: '修正前後を見る',
+    vanilla: 'バニラ', fixed: '修正後', allCats: 'すべて', allRegions: '全地域', allBookmarks: '全開始年',
+    onlyBio: '人物百科あり', searchPh: '人物名・王朝・地域で検索…',
+    spotlightTitle: '主な修正前後の比較', explorerTitle: 'すべての修正一覧', noMatch: '一致する項目がありません',
+    pairTitleCk3: '同時導入を強く推奨：CK3 Descriptions Expanded',
+    pairTitleEu5: '同時導入を強く推奨：EU5 歴史的人物紹介',
+  },
+  ko: {
+    title: '역사적 인물 관계 수정', tab: '관계 수정 비교', browseFixes: '수정 전후 보기',
+    vanilla: '바닐라', fixed: '수정 후', allCats: '전체 유형', allRegions: '전체 지역', allBookmarks: '전체 시작일',
+    onlyBio: '백과 인물 링크', searchPh: '인물, 왕조, 지역 검색…',
+    spotlightTitle: '주요 수정 전후 비교', explorerTitle: '전체 수정 목록', noMatch: '일치하는 항목 없음',
+    pairTitleCk3: '함께 구독 강력 추천: CK3 Descriptions Expanded',
+    pairTitleEu5: '함께 구독 강력 추천: EU5 역사적 인물 소개',
+  },
+}
+
+export function fixUi(lang) {
+  return { ...FIX_UI.en, ...(FIX_UI[lang] || {}) }
+}
+
+export const FIX_CATS = {
+  dates: { zh: '生卒年与时间线', en: 'Dates & Timeline', fr: 'Dates', de: 'Lebensdaten', es: 'Fechas', pt: 'Datas', pl: 'Daty', ru: 'Даты', tr: 'Tarihler', ja: '生没年', ko: '생몰년' },
+  parents: { zh: '父母与家谱', en: 'Parents & Lineage', fr: 'Parents', de: 'Eltern', es: 'Padres', pt: 'Pais', pl: 'Rodzice', ru: 'Родители', tr: 'Ebeveynler', ja: '親子関係', ko: '부모 관계' },
+  relations: { zh: '历史人物关系', en: 'Historical Relations', fr: 'Relations historiques', de: 'Historische Beziehungen', es: 'Relaciones históricas', pt: 'Relações históricas', pl: 'Relacje historyczne', ru: 'Исторические связи', tr: 'Tarihsel İlişkiler', ja: '歴史的関係', ko: '역사적 관계' },
+  spouses: { zh: '配偶与婚姻', en: 'Spouses & Marriages', fr: 'Époux', de: 'Ehepartner', es: 'Cónyuges', pt: 'Cônjuges', pl: 'Małżonkowie', ru: 'Супруги', tr: 'Eşler', ja: '配偶者', ko: '배우자' },
+  dynasty: { zh: '王朝与家族', en: 'Dynasty & House', fr: 'Dynastie', de: 'Dynastie', es: 'Dinastía', pt: 'Dinastia', pl: 'Dynastia', ru: 'Династия', tr: 'Hanedan', ja: '王朝・家門', ko: '왕조·가문' },
+  merges: { zh: '重复合并与补全', en: 'Merges & Additions', fr: 'Doublons et ajouts', de: 'Duplikate & Zusätze', es: 'Duplicados y añadidos', pt: 'Duplicados e adições', pl: 'Duplikaty i dodania', ru: 'Дубликаты и добавления', tr: 'Yinelenen ve Eklenen', ja: '重複統合・追加', ko: '중복 통합·추가' },
+  gender: { zh: '性别与姓名', en: 'Gender & Identity', fr: 'Genre', de: 'Geschlecht', es: 'Género', pt: 'Gênero', pl: 'Płeć', ru: 'Пол', tr: 'Cinsiyet', ja: '性別', ko: '성별' },
+  events: { zh: '历史事件修复', en: 'Event Fixes', fr: 'Événements', de: 'Ereignisse', es: 'Eventos', pt: 'Eventos', pl: 'Wydarzenia', ru: 'События', tr: 'Olaylar', ja: 'イベント修正', ko: '이벤트 수정' },
+  rulers: { zh: '1337 君主与摄政', en: '1337 Rulers & Regencies', fr: 'Dirigeants 1337', de: '1337 Herrscher', es: 'Gobernantes 1337', pt: 'Governantes 1337', pl: 'Władcy 1337', ru: 'Правители 1337', tr: '1337 Hükümdarlar', ja: '1337年君主・摂政', ko: '1337년 군주·섭정' },
+}
+
+export const FIX_REGIONS = {
+  east_asia: { zh: '东亚', en: 'East Asia', ja: '東アジア', ko: '동아시아' },
+  central_europe: { zh: '中欧与意大利', en: 'Central Europe & Italy', ja: '中欧・イタリア', ko: '중부 유럽·이탈리아' },
+  western_europe: { zh: '西欧', en: 'Western Europe', ja: '西欧', ko: '서유럽' },
+  iberia: { zh: '伊比利亚', en: 'Iberia', ja: 'イベリア', ko: '이베리아' },
+  british_isles: { zh: '不列颠群岛', en: 'British Isles', ja: 'ブリテン諸島', ko: '브리튼 제도' },
+  mena_persia: { zh: '中东、北非与波斯', en: 'MENA & Persia', ja: '中東・ペルシア', ko: '중동·페르시아' },
+  steppe: { zh: '欧亚草原', en: 'Eurasian Steppe', ja: '草原地帯', ko: '유라시아 초원' },
+  byzantium_balkans: { zh: '拜占庭与巴尔干', en: 'Byzantium & Balkans', ja: 'ビザンツ・バルカン', ko: '비잔티움·발칸' },
+  eastern_europe: { zh: '东欧与罗斯', en: 'Eastern Europe & Rus', ja: '東欧・ルーシ', ko: '동유럽·루스' },
+  northern_europe: { zh: '北欧', en: 'Northern Europe', ja: '北欧', ko: '북유럽' },
+  india: { zh: '印度', en: 'India', ja: 'インド', ko: '인도' },
+  africa: { zh: '非洲', en: 'Africa', ja: 'アフリカ', ko: '아프리카' },
+  se_asia: { zh: '东南亚', en: 'Southeast Asia', ja: '東南アジア', ko: '동남아시아' },
+  americas: { zh: '美洲', en: 'Americas', ja: 'アメリカ大陸', ko: '아메리카' },
+}
+
+export const FIX_RELS = {
+  rival: { zh: '宿敌', en: 'Rival', ja: '宿敵', ko: '숙적' },
+  nemesis: { zh: '死敌', en: 'Nemesis', ja: '仇敵', ko: '원수' },
+  friend: { zh: '好友', en: 'Friend', ja: '友人', ko: '친구' },
+  best_friend: { zh: '挚友', en: 'Best Friend', ja: '親友', ko: '절친' },
+  lover: { zh: '情人', en: 'Lover', ja: '恋人', ko: '연인' },
+  soulmate: { zh: '灵魂伴侣', en: 'Soulmate', ja: 'ソウルメイト', ko: '소울메이트' },
+  guardian: { zh: '导师与弟子', en: 'Guardian & Ward', ja: '後見人', ko: '후견인' },
+}
+
+export const FIX_FIELDS = {
+  father: { zh: '父亲', en: 'Father', ja: '父', ko: '부' },
+  mother: { zh: '母亲', en: 'Mother', ja: '母', ko: '모' },
+  spouse_add: { zh: '配偶', en: 'Spouse', ja: '配偶者', ko: '배우자' },
+  spouse_rm: { zh: '错配配偶', en: 'Spouse', ja: '配偶者', ko: '배우자' },
+  spouse_date: { zh: '婚期', en: 'Marriage', ja: '婚姻年', ko: '혼인' },
+  concubine_add: { zh: '侧室', en: 'Concubine', ja: '側室', ko: '측실' },
+  concubine_rm: { zh: '错配侧室', en: 'Concubine', ja: '側室', ko: '측실' },
+  gender: { zh: '性别', en: 'Gender', ja: '性別', ko: '성별' },
+  birth: { zh: '出生', en: 'Birth', ja: '生年', ko: '출생' },
+  death: { zh: '逝世', en: 'Death', ja: '没年', ko: '사망' },
+  dynasty: { zh: '王朝', en: 'Dynasty', ja: '王朝', ko: '왕조' },
+  house: { zh: '家族', en: 'House', ja: '家門', ko: '가문' },
+  merge: { zh: '重复合并', en: 'Merge', ja: '統合', ko: '통합' },
+  add_char: { zh: '新增人物', en: 'Added', ja: '追加', ko: '추가' },
+  remove_phantom: { zh: '清理未出生/无效人物', en: 'Removed', ja: '削除', ko: '제거' },
+  trait_add: { zh: '新增特质', en: 'Trait', ja: '特性追加', ko: '특성 추가' },
+  trait_rm: { zh: '移除特质', en: 'Trait', ja: '特性削除', ko: '특성 제거' },
+  nickname: { zh: '绰号', en: 'Nickname', ja: '渾名', ko: '별명' },
+  death_reason: { zh: '死因', en: 'Death Reason', ja: '死因', ko: '사인' },
+  birthplace: { zh: '出生地', en: 'Birthplace', ja: '出生地', ko: '출생지' },
+  add_dyn: { zh: '新增王朝', en: 'Added Dynasty', ja: '王朝追加', ko: '왕조 추가' },
+  country: { zh: '开局设定', en: '1337 Setup', ja: '1337年設定', ko: '1337년 설정' },
+  event: { zh: '历史事件', en: 'Event', ja: 'イベント', ko: '이벤트' },
+  reform: { zh: '改革兼容', en: 'Reform', ja: '改革', ko: '개혁' },
+  name: { zh: '姓名', en: 'Name', ja: '名前', ko: '이름' },
+  trait: { zh: '特质', en: 'Trait', ja: '特性', ko: '특성' },
+  rel: { zh: '历史关系', en: 'Relation', ja: '関係', ko: '관계' },
+  syntax: { zh: '脚本修正', en: 'Script', ja: '修正', ko: '수정' },
+}
+
+export const fixCatLabel = (k, lang) => FIX_CATS[k]?.[lang] || FIX_CATS[k]?.en || humanizeKind(k)
+export const fixRegLabel = (k, lang) => FIX_REGIONS[k]?.[lang] || FIX_REGIONS[k]?.en || humanizeKind(k)
+export const fixRelLabel = (k, lang) => FIX_RELS[k]?.[lang] || FIX_RELS[k]?.en || humanizeKind(k)
+export const fixFieldLabel = (k, lang) => FIX_FIELDS[k]?.[lang] || FIX_FIELDS[k]?.en || humanizeKind(k)
